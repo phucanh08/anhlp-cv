@@ -14,11 +14,9 @@
     </button>
     <div id="cv">
       <div class="section centered">
-        <h1>LE PHUC ANH - 24/01/1998</h1>
-        <p class="muted">Senior Mobile Engineer / Team Lead — Flutter + Android Native</p>
-        <br/>
-        <img src="https://phucanh08.github.io/anhlp-cv/avatar.jpeg" alt="Avatar" class="avatar">
-        <br/>
+        <img src="avatar.jpeg" alt="Le Phuc Anh" class="avatar">
+        <h1>LE PHUC ANH</h1>
+        <p class="muted">Agentic Software Engineer — Full-stack &amp; Mobile Lead</p>
         <p>
           <i class="fa-solid fa-phone"></i> 0375221238 | <i class="fa-solid fa-envelope"></i>
           <a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a> | <i class="fa-solid fa-location-dot"></i> Hanoi, Vietnam
@@ -28,52 +26,59 @@
           <a href="https://github.com/phucanh08">github.com/phucanh08</a> | <i class="fa-brands fa-linkedin"></i>
           <a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">linkedin.com/in/lê-phúc-anh-61195a256</a>
         </p>
-        <br />
       </div>
-      <div class="section">
-        <h2>EDUCATION</h2>
-        <hr />
-        <div class="cv-row">
-          <div>
-            <strong>Hanoi University of Science and Technology</strong>
-            <em>Major: Department of Electrical Equipment</em>
-          </div>
-          <div>Sep 2016 - Mar 2022</div>
-        </div>
-      </div>
-      <br />
       <div class="section">
         <h2>SUMMARY</h2>
         <hr />
-        <p>Senior Mobile Engineer / Team Lead with 6+ years building SDKs and production apps. Led a 4-engineer front-end team delivering Vietnam's national aviation platform for ACV — passenger app plus on-site kiosk fleet, deployed across most airports nationwide, with Noi Bai alone serving 10,000+ passengers per day. Expert in Flutter PlatformView/Platform Channels, Android native SDK &amp; AAR (Java/Kotlin), and high-performance camera/vision pipelines (LiteRT, MLKit, JNI) — doubled face-recognition throughput from ~20 to ~40 FPS on production kiosk hardware.</p>
+        <p>Software engineer and Dev Lead with 7 years of experience, using AI coding agents to deliver products end to end across web, backend, mobile and kiosk. Built a full-stack registration and face check-in system for an 800+ guest ACV conference in 2 days with AI agents, and develops the agent tooling behind that workflow. Led a 4-engineer front-end team on Vietnam's national aviation platform, and cut on-device face search from about 2,000 ms to under 400 ms.</p>
       </div>
+      <div class="section">
+        <h2>AGENTIC ENGINEERING</h2>
+        <hr />
+        <ul>
+          <li><strong>ACV Customer Conference — Registration &amp; Face Check-in (800+ guests):</strong> Built the full system with AI agents in <strong>2 days</strong>, then spent 5 days refining it to customer requirements.
+            <ul>
+              <li>Developed the full stack: Node.js/TypeScript backend (Fastify, SQLite), React registration site, Vue 3 admin and Android kiosk app (Kotlin, Jetpack Compose).</li>
+              <li>Integrated the SAC access-control system and face-recognition devices, syncing through a queue with automatic retries.</li>
+              <li>Opened the system to two partner integrations, the robot and the iACV app, each with its own API key.</li>
+              <li>Wrote a C++ face-image quality module shared by the server and the browser through WebAssembly.</li>
+              <li>Packaged and deployed to production with Docker.</li>
+            </ul>
+          </li>
+          <li><strong>UtraCode — multi-agent orchestration:</strong> Created an orchestration layer in which a main agent scopes work and delegates it to worker agents through reusable workflows, with verification steps and shared project memory. Code is quality-checked through cross-model review: GPT Astra reviews what Claude Opus writes.</li>
+          <li><strong>Alp — agentic IDE:</strong> Forked Paseo and extended it into a personal environment for running and supervising coding agents, used for own product development.</li>
+        </ul>
+      </div>
+      <br/>
       <div class="section">
         <h2>WORK EXPERIENCE</h2>
         <hr />
         <div class="cv-row">
-          <strong>ETC Technology Systems JSC</strong>
+          <div>
+            <strong>ETC Technology Systems JSC</strong>
+            <em>Dev Lead / Senior Mobile Engineer</em>
+          </div>
           <div>Dec 2022 – Present</div>
         </div>
-        <p class="muted">ACV end-to-end aviation program (contract value &gt; 2,000 billion VND ≈ US$80M), deployed across most airports in Vietnam.</p>
-        <em>Senior Mobile Engineer / Team Lead</em>
         <ul>
-          <li>
-            <strong>ACV National Aviation Platform</strong> — Led a 4-engineer front-end team across the passenger app and the on-site kiosk fleet, live at most airports in Vietnam; Noi Bai alone serves <strong>10,000+ passengers per day</strong>. Owned architecture, sprint planning, QA review, and store releases.
+          <li><strong>SAC — Attendance &amp; Access Control (2026):</strong> Build, deploy and optimize the platform used at ETC (1,000+ employees), ACV, the Vietnam Directorate for Roads and its Region III office.
             <ul>
-              <li><strong>iACV passenger app</strong> (Flutter): flight lookup, boarding pass, airport services. <a href="https://play.google.com/store/apps/details?id=vn.acv.iacv">Android</a> | <a href="https://apps.apple.com/vn/app/iacv/id6446394961">iOS</a></li>
-              <li><strong>FacePod kiosk line — ABAAG, Counter, ASBG:</strong> rebuilt three Android kiosk apps on a customized Java SDK, each shipped in ~2 weeks, integrated with Flutter via Platform Channels.</li>
-              <li><strong>Kiosk Check-in:</strong> led a 2-engineer team delivering the self-service check-in experience.</li>
+              <li>Moved face-recognition logic to C++ with RKNN on Rockchip NPUs and NCNN on other devices, cutting average face search from ~2,000 ms to <strong>under 400 ms</strong>, and <strong>under 200 ms</strong> on NPU devices.</li>
+              <li>Built the offline-first Android kiosk app (Kotlin, Jetpack Compose, Hilt, Room, WorkManager, SignalR) with face and NFC check-in, door control and real-time server sync.</li>
+              <li>Packaged face SDKs for different FacePod models, released the attendance app to the App Store and Google Play, and fixed backend issues for the road-authority deployments.</li>
             </ul>
           </li>
-          <li><strong>Face Recognition SDK:</strong> Migrated from legacy TensorFlow Lite to Google LiteRT and reworked preprocessing to consume <code>android.media.Image</code> directly (no Bitmap conversion), lifting real-time throughput from ~20 to ~40 FPS on FacePod hardware.</li>
-        </ul>
-        <em>Senior Mobile Engineer</em>
-        <ul>
-          <li><strong>SAC-ETC — Secure Access Control (Jul – Aug 2026):</strong> Company-wide time attendance and security access control for <strong>1,000+ employees</strong>. Offline-first Android kiosk (Kotlin, Jetpack Compose, Hilt, Room, WorkManager, SignalR): face recognition and NFC check-in, relay/LED door control, realtime command and data sync with the server. Tuned the face pipeline — low-light fallback and blur-threshold calibration — against on-device sample sets, backed by unit tests.</li>
-          <li><strong>SAC-CDB — Vietnam Directorate for Roads (May – Jun 2026):</strong> Time-attendance edition for the national road authority (Cục Đường bộ Việt Nam), built on the shared SAC codebase and released on its own branch/tag line so per-customer versions stay independent.</li>
-          <li><strong>ETC Chatbot:</strong> Internal knowledge bot using smart flows and a Firebase backend.</li>
-          <li><strong>ITS App:</strong> Leaflet-based visualization of real-time traffic sensor data.</li>
-          <li><strong>Saint Paul (clinical app):</strong> Hospital app for nursing staff — patient intake records handed to doctors, plus daily tracking of medical orders per patient. <a href="https://play.google.com/store/apps/details?id=vn.etc.sph">Google Play</a></li>
+          <li><strong>ACV National Aviation Platform:</strong> Led a 4-engineer front-end team across the passenger app and on-site kiosk fleet, live at most airports in Vietnam and used by <strong>10,000+ passengers per day</strong>. Owned architecture, sprint planning, QA review and store releases.
+            <ul>
+              <li><strong>iACV passenger app</strong> (Flutter): flight lookup, boarding pass and airport services. <a href="https://play.google.com/store/apps/details?id=vn.acv.iacv">Android</a> | <a href="https://apps.apple.com/vn/app/iacv/id6446394961">iOS</a></li>
+              <li><strong>FacePod and check-in kiosks:</strong> rebuilt three Android kiosk apps on a customized Java SDK, each in ~2 weeks, and led 2 engineers on self-service check-in.</li>
+              <li><strong>Face Recognition SDK:</strong> migrated TensorFlow Lite to LiteRT and removed Bitmap conversion, doubling throughput from ~20 to ~40 FPS on FacePod hardware.</li>
+            </ul>
+          </li>
+          <li><strong>Epay vehicle-owner app:</strong> Added features, separated staging and production environments, and shipped store releases of an app for vehicle-inspection registration.</li>
+          <li><strong>Amy robot:</strong> Explored the robot's capabilities and built the application shown at the A09 exhibition.</li>
+          <li><strong>Other products:</strong> Saint Paul clinical app for nursing staff (<a href="https://play.google.com/store/apps/details?id=vn.etc.sph">Google Play</a>), an internal knowledge chatbot on Firebase, and a Leaflet map of real-time traffic sensor data.</li>
+          <li><strong>Team development:</strong> Set technical direction, review work, coach engineers and run internal knowledge sharing.</li>
         </ul>
         <hr />
         <div class="cv-row">
@@ -104,12 +109,12 @@
       </div>
       <br/>
       <div class="section">
-        <h2>PERSONAL PROJECTS</h2>
+        <h2>OPEN SOURCE</h2>
         <hr />
         <ul>
-          <li><strong>BCBP:</strong> IATA Bar Coded Boarding Pass encoder/decoder library published on <a href="https://github.com/phucanh08/bcbp">GitHub</a>.</li>
-          <li><strong>Barcode Scanner:</strong> High-performance scanner using PlatformView for Android/iOS native camera streams – <a href="https://github.com/phucanh08/barcode_scanner">GitHub</a>.</li>
-          <li><strong>usearch-android:</strong> Built an Android AAR wrapper for the Usearch vector search library – <a href="https://github.com/phucanh08/usearch-android">GitHub</a>.</li>
+          <li><strong><a href="https://github.com/phucanh08/bcbp">BCBP</a>:</strong> IATA Bar Coded Boarding Pass encoder/decoder library.</li>
+          <li><strong><a href="https://github.com/phucanh08/barcode_scanner">Barcode Scanner</a>:</strong> High-performance Flutter scanner using native Android/iOS camera streams.</li>
+          <li><strong><a href="https://github.com/phucanh08/usearch-android">usearch-android</a>:</strong> Android AAR wrapper for the USearch vector search library.</li>
         </ul>
       </div>
       <br/>
@@ -118,12 +123,26 @@
         <hr />
         <table>
           <tr><th>Category</th><th>Skills</th></tr>
-          <tr><td>Languages</td><td>Dart, Java, Kotlin, Swift, Python, C++ (JNI), JavaScript (basic)</td></tr>
-          <tr><td>Mobile Platforms</td><td>Flutter, Platform Channels, PlatformView, Android Native SDK/AAR, Jetpack Compose, iOS (Swift)</td></tr>
-          <tr><td>Architecture</td><td>Clean Architecture, Domain-Driven Design, Riverpod, BLoC</td></tr>
-          <tr><td>Vision & SDK</td><td>LiteRT, MLKit, Face Recognition, Barcode, NFC/RFID, Leaflet Map, WebView Crawling</td></tr>
-          <tr><td>Backend & Tools</td><td>Firebase, Firestore, REST, MQTT, SignalR, Room, WorkManager, Docker, GitHub Actions</td></tr>
-          <tr><td>Dev Tools</td><td>Android Studio, Xcode, Postman, VS Code, PyCharm</td></tr>        </table>
+          <tr><td>Agentic</td><td>Multi-agent orchestration, workflow design, cross-model review, Claude Code, Codex</td></tr>
+          <tr><td>Languages</td><td>Dart, Java, Kotlin, Swift, TypeScript, JavaScript, Python, C++ (JNI, WebAssembly)</td></tr>
+          <tr><td>Mobile</td><td>Flutter, Platform Channels, PlatformView, Android SDK/AAR, Jetpack Compose, iOS, Riverpod, BLoC</td></tr>
+          <tr><td>Edge AI</td><td>Face recognition, LiteRT, RKNN, NCNN, ML Kit, vector search</td></tr>
+          <tr><td>Web</td><td>React, Vue 3, WebAssembly, Leaflet</td></tr>
+          <tr><td>Backend &amp; DevOps</td><td>Node.js, Fastify, SQLite, Firebase, REST, MQTT, SignalR, Docker, GitHub Actions</td></tr>
+          <tr><td>Architecture</td><td>Clean Architecture, Domain-Driven Design, modular apps, offline-first sync</td></tr>
+        </table>
+      </div>
+      <br/>
+      <div class="section">
+        <h2>EDUCATION</h2>
+        <hr />
+        <div class="cv-row">
+          <div>
+            <strong>Hanoi University of Science and Technology</strong>
+            <em>Engineer's Degree, Electrical Equipment</em>
+          </div>
+          <div>Sep 2016 – Mar 2022</div>
+        </div>
       </div>
     </div>
   </body>

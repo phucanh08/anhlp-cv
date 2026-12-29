@@ -13,9 +13,14 @@
     display: none; /* Ẩn nút và hướng dẫn khi in */
   }
 
-  tr, td, th, ul, li, .cv-row {
+  tr, td, th, li li, .cv-row {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  h2, h2 + hr, .cv-row {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 
   h1 {
@@ -72,7 +77,7 @@ h4 {
 }
 
 img.avatar {
-    width: 150px;
+    width: 110px;
     border-radius: 50%;
     border: 2px solid #ddd;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
@@ -93,7 +98,7 @@ hr {
 }
 
 .avatar {
-    width: 150px;
+    width: 110px;
     border-radius: 50%;
     border: 2px solid #ddd;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
