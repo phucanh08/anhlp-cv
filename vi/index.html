@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LÊ PHÚC ANH - CV</title>
+    <meta name="description" content="CV của Lê Phúc Anh, Agentic Software Engineer về AI trên thiết bị biên, sản phẩm full-stack và mobile.">
+    <link rel="canonical" href="https://cv.anhlp.com/vi/" />
+    <link rel="alternate" hreflang="en" href="https://cv.anhlp.com/" />
+    <link rel="alternate" hreflang="vi" href="https://cv.anhlp.com/vi/" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="toolbar">
+      <button type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> In / Lưu PDF</button>
+      <nav aria-label="Ngôn ngữ"><strong>Tiếng Việt</strong> | <a href="../" hreflang="en" lang="en">English</a></nav>
+    </div>
+    <main id="cv">
+      <header class="section centered">
+        <img src="../avatar.jpeg" alt="LÊ PHÚC ANH" class="avatar">
+        <h1>LÊ PHÚC ANH</h1>
+        <p class="headline">Agentic Software Engineer | AI &amp; Edge Systems</p>
+        <p class="muted">Full-stack &amp; Mobile | Trưởng nhóm kỹ thuật</p>
+        <p>
+          <i class="fa-solid fa-phone"></i> 0375221238 | <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a> | <i class="fa-solid fa-location-dot"></i> Hà Nội, Việt Nam
+        </p>
+        <p>
+          <i class="fa-brands fa-github"></i>
+          <a href="https://github.com/phucanh08">github.com/phucanh08</a> | <i class="fa-brands fa-linkedin"></i>
+          <a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">linkedin.com/in/lê-phúc-anh-61195a256</a>
+        </p>
+      </header>
+      <section class="section">
+        <h2>GIỚI THIỆU</h2>
+        <hr />
+        <p>Kỹ sư phần mềm và Dev Lead với 7 năm kinh nghiệm đưa sản phẩm từ thiết kế kiến trúc đến vận hành thực tế trên mobile, backend, web và thiết bị Android nhúng. Xây dựng hệ thống nhận diện khuôn mặt chạy trên thiết bị cho kiểm soát ra vào và kiosk sân bay, từng dẫn dắt nhóm mobile 4 kỹ sư của nền tảng hàng không quốc gia. Phát triển công cụ điều phối nhiều AI agent và dùng hằng ngày trong công việc, trong đó có phần lõi của hệ thống check-in sự kiện cho hơn 800 khách mời, hoàn thành trong 2 ngày.</p>
+      </section>
+      <section class="section">
+        <h2>KỸ THUẬT AI AGENT</h2>
+        <hr />
+        <ul>
+          <li><strong>UtraCode, plugin điều phối nhiều agent</strong> (<a href="https://github.com/phucanh08/utracode">GitHub</a>): Thiết kế và xây dựng plugin điều phối agent Claude và Codex trên các dự án thật.
+            <ul>
+              <li>Agent chính xác định phạm vi rồi giao việc cho các worker chạy ở phiên riêng, tối đa ba tầng, chọn provider, model và mức suy luận theo từng việc.</li>
+              <li>Bộ chạy workflow trong sandbox hỗ trợ bước song song, giới hạn token và chạy tiếp từ các bước đã xong. Có sẵn hơn 20 workflow và 12 vai trò agent.</li>
+              <li>Cổng chất lượng lặp qua các bước viết code, chạy test và review, rồi chuyển lỗi tìm được cho model của provider khác kiểm chứng. Các agent dùng chung bộ nhớ theo dự án.</li>
+            </ul>
+          </li>
+          <li><strong>Alp, môi trường phát triển với AI agent</strong> (<a href="https://github.com/phucanh08/alp">GitHub</a>): Duy trì bản fork mở rộng từ dự án mã nguồn mở Paseo. Bổ sung điều phối main/worker tích hợp sẵn, bộ nhớ dự án, skill và lệnh dùng chung cho nhiều provider, trợ lý thường trực có hàng đợi công việc và kiểm soát quyền. Tự phát hành bản desktop.</li>
+          <li><strong>Hội nghị khách hàng ACV 2026, đăng ký và check-in khuôn mặt:</strong> Phụ trách trọn hệ thống cho hơn 800 khách mời, dùng AI agent trong toàn bộ quá trình.
+            <ul>
+              <li>Hoàn thành phần lõi trong <strong>2 ngày</strong>: web đăng ký, backend, trang quản trị đầu tiên, đồng bộ kiểm soát ra vào và triển khai Docker. Các vòng sau bổ sung trang quản trị Vue 3 và app kiosk Android.</li>
+              <li>Công nghệ: Node.js/TypeScript (Fastify, SQLite), React, Vue 3, Kotlin với Jetpack Compose, module C++ kiểm tra chất lượng ảnh khuôn mặt dùng chung cho server và trình duyệt qua WebAssembly.</li>
+              <li>Đồng bộ khách mời sang thiết bị nhận diện qua hàng đợi có thử lại, cấp API key theo phạm vi cho đội robot và đội app iACV.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>KINH NGHIỆM LÀM VIỆC</h2>
+        <hr />
+        <div class="cv-row">
+          <div>
+            <strong>ETC Technology Systems JSC</strong>
+            <em>Dev Lead / Senior Mobile Engineer</em>
+          </div>
+          <div>12/2022 – Hiện tại</div>
+        </div>
+        <ul>
+          <li><strong>SDK nhận diện khuôn mặt và Edge AI:</strong> Xây dựng SDK chạy trên thiết bị, dùng trong máy chấm công và FacePod sân bay.
+            <ul>
+              <li>Phát triển pipeline C++ qua JNI/NDK: xử lý khung hình YUV, phát hiện, bám theo, căn chỉnh, kiểm tra chất lượng, chống giả mạo và trích xuất embedding 512 chiều, tìm kiếm 1:N bằng USearch (HNSW, cosine similarity).</li>
+              <li>Bổ sung suy luận RKNN cho NPU Rockchip, tự chuyển về NCNN trên thiết bị khác. Toàn bộ luồng nhận diện trên CPU tiết kiệm điện trước đây mất khoảng 2.000 ms, riêng bước trích xuất embedding chiếm 1.500–1.800 ms. Hiện trung bình còn <strong>dưới 400 ms</strong>, và <strong>dưới 200 ms</strong> trên thiết bị có NPU.</li>
+              <li>Ở phiên bản trước, chuyển từ TensorFlow Lite sang LiteRT và bỏ bước chuyển đổi Bitmap khi tiền xử lý, nâng tốc độ xử lý camera từ khoảng 20 lên <strong>40 FPS</strong> trên FacePod.</li>
+              <li>Kết hợp nhiều model chống giả mạo thành một kết quả liveness, bổ sung nhận biết khẩu trang và kính.</li>
+            </ul>
+          </li>
+          <li><strong>SAC, chấm công và kiểm soát ra vào (2026):</strong> Xây dựng và triển khai phần mềm thiết bị, hiện dùng tại ETC (hơn 1.000 nhân viên), ACV, sân bay Nội Bài và Cục Đường bộ Việt Nam.
+            <ul>
+              <li>Xây dựng app kiosk Android hoạt động được khi mất mạng (Kotlin, Jetpack Compose, Room, WorkManager, SignalR), check-in bằng khuôn mặt và NFC, điều khiển cửa qua relay, đồng bộ thời gian thực.</li>
+              <li>Đóng gói SDK cho nhiều dòng thiết bị, phát hành app mobile lên cả hai kho ứng dụng và sửa lỗi backend.</li>
+            </ul>
+          </li>
+          <li><strong>Nền tảng hàng không quốc gia ACV:</strong> Dẫn dắt nhóm mobile 4 kỹ sư phát triển app hành khách và kiosk, vận hành tại hầu hết sân bay ở Việt Nam, riêng Nội Bài có <strong>hơn 10.000 hành khách sử dụng mỗi ngày</strong>. Phụ trách kiến trúc mobile, kế hoạch sprint, QA và phát hành ứng dụng.
+            <ul>
+              <li><strong>iACV</strong> (Flutter, <a href="https://play.google.com/store/apps/details?id=vn.acv.iacv">Android</a> | <a href="https://apps.apple.com/vn/app/iacv/id6446394961">iOS</a>): tra cứu chuyến bay, thẻ lên máy bay và dịch vụ sân bay. Năm 2026 bổ sung Universal Links và hỗ trợ các phiên bản Android mới.</li>
+              <li><strong>Kiosk sinh trắc học:</strong> viết lại ba app FacePod xác thực hành khách trên SDK Android tuỳ biến, mỗi app khoảng 2 tuần, và dẫn dắt 2 kỹ sư làm kiosk tự làm thủ tục.</li>
+            </ul>
+          </li>
+          <li><strong>Face AI Service (chưa phát hành):</strong> Viết tài liệu yêu cầu, thiết kế kiến trúc và xây dựng phần lõi của dịch vụ phân tích khuôn mặt stateless bằng FastAPI, có giới hạn tần suất qua Redis, số liệu Prometheus và triển khai Docker.</li>
+          <li><strong>Phần cứng và ứng dụng hiện trường:</strong> Ứng dụng cho robot Amy trình diễn tại triển lãm A09, và Scan Assets, app quản lý tài sản bằng HF RFID (2023).</li>
+          <li><strong>Sản phẩm khác:</strong> App đăng ký đăng kiểm Epay (tính năng, môi trường, phát hành), app lâm sàng Saint Paul cho điều dưỡng (<a href="https://play.google.com/store/apps/details?id=vn.etc.sph">Google Play</a>), chatbot tra cứu nội bộ và bản đồ cảm biến giao thông thời gian thực.</li>
+          <li><strong>Dẫn dắt nhóm:</strong> Định hướng kỹ thuật, phân công và review công việc, kèm cặp kỹ sư, đào tạo nội bộ.</li>
+        </ul>
+        <hr />
+        <div class="cv-row">
+          <div>
+            <strong>DIGI DINOS JSC</strong>
+            <em>Flutter Developer</em>
+          </div>
+          <div>04/2022 – 11/2022</div>
+        </div>
+        <ul>
+          <li><strong>Metell Life (Idoba):</strong> Ứng dụng mạng xã hội trên Firebase (<a href="https://apps.apple.com/vn/app/idoba/id1572440522">App Store</a>).</li>
+          <li><strong>Speeeeed:</strong> Nền tảng đặt tài xế lái xe của chính khách hàng.</li>
+        </ul>
+        <hr />
+        <div class="cv-row">
+          <div>
+            <strong>BKME JSC</strong>
+            <em>Full-stack Developer</em>
+          </div>
+          <div>12/2019 – 02/2022</div>
+        </div>
+        <ul>
+          <li><strong>TeraSmart:</strong> Điều khiển nhà thông minh qua MQTT.</li>
+          <li><strong>TeraTeam:</strong> Nền tảng quản lý quy trình, công việc và trò chuyện.</li>
+          <li><strong>Ocanus:</strong> Ứng dụng học và thi tiếng Anh trực tuyến.</li>
+          <li><strong>TeraFTP:</strong> Chia sẻ tệp nội bộ bảo mật.</li>
+        </ul>
+      </section>
+      <section class="section web-only">
+        <h2>NGHIÊN CỨU &amp; NGUYÊN MẪU</h2>
+        <hr />
+        <p class="muted">Đang phát triển, chưa dự án nào chạy production.</p>
+        <ul>
+          <li><strong>ALPNN (giai đoạn đầu):</strong> Runtime C++17 hướng tới chạy một tệp model duy nhất trên NCNN, LiteRT hoặc RKNN. Đã có API công khai, hệ thống build và thiết kế backend, chưa có phần suy luận.</li>
+          <li><strong>Model chống giả mạo khuôn mặt (nghiên cứu):</strong> Mở rộng model mã nguồn mở Silent-Face với nhánh thứ hai phân loại kiểu tấn công. Mới đánh giá trên tập validation.</li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>MÃ NGUỒN MỞ</h2>
+        <hr />
+        <ul>
+          <li><strong><a href="https://github.com/phucanh08/bcbp">BCBP</a>:</strong> Thư viện mã hoá và giải mã mã vạch thẻ lên máy bay theo chuẩn IATA.</li>
+          <li><strong><a href="https://github.com/phucanh08/barcode_scanner">Barcode Scanner</a>:</strong> Bộ quét mã cho Flutter dùng luồng camera native Android và iOS.</li>
+          <li><strong><a href="https://github.com/phucanh08/usearch-android">usearch-android</a>:</strong> Gói AAR Android cho thư viện tìm kiếm vector USearch.</li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>KỸ NĂNG KỸ THUẬT</h2>
+        <hr />
+        <ul class="skills">
+          <li><strong>AI Agent:</strong> điều phối nhiều agent, thiết kế workflow, agent harness, bộ nhớ dự án, skill, MCP, review chéo giữa các model, Claude Code, Codex</li>
+          <li><strong>Thị giác máy tính &amp; Edge AI:</strong> phát hiện, căn chỉnh, nhận diện khuôn mặt và liveness, ML Kit, LiteRT, NCNN, RKNN, model INT8, USearch/HNSW</li>
+          <li><strong>Native &amp; Mobile:</strong> Flutter, Kotlin, Java, Swift, Jetpack Compose, C++17, JNI/NDK, Camera2, libyuv, Platform Channels, đóng gói AAR</li>
+          <li><strong>Backend &amp; Web:</strong> TypeScript, Node.js, Fastify, Python, FastAPI, SQLite, Redis, Firebase, React, Vue 3, WebAssembly</li>
+          <li><strong>IoT &amp; phần cứng:</strong> thiết bị Rockchip, NFC, HF RFID, điều khiển cửa qua relay, MQTT, BLE/iBeacon, SignalR</li>
+          <li><strong>Kiến trúc:</strong> Clean Architecture, kiến trúc hexagonal, Domain-Driven Design, thiết kế SDK, đồng bộ offline-first</li>
+          <li><strong>DevOps:</strong> Docker, GitHub Actions, Prometheus, phát hành App Store và Google Play</li>
+        </ul>
+      </section>
+      <section class="section">
+        <h2>HỌC VẤN</h2>
+        <hr />
+        <div class="cv-row">
+          <div>
+            <strong>Đại học Bách khoa Hà Nội</strong>
+            <em>Kỹ sư, ngành Thiết bị điện - điện tử</em>
+          </div>
+          <div>09/2016 – 03/2022</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

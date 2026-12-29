@@ -202,3 +202,89 @@ th:nth-child(2), td:nth-child(2) {
     font-style: italic;
     margin-top: 0.2rem;
 }
+
+.section {
+    margin-bottom: 1.2rem;
+}
+
+.headline {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.skills {
+    list-style: none;
+    padding-left: 0;
+}
+
+.cv-row > div:last-child {
+    white-space: nowrap;
+    margin-left: 1rem;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 20px;
+}
+
+.toolbar button {
+    padding: 10px 16px;
+    background-color: #2980b9;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+    #cv {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* Đặt cuối tệp để ghi đè các luật màn hình ở trên khi in */
+@media print {
+    .toolbar,
+    .web-only {
+        display: none;
+    }
+
+    body {
+        max-width: none;
+        line-height: 1.35;
+    }
+
+    .section {
+        margin-bottom: 6px;
+    }
+
+    .section.centered p,
+    .muted {
+        margin: 2px 0;
+    }
+
+    .section p {
+        margin: 2px 0;
+    }
+
+    .headline {
+        font-size: 13px;
+    }
+
+    h2 {
+        font-size: 14px;
+    }
+
+    hr {
+        margin: 2px 0 5px;
+    }
+
+    img.avatar {
+        width: 70px;
+        margin-bottom: 4px !important;
+    }
+}
