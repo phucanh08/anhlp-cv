@@ -44,7 +44,7 @@
         <ul>
           <li><strong>UtraCode, multi-agent orchestration plugin</strong> (<a href="https://github.com/phucanh08/utracode">GitHub</a>): Designed and built a plugin that coordinates Claude and Codex agents on real codebases.
             <ul>
-              <li>A main agent scopes the task and delegates to worker agents in separate sessions, up to three levels deep, with provider, model and reasoning effort chosen per task.</li>
+              <li>A main agent scopes the task and delegates to worker agents in separate sessions, up to three levels deep, with provider, model and reasoning effort chosen per task. Each brief separates fixed requirements from assumed solutions, so workers can challenge the approach instead of optimizing the wrong one.</li>
               <li>A sandboxed workflow runner supports parallel steps, token budgets and resuming from completed steps. It ships with 20+ workflows and 12 agent roles.</li>
               <li>Quality gates loop through implementation, tests and review, and send findings to a different model provider for verification. All agents share a per-project memory.</li>
             </ul>

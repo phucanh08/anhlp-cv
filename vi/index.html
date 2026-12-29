@@ -44,7 +44,7 @@
         <ul>
           <li><strong>UtraCode, plugin điều phối nhiều agent</strong> (<a href="https://github.com/phucanh08/utracode">GitHub</a>): Thiết kế và xây dựng plugin điều phối agent Claude và Codex trên các dự án thật.
             <ul>
-              <li>Agent chính xác định phạm vi rồi giao việc cho các worker chạy ở phiên riêng, tối đa ba tầng, chọn provider, model và mức suy luận theo từng việc.</li>
+              <li>Agent chính xác định phạm vi rồi giao việc cho các worker chạy ở phiên riêng, tối đa ba tầng, chọn provider, model và mức suy luận theo từng việc. Mỗi đề bài tách yêu cầu bắt buộc khỏi giải pháp đang giả định, để worker có thể phản biện cách làm thay vì tối ưu nhầm hướng.</li>
               <li>Bộ chạy workflow trong sandbox hỗ trợ bước song song, giới hạn token và chạy tiếp từ các bước đã xong. Có sẵn hơn 20 workflow và 12 vai trò agent.</li>
               <li>Cổng chất lượng lặp qua các bước viết code, chạy test và review, rồi chuyển lỗi tìm được cho model của provider khác kiểm chứng. Các agent dùng chung bộ nhớ theo dự án.</li>
             </ul>
