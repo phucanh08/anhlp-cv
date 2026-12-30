@@ -4,7 +4,7 @@ Trang CV trong cv/ được viết tay, script này không đụng tới."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://cv.anhlp.com"
+SITE = "https://profile.anhlp.com"
 GH = "https://github.com/phucanh08/"
 PLAY = "https://play.google.com/store/apps/details?id="
 MAIL = "anh.lp240198@gmail.com"
