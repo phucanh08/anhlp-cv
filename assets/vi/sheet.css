@@ -16,7 +16,7 @@
 .flourish{position:absolute;left:-.3rem;bottom:calc(100% - clamp(2.5rem,5.4vw,3.7rem)*1.05 - 3rem);width:27rem;pointer-events:none;z-index:2}
 .who .post{margin-top:1.9rem;font-size:1.2rem;color:var(--strong)}.intro{margin-top:.6rem;font-size:1.12rem}.who .go{margin-top:1.4rem;gap:.8rem 1.4rem}
 .form>div{display:grid;grid-template-columns:9.6rem minmax(0,1fr);gap:0 1rem;padding:.55rem 0;border-bottom:1.5px dotted #a98a55}
-.form dt{color:var(--soft)}.form dd{color:var(--strong)}
+.form dt{color:var(--soft)}.form dd{color:var(--strong);min-width:0;overflow-wrap:anywhere}
 .me{margin-top:2.6rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 2.4rem}.me>div{grid-template-columns:7rem minmax(0,1fr)}.me>div:nth-child(2){order:1}.me>div:nth-child(4){order:2}
 .jobs{list-style:none;margin:0;padding:0}.jobs li{display:grid;grid-template-columns:9.6rem minmax(0,1fr);gap:0 1rem;padding:1rem 0;border-bottom:1.5px dotted #a98a55}.jobs li:first-child,.skills>div:first-child{border-top:1.5px dotted #a98a55}
 .when{color:var(--soft)}.sheet h3{font-size:1.65rem}.post{color:var(--strong);margin:.2rem 0 .3rem}
@@ -33,3 +33,4 @@
   body>.top,body>footer,.sheet>i,.charm,.still,.sheet::before{display:none!important}.desk,.sheet{all:unset;display:block;color:#000}.sheet *{color:#000!important}.btn{all:unset;text-decoration:underline}.btn::after{content:" (profile.anhlp.com/cv/vi)"}
   .jobs li,.feats li,.form>div{break-inside:avoid}.sheet h2{margin-top:1.4rem;break-after:avoid}
 }
+@media (max-width:24rem){.sheet .form>div{grid-template-columns:minmax(0,1fr)}.sheet .form a{overflow-wrap:anywhere}}

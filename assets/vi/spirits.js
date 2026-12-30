@@ -45,7 +45,7 @@ const RIG = []; for (let j = 0; j <= GY; j++) for (let i = 0; i <= GX; i++) {
 const spin = (p, c, a) => { const x = p[0] - c[0], y = p[1] - c[1], s = Math.sin(a), k = Math.cos(a); p[0] = c[0] + x * k - y * s; p[1] = c[1] + x * s + y * k; };
 
 export async function makeSpirits() {
-  const pics = await Promise.all(['lion', 'cobra', 'cobra-skin'].map(n => picture(`img/${n}.webp`)));
+  const pics = await Promise.all(['lion', 'cobra', 'cobra-skin'].map(n => picture(new URL(`img/${n}.webp`, import.meta.url).href)));
   const canvas = document.createElement('canvas'), gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true }); if (!gl) return null;
   const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   const program = f => { const p = gl.createProgram(), u = {}; gl.attachShader(p, shader(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, f)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };

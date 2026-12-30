@@ -113,3 +113,4 @@ figure marker path{fill:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.toc{transition:width .28s var(--ease)}.toc a{transition:color .2s}}
 @media (max-width:63.99rem),(hover:none){.toc summary::after{content:" +";color:var(--gold)}.toc[open] summary::after{content:" −"}}
 @media (max-height:37rem) and (min-width:64rem) and (hover:hover){.toc{top:0}.toc a,.toc a.now{height:calc((100vh - 2rem)/11)}}
+@media (max-width:24rem){.prose table:not(.stack){font-size:.94rem}.prose table:not(.stack) td:first-child{white-space:normal}.prose td.bar{min-width:7rem}}

@@ -15,7 +15,7 @@ SITE = "https://profile.anhlp.com"
 SOURCE = {"content", "docs", "tools"}  # không có URL trên site, xem _config.yml
 SLUGS = ("access-control", "alp", "event-check-in", "face-sdk", "iacv", "utracode")
 # URL đã công khai, không được mất
-LEGACY = ["/", "/vi/", "/cv/", "/cv/vi/", "/cv/styles.css", "/avatar.jpeg", "/assets/qr-cv.svg", "/assets/site.css"]
+LEGACY = ["/", "/en/", "/vi/", "/vi/resume/", "/vi/writing/tu-software-engineer-den-agentic-engineer/", "/cv/", "/cv/vi/", "/cv/styles.css", "/avatar.jpeg", "/assets/qr-cv.svg", "/assets/site.css"]
 LEGACY += [f"{pre}projects/{s}/" for pre in ("/", "/vi/") for s in SLUGS]
 LEGACY += [f"/assets/shots/{f}" for f in ("alp-assistant.png", "alp-settings.png", "iacv-assistant.jpg", "iacv-eboard.jpg",
                                           "iacv-flight.jpg", "utracode-agents.png", "utracode-workflows.png")]

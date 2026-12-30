@@ -11,9 +11,10 @@ assets/og/home-en.png
 assets/og/home-vi.png
 assets/og/iacv-en.png
 assets/og/iacv-vi.png
-assets/og/post-tu-software-engineer-den-agentic-engineer-vi.png
+assets/og/post-from-software-engineer-to-agentic-engineer-vi.png
 assets/og/utracode-en.png
 assets/og/utracode-vi.png
+en/index.html
 feed.xml
 index.html
 lab/index.html
@@ -36,6 +37,8 @@ vi/projects/face-sdk/index.html
 vi/projects/iacv/index.html
 vi/projects/index.html
 vi/projects/utracode/index.html
+vi/resume/index.html
+vi/writing/from-software-engineer-to-agentic-engineer/index.html
 vi/writing/index.html
 vi/writing/tu-software-engineer-den-agentic-engineer/index.html
 writing/index.html

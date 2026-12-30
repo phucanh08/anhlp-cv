@@ -2,15 +2,15 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dự án | Lê Phúc Anh</title>
-<meta name="description" content="Những bài toán tôi đã giải, mỗi bài kèm đáp số.">
+<meta name="description" content="Sáu thứ Lê Phúc Anh đã xây, mỗi thứ kèm kết quả thật.">
 <link rel="canonical" href="https://profile.anhlp.com/vi/projects/">
 <link rel="alternate" hreflang="en" href="https://profile.anhlp.com/projects/">
 <link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/projects/">
-<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/projects/">
+<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/vi/projects/">
 <meta property="og:title" content="Dự án | Lê Phúc Anh">
-<meta property="og:description" content="Những bài toán tôi đã giải, mỗi bài kèm đáp số.">
+<meta property="og:description" content="Sáu thứ Lê Phúc Anh đã xây, mỗi thứ kèm kết quả thật.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://profile.anhlp.com/vi/projects/">
 <meta property="og:site_name" content="Lê Phúc Anh">
@@ -20,29 +20,52 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Lê Phúc Anh" href="/vi/feed.xml">
-<script>(()=>{const r=document.documentElement,k='theme';if(!CSS.supports('color','light-dark(red,red)'))return;try{const t=localStorage.getItem(k);if(t==='dark'||t==='light')r.dataset.theme=t}catch{}addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-toggle]'),m=matchMedia('(prefers-color-scheme:dark)'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,p=()=>{b.textContent=dark()?b.dataset.light:b.dataset.dark};b.hidden=false;p();m.addEventListener('change',p);b.addEventListener('click',()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch{}p()})})})()</script>
+<meta name="theme-color" content="#0b1322">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="/assets/vi/fonts/grenze-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vi/style.css">
+<link rel="stylesheet" href="/assets/vi/post.css">
+<link rel="stylesheet" href="/assets/vi/project.css">
+<link rel="stylesheet" href="/assets/vi/sheet.css">
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung chính</a>
-<div class="sheet">
-<header class="top"><a class="me" href="/vi/">Lê Phúc Anh</a><nav aria-label="Menu chính"><a href="/vi/writing/">Viết</a><a href="/vi/projects/" aria-current="page">Dự án</a><a href="/vi/lab/">Lab</a><a href="/cv/vi/">CV</a><a href="/projects/" hreflang="en" lang="en">English</a></nav><button type="button" data-toggle data-dark="Nền tối" data-light="Nền sáng" hidden>Nền tối</button></header>
+<header class="top wrap">
+  <a class="name" href="/vi/">Lê Phúc Anh</a>
+  <nav aria-label="Menu chính"><a href="/vi/writing/" lang="en">Articles</a><a href="/vi/projects/" aria-current="true" lang="en">Projects</a><a href="/vi/lab/" lang="en">Lab</a><a href="/vi/resume/" lang="en">Resume</a></nav>
+  <div class="tools"><button type="button" data-theme-toggle>Nền sáng</button></div>
+</header>
 <main id="main">
-<div class="hero row small"><div class="m"></div><div class="main"><h1>Dự án</h1><p class="intro">Những bài toán tôi đã giải, mỗi bài kèm đáp số.</p></div></div>
-<section class="sec row"><div class="m">Đã có đáp số</div><div class="main"><ul class="qs">
-<li><span class="nm">SDK nhận diện khuôn mặt</span><h2><a href="/vi/projects/face-sdk/">Vì sao máy này chậm hơn cả máy rẻ hơn?</a></h2><p>Một số thiết bị nhận diện dùng CPU tiết kiệm điện và có sẵn NPU. Đã bật NPU qua LiteRT, nhưng trên chip Rockchip nó lại đẩy việc về CPU.</p><div class="ans"><span>Đáp số</span> dưới 200 ms khi có NPU</div></li>
-<li><span class="nm">UtraCode</span><h2><a href="/vi/projects/utracode/">Làm sao để agent dám nghi ngờ đề bài?</a></h2><p>UtraCode tách yêu cầu bắt buộc khỏi giải pháp đang giả định, rồi giao việc cho nhiều agent và nhờ model của hãng khác kiểm chứng.</p><div class="ans"><span>Đáp số</span> 20+ workflow, 12 vai trò agent</div></li>
-<li><span class="nm">Alp</span><h2><a href="/vi/projects/alp/">Nhiều agent chạy cùng lúc thì trông chúng ở đâu?</a></h2><p>Alp mở rộng dự án mã nguồn mở Paseo, thêm cơ chế điều phối, bộ nhớ dự án và trợ lý thường trực.</p><div class="ans"><span>Đáp số</span> bản fork có thêm điều phối và trợ lý</div></li>
-<li><span class="nm">Check-in hội nghị</span><h2><a href="/vi/projects/event-check-in/">Hơn 800 khách, thời gian rất gấp. Bao giờ xong?</a></h2><p>Hệ thống đăng ký và check-in khuôn mặt cho hội nghị khách hàng ACV 2026. AI agent xây theo kế hoạch tôi đã duyệt.</p><div class="ans"><span>Đáp số</span> 2 ngày cho phần lõi</div></li>
-<li><span class="nm">Kiểm soát ra vào SAC</span><h2><a href="/vi/projects/access-control/">Mất mạng thì cửa có mở được không?</a></h2><p>SAC chấm công và mở cửa bằng khuôn mặt hoặc thẻ NFC, tại văn phòng và sân bay.</p><div class="ans"><span>Đáp số</span> có, app chạy cả khi mất mạng</div></li>
-<li><span class="nm">iACV và kiosk sân bay</span><h2><a href="/vi/projects/iacv/">Viết lại một app kiosk sân bay mất bao lâu?</a></h2><p>Ba app FacePod được viết lại trên SDK Android tuỳ biến, bên cạnh app hành khách iACV.</p><div class="ans"><span>Đáp số</span> khoảng 2 tuần mỗi app</div></li>
-</ul>
-</div></section>
+<div class="wrap"><div class="list-head"><h1>Dự án</h1><p class="lead">Sáu thứ tôi đã xây, mỗi thứ kèm kết quả thật.</p><button type="button" class="still" aria-pressed="false" hidden>Dừng chuyển động</button></div>
+<ul class="deeds">
+<li><div class="charm" data-charm="mirror" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="/vi/projects/face-sdk/">SDK nhận diện khuôn mặt</a></h2><p class="q">Vì sao máy này chậm hơn cả máy rẻ hơn?</p><p>Một số thiết bị nhận diện dùng CPU tiết kiệm điện và có sẵn NPU. Đã bật NPU qua LiteRT, nhưng trên chip Rockchip nó lại đẩy việc về CPU.</p></div>
+  <p class="reply">Dưới 200 ms khi có NPU</p></li>
+<li><div class="charm" data-charm="book" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="/vi/projects/utracode/">UtraCode</a></h2><p class="q">Làm sao để agent dám nghi ngờ đề bài?</p><p>UtraCode tách yêu cầu bắt buộc khỏi giải pháp đang giả định, rồi giao việc cho nhiều agent và nhờ model của hãng khác kiểm chứng.</p></div>
+  <p class="reply">20+ workflow, 12 vai trò agent</p></li>
+<li><div class="charm" data-charm="orb" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="/vi/projects/alp/">Alp</a></h2><p class="q">Nhiều agent chạy cùng lúc thì trông chúng ở đâu?</p><p>Alp mở rộng dự án mã nguồn mở Paseo, thêm cơ chế điều phối, bộ nhớ dự án và trợ lý thường trực.</p></div>
+  <p class="reply">Bản fork có thêm điều phối và trợ lý</p></li>
+<li><div class="charm" data-charm="letter" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="/vi/projects/event-check-in/">Check-in hội nghị</a></h2><p class="q">Hơn 800 khách, thời gian rất gấp. Bao giờ xong?</p><p>Hệ thống đăng ký và check-in khuôn mặt cho hội nghị khách hàng ACV 2026. AI agent xây theo kế hoạch tôi đã duyệt.</p></div>
+  <p class="reply">2 ngày cho phần lõi</p></li>
+<li><div class="charm" data-charm="lock" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="/vi/projects/access-control/">Kiểm soát ra vào SAC</a></h2><p class="q">Mất mạng thì cửa có mở được không?</p><p>SAC chấm công và mở cửa bằng khuôn mặt hoặc thẻ NFC, tại văn phòng và sân bay.</p></div>
+  <p class="reply">Có, app chạy cả khi mất mạng</p></li>
+<li><div class="charm" data-charm="glider" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="/vi/projects/iacv/">iACV và kiosk sân bay</a></h2><p class="q">Viết lại một app kiosk sân bay mất bao lâu?</p><p>Ba app FacePod được viết lại trên SDK Android tuỳ biến, bên cạnh app hành khách iACV.</p></div>
+  <p class="reply">Khoảng 2 tuần mỗi app</p></li>
+</ul></div>
 </main>
-<footer class="end row"><div></div><div class="main"><p>Thấy lời giải nào sai, hoặc có một câu hỏi hay? Viết cho tôi.</p><ul><li><a href="mailto:anh.lp240198@gmail.com">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li><li><a href="/cv/vi/">CV</a></li><li><a href="/vi/feed.xml">RSS</a></li></ul></div></footer>
-</div>
+<footer>
+  <div class="wrap">
+    <h2>Muốn trò chuyện, viết cho tôi nhé</h2>
+    <p><a class="btn" href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/phucanh08">GitHub</a><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a><a href="/vi/feed.xml">RSS</a><a href="/vi/resume/">CV</a></p>
+  </div>
+</footer>
+<script type="module" src="/assets/vi/project.js"></script>
 </body>
 </html>

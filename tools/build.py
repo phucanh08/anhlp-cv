@@ -31,6 +31,7 @@ from pygments.formatters import HtmlFormatter
 from pygments.lexers import get_lexer_by_name
 from pygments.util import ClassNotFound
 
+import site_vi
 from content import (FEATURED, GH, KIT, LAB, LINKEDIN, MAIL, PROJECTS, SHOT_SOURCE, SHOTS, SITE, TOPICS, UI)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -38,6 +39,8 @@ POSTS_DIR = ROOT / "content" / "writing"
 OUTPUTS = ROOT / "tools" / "outputs.txt"  # danh sách tệp của lần build gần nhất, được commit
 LANGS = ("en", "vi")
 PRE = {"en": "/", "vi": "/vi/"}
+HOME = {"en": "/en/", "vi": "/vi/"}  # "/" hiện trang chủ tiếng Việt
+MOVED = {"tu-software-engineer-den-agentic-engineer": "from-software-engineer-to-agentic-engineer"}  # bài đổi tên: tên cũ -> tên mới
 CV = {"en": "/cv/", "vi": "/cv/vi/"}
 OTHER = {"en": "vi", "vi": "en"}
 urls = []  # (đường dẫn, lastmod) cho sitemap
@@ -84,13 +87,13 @@ def page(lang, path, title, desc, body, section="", alt=True, og="home", ld=None
     """path: đường dẫn sau tiền tố ngôn ngữ, ví dụ '' hoặc 'projects/alp/'.
     alt: True nếu trang có bản dịch cùng đường dẫn, hoặc đường dẫn của bản dịch. False nếu chỉ có một ngôn ngữ."""
     t, o = UI[lang], OTHER[lang]
-    here = PRE[lang] + path
+    here = PRE[lang] + path if path else HOME[lang]
     url = SITE + here
     there = PRE[o] + (path if alt is True else alt or f"{section}/")
     hreflang = ""
     if alt:
         en, vi = (here, there) if lang == "en" else (there, here)
-        hreflang = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}">\n' for h, p in (("en", en), ("vi", vi), ("x-default", en)))
+        hreflang = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}">\n' for h, p in (("en", en), ("vi", vi), ("x-default", vi)))
     og_file = f"/assets/og/{og}-{lang}.png"
     if not (ROOT / og_file.lstrip("/")).exists():
         fail(f"thiếu ảnh {og_file}")
@@ -120,7 +123,7 @@ def page(lang, path, title, desc, body, section="", alt=True, og="home", ld=None
 <body>
 <a class="skip" href="#main">{t['skip']}</a>
 <div class="sheet">
-<header class="top"><a class="me" href="{PRE[lang]}"{' aria-current="page"' if not path else ''}>{t['name']}</a><nav aria-label="{t['nav']}">{menu}<a href="{CV[lang]}">CV</a><a href="{there}" hreflang="{o}" lang="{o}">{t['other']}</a></nav><button type="button" data-toggle data-dark="{t['dark']}" data-light="{t['light']}" hidden>{t['dark']}</button></header>
+<header class="top"><a class="me" href="{HOME[lang]}"{' aria-current="page"' if not path else ''}>{t['name']}</a><nav aria-label="{t['nav']}">{menu}<a href="{CV[lang]}">CV</a><a href="{there}" hreflang="{o}" lang="{o}">{t['other']}</a></nav><button type="button" data-toggle data-dark="{t['dark']}" data-light="{t['light']}" hidden>{t['dark']}</button></header>
 <main id="main"{f' class="{main_class}"' if main_class else ''}>
 {body}</main>
 {footer(lang)}</div>
@@ -231,7 +234,7 @@ def home(lang):
     body += row(t["solved"], f"<h2>{t['projects']}</h2>\n" + problem_list(lang, "h3", skip=FEATURED), attrs=' id="projects"')
     body += row(t["unsolved"], f"<h2>{t['lab']}</h2>\n" + lab_list(lang, "h3"), attrs=' id="lab"')
     body += row(t["reusable"], f"<h2>{t['kit']}</h2>\n" + kit_list(lang))
-    ld = {"@context": "https://schema.org", "@type": "Person", "name": t["name"], "url": SITE + base, "image": SITE + "/avatar.jpeg",
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": t["name"], "url": SITE + HOME[lang], "image": SITE + "/avatar.jpeg",
           "jobTitle": t["job"], "sameAs": ["https://github.com/phucanh08", LINKEDIN]}
     page(lang, "", f"{t['name']} | {t['job']}", t["desc"], body, ld=ld)
 
@@ -464,6 +467,14 @@ def render(post):
     return MD.renderer.render(out, MD.options, env), toc
 
 
+def article_ld(post):
+    lang, t = post["lang"], UI[post["lang"]]
+    return {"@context": "https://schema.org", "@type": "Article", "headline": post["title"], "description": post["description"], "inLanguage": lang,
+          "datePublished": str(post["date"]), "dateModified": str(post["updated"] or post["date"]), "keywords": post["tags"], "mainEntityOfPage": SITE + post["url"],
+          "image": f"{SITE}/assets/og/post-{post['slug']}-{lang}.png",
+          "author": {"@type": "Person", "name": t["name"], "url": SITE + HOME[lang]}}
+
+
 def post_page(post):
     lang = post["lang"]
     t = UI[lang]
@@ -483,10 +494,7 @@ def post_page(post):
 <div class="row sec"><div class="m">{contents}</div><article class="main body">
 {html}</article></div>
 """
-    ld = {"@context": "https://schema.org", "@type": "Article", "headline": post["title"], "description": post["description"], "inLanguage": lang,
-          "datePublished": str(post["date"]), "dateModified": str(post["updated"] or post["date"]), "keywords": post["tags"], "mainEntityOfPage": SITE + post["url"],
-          "image": f"{SITE}/assets/og/post-{post['slug']}-{lang}.png",
-          "author": {"@type": "Person", "name": t["name"], "url": SITE + PRE[lang]}}
+    ld = article_ld(post)
     page(lang, f"writing/{post['slug']}/", f"{post['title']} | {t['name']}", post["description"], body, section="writing",
          alt=f"writing/{post['translation']}/" if post["translation"] else False, og=f"post-{post['slug']}", ld=ld, kind="article",
          lastmod=post["updated"] or post["date"], main_class="post")
@@ -510,7 +518,7 @@ def rss(lang, posts):
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>{t['name']}</title>
-<link>{SITE}{PRE[lang]}</link>
+<link>{SITE}{HOME[lang]}</link>
 <atom:link href="{SITE}{PRE[lang]}feed.xml" rel="self" type="application/rss+xml"/>
 <description>{esc(t['writing_desc'])}</description>
 <language>{lang}</language>
@@ -571,55 +579,149 @@ def og_image(name, lang, label, text):
     written.add(f)
 
 
+def og_vi(name, label, text):
+    """Ảnh chia sẻ 1200x630 cho trang tiếng Việt: pháp sư bên phải, một câu bên trái, màu của thiết kế mới."""
+    fs = {n: [ImageFont.truetype(ROOT / f"assets/vi/fonts/grenze-{s}.woff2", n) for s in ("latin", "vietnamese")] for n in (120, 100, 86, 74, 64, 56, 48, 34)}
+
+    def pick(size, ch):
+        o = ord(ch)
+        return fs[size][o in (0x102, 0x103, 0x110, 0x111, 0x128, 0x129, 0x168, 0x169, 0x1A0, 0x1A1, 0x1AF, 0x1B0) or 0x1EA0 <= o <= 0x1EF9]
+
+    def width(size, s):
+        return sum(pick(size, ch).getlength(ch) for ch in s)
+
+    def draw_text(x, y, s, size, fill):
+        for ch in s:
+            d.text((x, y), ch, font=pick(size, ch), fill=fill, anchor="ls")
+            x += pick(size, ch).getlength(ch)
+    night = (11, 19, 34)
+    img = Image.new("RGB", (1200, 630), night)
+    art = Image.open(ROOT / "assets/vi/img/mage.webp").convert("RGB").resize((760, 760), Image.LANCZOS)
+    fade = Image.linear_gradient("L").rotate(90).resize((760, 760)).point(lambda v: min(255, max(0, (v - 20) * 3)))
+    img.paste(art, (440, -40), fade)
+    d = ImageDraw.Draw(img)
+    for size in (120, 100, 86, 74, 64, 56, 48):
+        lines = [""]
+        for word in text.split():
+            trial = f"{lines[-1]} {word}".strip()
+            if width(size, trial) <= 560:
+                lines[-1] = trial
+            else:
+                lines.append(word)
+        if len(lines) * size * 1.08 <= 400 and max(width(size, x) for x in lines) <= 560:
+            break
+    y = 80 + (430 - len(lines) * size * 1.08) / 2 + size * .8
+    for i, line in enumerate(lines):
+        draw_text(64, y + i * size * 1.08, line, size, (236, 230, 216))
+    draw_text(64, 570, label, 34, (201, 162, 106))
+    f = ROOT / f"assets/og/{name}-vi.png"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    img.quantize(128).save(f, optimize=True)
+    written.add(f)
+
+
+# ---------- Trang tiếng Việt ----------
+
+def put_vi(path, title, desc, html, og="home", alt="", ld=None, post=None, at=None):
+    """Điền {{META}} rồi ghi trang. path: phần sau /vi/. alt: đường dẫn trang tiếng Anh tương ứng. at: nơi ghi nếu khác địa chỉ chính."""
+    url = f"{SITE}/vi/{path}"
+    image = f"{SITE}/assets/og/{og}-vi.png"
+    langs = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}">\n' for h, p in (("en", alt), ("vi", f"/vi/{path}"), ("x-default", f"/vi/{path}"))) if alt else ""
+    extra = f'<meta property="article:published_time" content="{post["date"]}">\n' if post else ""
+    data = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>\n' if ld else ""
+    meta = f"""<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+{langs}<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="{'article' if post else 'website'}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{UI['vi']['name']}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{extra}<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{feed_link("vi")}{data}"""
+    if path == "404":
+        meta = f'<title>{esc(title)}</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+    html = html.replace("{{META}}", meta)
+    if left := re.findall(r"{{[A-Z]+}}", html):
+        fail(f"{path}: chưa điền {left}")
+    save(at or f"/vi/{path}", html)
+    if not at:
+        urls.append((f"/vi/{path}", (post["updated"] or post["date"]) if post else None))
+
+
+def site_in_vietnamese():
+    t = UI["vi"]
+    person = {"@context": "https://schema.org", "@type": "Person", "name": t["name"], "url": SITE + "/vi/", "image": SITE + "/avatar.jpeg",
+              "jobTitle": t["job"], "sameAs": ["https://github.com/phucanh08", LINKEDIN]}
+    title, desc = f"{t['name']} | Kỹ sư xây công cụ cho AI agent", "Lê Phúc Anh, kỹ sư ở Hà Nội. Tôi xây công cụ để nhiều AI agent cùng làm một việc, và viết lại những gì học được, kể cả lúc làm sai."
+    svg = (POSTS_DIR / "from-software-engineer-to-agentic-engineer" / "so-do-1.svg").read_text(encoding="utf-8")
+    html = (site_vi.root / "home.html").read_text(encoding="utf-8").replace("{{DIAGRAM}}", svg)
+    put_vi("", title, desc, html, alt="/en/", ld=person)
+    put_vi("", title, desc, html, alt="/en/", ld=person, at="/")
+    if POSTS:
+        site_vi.writing([(p, TOPICS[p["topic"]]["vi"], day(p["date"], "vi")) for p in visible_posts("vi")])
+    for path, title, desc, og, html in site_vi.PAGES:
+        put_vi(path, title, desc, html, og, alt="" if path in ("404", "resume/") else f"/{path}", at="/404.html" if path == "404" else None)
+    for p in POSTS:
+        if p["lang"] == "vi":
+            body, toc = render(p)
+            put_vi(f"writing/{p['slug']}/", f"{p['title']} | {t['name']}", p["description"], site_vi.article(p, body, toc, TOPICS[p["topic"]]["vi"], day(p["date"], "vi")),
+                   og=f"post-{p['slug']}", alt=f"/writing/{p['translation']}/" if p["translation"] else "", ld=article_ld(p), post=p)
+    for old, new in MOVED.items():
+        to = f"/vi/writing/{new}/"
+        save(f"/vi/writing/{old}/", f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài viết đã chuyển địa chỉ | {t['name']}</title>
+<link rel="canonical" href="{SITE}{to}">
+<script>{{const m={json.dumps(site_vi.ANCHORS.get(new, {}))},h=location.hash.slice(1);location.replace({json.dumps(to)}+(h?'#'+(m[h]||h):''))}}</script>
+<noscript><meta http-equiv="refresh" content="0;url={to}"></noscript>
+</head>
+<body><h1>Bài viết đã chuyển địa chỉ</h1><p><a href="{to}">Đọc bài ở địa chỉ mới</a></p></body>
+</html>
+""")
+
+
 # ---------- Chạy ----------
 
 POSTS = load_posts()
 
 if __name__ == "__main__":
     host = SITE.removeprefix("https://")
-    for lang in LANGS:
-        t = UI[lang]
-        og_image("home", lang, host, t["hero"])
-        for p in PROJECTS:
-            og_image(p["slug"], lang, f"{p[lang]['name']} · {host}", p[lang]["q"])
+    t = UI["en"]
+    og_image("home", "en", host, t["hero"])
+    og_vi("home", host, "Alohomora!")
+    for p in PROJECTS:
+        og_image(p["slug"], "en", f"{p['en']['name']} · {host}", p["en"]["q"])
+        og_vi(p["slug"], host, p["vi"]["name"])
     for p in POSTS:
-        og_image(f"post-{p['slug']}", p["lang"], f"{day(p['date'], p['lang'])} · {host}", p["title"])
-    for lang in LANGS:
-        t = UI[lang]
-        home(lang)
-        if POSTS:
-            index(lang, "writing", row("", post_list(lang, visible_posts(lang), "h2")))
-        index(lang, "projects", row(t["solved"], problem_list(lang, "h2")))
-        index(lang, "lab", row(t["unsolved"], lab_list(lang, "h2")) + row(t["reusable"], f"<h2>{t['kit']}</h2>\n" + kit_list(lang)))
-        for i in range(len(PROJECTS)):
-            project(lang, i)
+        if p["lang"] == "vi":
+            og_vi(f"post-{p['slug']}", host, site_vi.split(p["title"])[0])
+        else:
+            og_image(f"post-{p['slug']}", "en", f"{day(p['date'], 'en')} · {host}", p["title"])
+    home("en")
+    if POSTS:
+        index("en", "writing", row("", post_list("en", visible_posts("en"), "h2")))
+    index("en", "projects", row(t["solved"], problem_list("en", "h2")))
+    index("en", "lab", row(t["unsolved"], lab_list("en", "h2")) + row(t["reusable"], f"<h2>{t['kit']}</h2>\n" + kit_list("en")))
+    for i in range(len(PROJECTS)):
+        project("en", i)
     for p in POSTS:
-        post_page(p)
+        if p["lang"] == "en":
+            post_page(p)
+    site_in_vietnamese()
     if POSTS:
         rss("en", POSTS)
     if feed_url("vi") == "/vi/feed.xml":
         rss("vi", [p for p in POSTS if p["lang"] == "vi"])
 
-    save("/404.html", f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Page not found | {UI['en']['name']}</title>
-{HEAD}<script>{THEME_JS}</script>
-</head>
-<body>
-<a class="skip" href="#main">{UI['en']['skip']}</a>
-<div class="sheet">
-<header class="top"><a class="me" href="/">{UI['en']['name']}</a><nav aria-label="{UI['en']['nav']}"><a href="/projects/">{UI['en']['projects']}</a><a href="/cv/">CV</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></nav><button type="button" data-toggle data-dark="Dark" data-light="Light" hidden>Dark</button></header>
-<main id="main"><div class="hero row small"><div class="m">404</div><div class="main"><h1>There is no page here.</h1><p class="intro">The address may be mistyped, or the page has moved. Try the <a href="/">home page</a>.</p>
-<p class="intro" lang="vi">Không có trang nào ở địa chỉ này. Về <a href="/vi/">trang chủ tiếng Việt</a>.</p></div></div>
-</main>
-</div>
-</body>
-</html>
-""")
     pages = urls + [(CV["en"], None), (CV["vi"], None)]
     save("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
          + "".join(f"<url><loc>{SITE}{u}</loc>{f'<lastmod>{m}</lastmod>' if m else ''}</url>\n" for u, m in pages) + "</urlset>\n")

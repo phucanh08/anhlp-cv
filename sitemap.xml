@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://profile.anhlp.com/</loc></url>
+<url><loc>https://profile.anhlp.com/en/</loc></url>
 <url><loc>https://profile.anhlp.com/writing/</loc></url>
 <url><loc>https://profile.anhlp.com/projects/</loc></url>
 <url><loc>https://profile.anhlp.com/lab/</loc></url>
@@ -11,16 +11,17 @@
 <url><loc>https://profile.anhlp.com/projects/access-control/</loc></url>
 <url><loc>https://profile.anhlp.com/projects/iacv/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/</loc></url>
-<url><loc>https://profile.anhlp.com/vi/writing/</loc></url>
-<url><loc>https://profile.anhlp.com/vi/projects/</loc></url>
-<url><loc>https://profile.anhlp.com/vi/lab/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/projects/face-sdk/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/projects/utracode/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/projects/alp/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/projects/event-check-in/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/projects/access-control/</loc></url>
 <url><loc>https://profile.anhlp.com/vi/projects/iacv/</loc></url>
-<url><loc>https://profile.anhlp.com/vi/writing/tu-software-engineer-den-agentic-engineer/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://profile.anhlp.com/vi/projects/</loc></url>
+<url><loc>https://profile.anhlp.com/vi/lab/</loc></url>
+<url><loc>https://profile.anhlp.com/vi/resume/</loc></url>
+<url><loc>https://profile.anhlp.com/vi/writing/</loc></url>
+<url><loc>https://profile.anhlp.com/vi/writing/from-software-engineer-to-agentic-engineer/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://profile.anhlp.com/cv/</loc></url>
 <url><loc>https://profile.anhlp.com/cv/vi/</loc></url>
 </urlset>

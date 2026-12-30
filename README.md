@@ -2,7 +2,7 @@
 
 | Trang | Tiếng Anh | Tiếng Việt |
 |---|---|---|
-| Profile | https://profile.anhlp.com/ | https://profile.anhlp.com/vi/ |
+| Profile | https://profile.anhlp.com/en/ | https://profile.anhlp.com/vi/, cũng hiện ở https://profile.anhlp.com/ |
 | CV | https://profile.anhlp.com/cv/ | https://profile.anhlp.com/cv/vi/ |
 
 HTML được sinh sẵn rồi commit. GitHub Pages đăng nhánh `main`, push là lên site.
@@ -19,9 +19,12 @@ python3 -m http.server 8000      # mở http://localhost:8000/vi/
 
 | Muốn sửa | Sửa ở đâu |
 |---|---|
-| Chữ trên trang chủ, Dự án, Lab | `tools/content.py`, cả bản `en` và `vi` |
-| Giao diện | `assets/site.css` |
-| Khung trang, metadata, RSS | `tools/build.py` |
+| Chữ của dự án và Lab | `tools/content.py`, cả bản `en` và `vi` |
+| Trang chủ tiếng Việt | `tools/vi/home.html` |
+| Sơ yếu lý lịch, danh sách, trang 404, khung bài viết tiếng Việt | `tools/site_vi.py`, `tools/vi/post.html` |
+| Giao diện tiếng Việt | `assets/vi/` |
+| Giao diện tiếng Anh (thiết kế cũ) | `assets/site.css` |
+| Khung trang tiếng Anh, metadata, RSS | `tools/build.py` |
 | Bài viết | `content/writing/` |
 | CV | `cv/`, viết tay. Sửa một bản thì sửa cả bản còn lại. Khối `web-only` không xuất hiện khi in |
 
@@ -63,5 +66,7 @@ Ngoài Markdown thường, bài viết dùng được:
 - Ghi chú: `> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`.
 - Ảnh đặt trong `content/writing/<ten-bai>/`: `![Mô tả ảnh](anh.webp "Chú thích")`. Tệp SVG được chèn thẳng vào trang nên đổi màu theo nền.
 - Sơ đồ mermaid: giữ khối `mermaid` trong bài và đặt hình vẽ sẵn `so-do-1.svg`, `so-do-2.svg`... trong thư mục ảnh của bài, theo thứ tự. Đoạn chữ nghiêng ngay dưới khối là chú thích. `check.py` báo lỗi nếu hình thiếu hoặc thừa nút, nhãn, mũi tên.
+
+Đổi tên bài đã đăng thì thêm tên cũ vào `MOVED` trong `tools/build.py` để link cũ tự chuyển sang link mới. Neo tiếng Anh, món đồ cạnh tiêu đề và thanh trong bảng của từng bài khai báo ở cuối `tools/site_vi.py`.
 
 Bài bị xóa, đổi tên hoặc chuyển về `draft` thì lần build sau tự gỡ HTML, RSS và ảnh của nó, dựa trên danh sách trong `tools/outputs.txt`.

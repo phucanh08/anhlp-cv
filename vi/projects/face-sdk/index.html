@@ -2,13 +2,13 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SDK nhận diện khuôn mặt | Lê Phúc Anh</title>
 <meta name="description" content="Nhận diện ngay trên thiết bị, cho máy chấm công và FacePod sân bay">
 <link rel="canonical" href="https://profile.anhlp.com/vi/projects/face-sdk/">
 <link rel="alternate" hreflang="en" href="https://profile.anhlp.com/projects/face-sdk/">
 <link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/projects/face-sdk/">
-<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/projects/face-sdk/">
+<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/vi/projects/face-sdk/">
 <meta property="og:title" content="SDK nhận diện khuôn mặt | Lê Phúc Anh">
 <meta property="og:description" content="Nhận diện ngay trên thiết bị, cho máy chấm công và FacePod sân bay">
 <meta property="og:type" content="website">
@@ -20,50 +20,62 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Lê Phúc Anh" href="/vi/feed.xml">
-<script>(()=>{const r=document.documentElement,k='theme';if(!CSS.supports('color','light-dark(red,red)'))return;try{const t=localStorage.getItem(k);if(t==='dark'||t==='light')r.dataset.theme=t}catch{}addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-toggle]'),m=matchMedia('(prefers-color-scheme:dark)'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,p=()=>{b.textContent=dark()?b.dataset.light:b.dataset.dark};b.hidden=false;p();m.addEventListener('change',p);b.addEventListener('click',()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch{}p()})})})()</script>
+<meta name="theme-color" content="#0b1322">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="/assets/vi/fonts/grenze-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/vi/style.css">
+<link rel="stylesheet" href="/assets/vi/post.css">
+<link rel="stylesheet" href="/assets/vi/project.css">
+<link rel="stylesheet" href="/assets/vi/sheet.css">
 </head>
 <body>
 <a class="skip" href="#main">Tới nội dung chính</a>
-<div class="sheet">
-<header class="top"><a class="me" href="/vi/">Lê Phúc Anh</a><nav aria-label="Menu chính"><a href="/vi/writing/">Viết</a><a href="/vi/projects/" aria-current="true">Dự án</a><a href="/vi/lab/">Lab</a><a href="/cv/vi/">CV</a><a href="/projects/face-sdk/" hreflang="en" lang="en">English</a></nav><button type="button" data-toggle data-dark="Nền tối" data-light="Nền sáng" hidden>Nền tối</button></header>
-<main id="main" class="project">
-<div class="hero row"><div class="m"></div><div class="main"><h1><span class="nm">SDK nhận diện khuôn mặt</span> Vì sao máy này chậm hơn cả máy rẻ hơn?</h1><p class="desc">Nhận diện ngay trên thiết bị, cho máy chấm công và FacePod sân bay</p></div><div class="side"><dl><div><dt>Vai trò</dt><dd>Phát triển SDK, ETC</dd></div><div><dt>Thời gian</dt><dd>Từ 2025</dd></div><div><dt>Trạng thái</dt><dd>Đang sử dụng</dd></div><div><dt>Công nghệ</dt><dd>C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java</dd></div></dl></div></div>
-<section class="sec row part"><div class="m"><h2>Cho</h2></div><div class="main"><p>Một số thiết bị nhận diện dùng CPU tiết kiệm điện và có sẵn NPU. Đã bật NPU qua LiteRT, nhưng trên chip Rockchip nó lại đẩy việc về CPU.</p></div></section>
-<section class="sec row part"><div class="m"><h2>Tìm</h2></div><div class="main"><p>Vì sao máy chậm, và làm sao để chính các máy đó nhanh hơn.</p></div></section>
-<section class="sec row part"><div class="m"><h2>Giải</h2></div><div class="main"><p>Chọn cách chạy theo từng dòng chip. NCNN nhanh hơn rõ rệt trên Qualcomm nhưng lại chậm hơn trên RK3568. Vì vậy máy Qualcomm dùng NCNN, còn máy Rockchip có NPU phù hợp thì chạy pipeline trên NPU, chỉ để bước phát hiện khuôn mặt ở CPU.</p>
-<ol class="route">
-<li>Camera</li>
-<li>Phát hiện</li>
-<li>Bám theo</li>
-<li>Căn chỉnh</li>
-<li>Chống giả mạo</li>
-<li>Embedding</li>
-<li>Tìm kiếm</li>
-</ol>
-<ul class="points">
-<li>Xây dựng pipeline C++ qua JNI/NDK, từ khung hình camera đến tìm kiếm 1:N bằng USearch.</li>
-<li>Thử LiteRT có bật NPU trước. Trên chip Rockchip, nó lại chạy bằng CPU.</li>
-<li>Chuyển sang NCNN. Trên Qualcomm nhanh hơn rõ rệt, nhưng trên RK3568 lại chậm hơn.</li>
-<li>Với Qualcomm: giữ NCNN và ghim các luồng vào nhân CPU mạnh.</li>
-<li>Với Rockchip: chuyển model sang RKNN để chạy trên NPU, đối chiếu đầu ra với bản gốc. Bước phát hiện khuôn mặt vẫn ở CPU.</li>
-<li>Tự quay về NCNN khi không dùng được NPU.</li>
-<li>Kết hợp nhiều model chống giả mạo thành một kết quả liveness.</li>
-</ul>
-</div></section>
-<section class="sec row part"><div class="m"><h2>Đáp số</h2></div><div class="main"><div class="ans big first">dưới 200 ms khi có NPU</div>
-<div class="plot"><table><caption>Thời gian một lượt nhận diện</caption><tbody>
-<tr><th scope="row">Trước, trên CPU tiết kiệm điện</th><td><div class="bar" style="--v:1"><i></i>khoảng 2.000 ms</div></td></tr>
-<tr><th scope="row">Trung bình hiện nay</th><td><div class="bar" style="--v:0.2"><i></i>dưới 400 ms</div></td></tr>
-<tr><th scope="row">Trên máy có NPU</th><td><div class="bar" style="--v:0.1"><i></i>dưới 200 ms</div></td></tr>
-</tbody></table><p>Hai thanh dưới vẽ ở mức trần của con số.</p></div>
-</div></section>
-<div class="sec row"><div class="m">Bài toán tiếp theo</div><div class="main"><p class="nextp"><a href="/vi/projects/utracode/">Làm sao để agent dám nghi ngờ đề bài?</a></p></div></div>
-</main>
-<footer class="end row"><div></div><div class="main"><p>Thấy lời giải nào sai, hoặc có một câu hỏi hay? Viết cho tôi.</p><ul><li><a href="mailto:anh.lp240198@gmail.com">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li><li><a href="/cv/vi/">CV</a></li><li><a href="/vi/feed.xml">RSS</a></li></ul></div></footer>
+<header class="top wrap">
+  <a class="name" href="/vi/">Lê Phúc Anh</a>
+  <nav aria-label="Menu chính"><a href="/vi/writing/" lang="en">Articles</a><a href="/vi/projects/" aria-current="true" lang="en">Projects</a><a href="/vi/lab/" lang="en">Lab</a><a href="/vi/resume/" lang="en">Resume</a></nav>
+  <div class="tools"><button type="button" data-theme-toggle>Nền sáng</button></div>
+</header>
+<main id="main">
+<div class="head"><div class="wrap">
+  <div><h1>SDK nhận diện khuôn mặt</h1><p class="ask">Vì sao máy này chậm hơn cả máy rẻ hơn?</p><p class="reply">Dưới 200 ms khi có NPU</p><button type="button" class="still" aria-pressed="false" hidden>Dừng chuyển động</button></div>
+  <div class="charm" data-charm="mirror" aria-hidden="true"><canvas width="800" height="800"></canvas></div>
+</div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>Vai trò</dt><dd>Phát triển SDK, ETC</dd></div><div><dt>Thời gian</dt><dd>Từ 2025</dd></div><div><dt>Trạng thái</dt><dd>Đang sử dụng</dd></div><div class="long"><dt>Công nghệ</dt><dd>C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java</dd></div></dl>
+<div class="story">
+<h2>Bối cảnh</h2>
+<p>Một số thiết bị nhận diện dùng CPU tiết kiệm điện và có sẵn NPU. Đã bật NPU qua LiteRT, nhưng trên chip Rockchip nó lại đẩy việc về CPU.</p>
+<p>Điều cần tìm là vì sao máy chậm, và làm sao để chính các máy đó nhanh hơn.</p>
+<h2>Cách làm</h2>
+<p>Chọn cách chạy theo từng dòng chip. NCNN nhanh hơn rõ rệt trên Qualcomm nhưng lại chậm hơn trên RK3568. Vì vậy máy Qualcomm dùng NCNN, còn máy Rockchip có NPU phù hợp thì chạy pipeline trên NPU, chỉ để bước phát hiện khuôn mặt ở CPU.</p>
+<ol class="route wide"><li style="--i:0">Camera</li><li style="--i:1">Phát hiện</li><li style="--i:2">Bám theo</li><li style="--i:3">Căn chỉnh</li><li style="--i:4">Chống giả mạo</li><li style="--i:5">Embedding</li><li style="--i:6">Tìm kiếm</li></ol>
+<figure class="map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 456 306" role="img" aria-labelledby="chip-t chip-d" font-size="13.5"><title id="chip-t">Chọn cách chạy theo dòng chip</title><desc id="chip-d">Từ thiết bị xét dòng chip. Qualcomm chạy NCNN, ghim luồng vào nhân CPU mạnh. Rockchip có NPU phù hợp chạy RKNN trên NPU, bước phát hiện khuôn mặt ở CPU. Khi không dùng được NPU thì quay về NCNN.</desc>
+<defs><marker id="chip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+<path class="e" data-edge="D --&gt; Q" d="M220 44L220 78" marker-end="url(#chip)"/>
+<path class="e" data-edge="Q --&gt; N" d="M130 116L96 116L96 208" marker-end="url(#chip)"/>
+<path class="e" data-edge="Q --&gt; R" d="M310 116L344 116L344 208" marker-end="url(#chip)"/>
+<path class="e dash" data-edge="R --&gt; N" d="M344 266L344 298L96 298L96 270" marker-end="url(#chip)"/>
+<g class="n" data-node="D"><rect x="160" y="8" width="120" height="36"/><text x="220" y="30.5" text-anchor="middle">Thiết bị</text></g>
+<g class="n" data-node="Q"><path d="M220 78L310 116L220 154L130 116Z"/><text x="220" y="120.5" text-anchor="middle">Dòng chip nào?</text></g>
+<g class="n strong" data-node="N"><rect x="-6" y="208" width="204" height="58"/><text x="96" y="232" text-anchor="middle">NCNN</text><text class="l" x="96" y="251" text-anchor="middle">ghim luồng vào nhân CPU mạnh</text></g>
+<g class="n strong" data-node="R"><rect x="246" y="208" width="196" height="58"/><text x="344" y="232" text-anchor="middle">RKNN trên NPU</text><text class="l" x="344" y="251" text-anchor="middle">phát hiện khuôn mặt ở CPU</text></g>
+<text class="l" x="90" y="180" text-anchor="end">Qualcomm</text><text class="l" x="350" y="172" text-anchor="start">Rockchip</text><text class="l" x="350" y="187" text-anchor="start">có NPU phù hợp</text><text class="l" x="220" y="290" text-anchor="middle">không dùng được NPU</text></svg>
+<figcaption>Chọn cách chạy theo từng dòng chip.</figcaption></figure>
+<ul class="points"><li>Xây dựng pipeline C++ qua JNI/NDK, từ khung hình camera đến tìm kiếm 1:N bằng USearch.</li><li>Thử LiteRT có bật NPU trước. Trên chip Rockchip, nó lại chạy bằng CPU.</li><li>Chuyển sang NCNN. Trên Qualcomm nhanh hơn rõ rệt, nhưng trên RK3568 lại chậm hơn.</li><li>Với Qualcomm: giữ NCNN và ghim các luồng vào nhân CPU mạnh.</li><li>Với Rockchip: chuyển model sang RKNN để chạy trên NPU, đối chiếu đầu ra với bản gốc. Bước phát hiện khuôn mặt vẫn ở CPU.</li><li>Tự quay về NCNN khi không dùng được NPU.</li><li>Kết hợp nhiều model chống giả mạo thành một kết quả liveness.</li></ul>
+<h2>Kết quả</h2>
+<figure class="race"><dl><div style="--t:2s;--w:100%"><dt>Trước, trên CPU tiết kiệm điện</dt><dd>khoảng 2.000 ms</dd><i></i></div><div style="--t:0.4s;--w:20%"><dt>Trung bình hiện nay</dt><dd>dưới 400 ms</dd><i></i></div><div style="--t:0.2s;--w:10%"><dt>Trên máy có NPU</dt><dd>dưới 200 ms</dd><i></i></div></dl><figcaption>Thời gian một lượt nhận diện. Hai thanh dưới vẽ ở mức trần của con số. <button type="button" class="again">Chạy lại</button></figcaption></figure>
+<div class="next"><div class="charm" data-charm="book" aria-hidden="true"><canvas width="260" height="260"></canvas></div><div><p class="meta">Dự án tiếp theo</p><a href="/vi/projects/utracode/">UtraCode</a><p>Làm sao để agent dám nghi ngờ đề bài?</p></div></div>
 </div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Muốn trò chuyện, viết cho tôi nhé</h2>
+    <p><a class="btn" href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/phucanh08">GitHub</a><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a><a href="/vi/feed.xml">RSS</a><a href="/vi/resume/">CV</a></p>
+  </div>
+</footer>
+<script type="module" src="/assets/vi/project.js"></script>
 </body>
 </html>

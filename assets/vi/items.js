@@ -3,7 +3,7 @@ import { makeFlask } from './flask.js';
    Mỗi hàm trả về { draw(ms, active), call(), lean(v) } giống flask.js. */
 const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = k => { k = clamp(k); return k * k * (3 - 2 * k); }, out = k => 1 - (1 - clamp(k)) ** 3;
 const picture = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
-export const load = names => Promise.all(names.map(n => picture(`img/${n}.webp`)));
+export const load = names => Promise.all(names.map(n => picture(new URL(`img/${n}.webp`, import.meta.url).href)));
 export const isDay = () => document.documentElement.dataset.theme === 'light';
 export const glow = (g, x, y, r, c, a, sy = 1) => { g.save(); g.translate(x, y); g.scale(1, sy); const q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, `rgba(${c},${a})`); q.addColorStop(.4, `rgba(${c},${a * .35})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); };
 export const spark = (g, x, y, r, a) => { glow(g, x, y, r, '90,190,255', a * .8); glow(g, x, y, r * .3, '240,252,255', a); };
