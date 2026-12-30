@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Từ Software Engineer đến Agentic Engineer: ALP, UltraCode và hành trình xây dựng một harness thích nghi với con người | Lê Phúc Anh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1322">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="fonts/grenze-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="post.css">
+</head>
+<body class="post">
+<a class="skip" href="#main">Tới nội dung chính</a>
+<header class="top wrap">
+  <a class="name" href="./">Lê Phúc Anh</a>
+  <nav aria-label="Menu chính"><a href="writing.html" aria-current="true" lang="en">Articles</a><a href="projects.html" lang="en">Projects</a><a href="lab.html" lang="en">Lab</a><a href="resume.html" lang="en">Resume</a></nav>
+  <div class="tools"><button type="button" data-theme-toggle>Nền sáng</button></div>
+</header>
+<main id="main">
+<div class="scene">
+  <div class="art"><img class="night" src="img/debate.webp" width="1344" height="768" fetchpriority="high" alt="Pháp sư đội mũ rộng vành, khăn đỏ che nửa mặt, ngồi bên bàn trong thư phòng lâu đài, tựa cằm xem hai linh thể nhỏ vờn nhau trên không: sư tử lửa và rắn băng có mào. Trên bàn có laptop, sách và nến."><img class="dawn" src="img/debate-day.webp" width="1344" height="768" loading="lazy" alt="Pháp sư đội mũ rộng vành, khăn đỏ che nửa mặt, ngồi bên bàn trong thư phòng lâu đài, tựa cằm xem hai linh thể nhỏ vờn nhau trên không: sư tử lửa và rắn băng có mào. Trên bàn có laptop, sách và nến."><canvas aria-hidden="true"></canvas></div>
+  <div class="wrap title">
+    <h1>Từ Software Engineer đến Agentic Engineer<span class="colon">: </span><small>ALP, UltraCode và hành trình xây dựng một harness thích nghi với con người</small></h1>
+    <p class="lead">Những bài học từ việc xây dựng ALP: Dynamic Workflow, phản biện đa model, context engineering và trách nhiệm của người kỹ sư.</p>
+    <p class="meta">Phúc Anh, <time datetime="2026-12-30">30/12/2026</time>. Dự án liên quan: <a href="projects-alp.html">Alp</a></p>
+    <button type="button" class="still" aria-pressed="false" hidden>Dừng chuyển động</button>
+  </div>
+</div>
+<div class="wrap read">
+  <details class="toc" open><summary>Trong bài</summary><nav aria-label="Trong bài"><ol><li><a href="#delegate-without-losing-sight">1. Giao việc nhưng không mất quyền quan sát</a></li><li><a href="#optimizing-the-wrong-thing">2. Khi tôi tối ưu nhầm thứ</a></li><li><a href="#removing-every-skill">3. Thử xóa toàn bộ skill</a></li><li><a href="#ultracode-workflows-shaped-by-the-problem">4. UltraCode: để workflow được tạo theo bài toán</a></li><li><a href="#alp-today-from-principles-to-implementation">5. ALP hôm nay: từ nguyên tắc đến implementation</a></li><li><a href="#human-on-the-loop">6. Human-on-the-loop: context sạch cho cả con người</a></li><li><a href="#software-engineers-as-agentic-engineers">7. Software Engineer nên trở thành Agentic Engineer</a></li><li><a href="#alp-next-a-harness-for-everyone">8. ALP sau này: harness của mỗi người</a></li><li><a href="#what-i-want-to-measure-next">9. Tôi muốn đo điều gì tiếp theo?</a></li><li><a href="#closing">Kết</a></li><li><a href="#references-and-source-code">Tài liệu tham khảo và source code</a></li></ol></nav></details>
+  <article class="prose">
+<p>Đầu năm 2026, tôi vẫn dành phần lớn thời gian viết code bằng tay cho một AI SDK trên Android. Dự án được phát triển bằng C++ và Java. Khi gặp một vấn đề, tôi tìm tài liệu trên Google, trao đổi với ChatGPT Web, thử nghiệm rồi quay trở lại codebase.</p>
+<p>Cuối năm, vấn đề khiến tôi dành nhiều thời gian suy nghĩ lại khác hẳn: làm thế nào để tổ chức công việc giữa những AI Agent đã có khả năng đọc, sửa và kiểm thử code?</p>
+<p>Sự thay đổi ấy dẫn tôi đến <a href="https://github.com/phucanh08/alp">ALP</a>. Ban đầu, tôi chỉ muốn Claude Code và Codex làm việc cùng nhau mà không phải thiết lập lại môi trường mỗi lần giao việc. Sau nhiều lần thêm rồi bỏ skill, thay đổi kiến trúc và nghiên cứu Dynamic Workflow, tôi nhận ra thứ mình tìm kiếm không đơn thuần là một công cụ lập trình tốt hơn.</p>
+<p>Tôi đang tìm kiếm một phương pháp làm việc khác: để AI đảm nhận nhiều công việc thực thi hơn, nhưng người kỹ sư vẫn hiểu hệ thống, làm chủ bài toán và chịu trách nhiệm về sản phẩm.</p>
+<div class="open"><h2 id="delegate-without-losing-sight">1. Giao việc nhưng không mất quyền quan sát</h2><span class="charm" data-charm="explorer" aria-hidden="true"><canvas width="400" height="400"></canvas></span></div>
+<p>Khi sử dụng Claude Code và Codex, tôi thường muốn một bên triển khai, bên còn lại review. Có lúc tôi muốn cả hai cùng phân tích một vấn đề trước khi chọn giải pháp.</p>
+<p>Điều bất tiện là khi Claude giao việc cho Codex, tôi không dễ nhìn thấy Codex đang làm gì, đang hiểu yêu cầu theo hướng nào hay mắc ở đâu. Có cách để theo dõi, nhưng việc thiết lập mất thời gian và làm gián đoạn công việc.</p>
+<p>Tôi không chỉ cần kết quả cuối cùng. Tôi cần khả năng mở phiên làm việc của agent, kiểm tra những thay đổi, bổ sung thông tin và điều chỉnh hướng đi.</p>
+<p>Động lực thứ hai đến từ bài <a href="https://vhlam.com/article/agent-orchestration-multi-agent-slp">Bàn về multi-agent orchestration và mô hình SLP</a> của Vũ Hoàng Lâm. SLP — Supervisor, Lead, Peer — đặt ra những câu hỏi mà tôi rất quan tâm: ai chịu trách nhiệm cho phương án, agent có được chất vấn thiết kế hay chỉ được làm trong phạm vi đã định, và khi phát hiện vấn đề thì làm sao biến phản biện thành quyết định có ích?</p>
+<p>Nếu agent chính đã chọn giải pháp rồi giao cho các agent khác xác nhận giải pháp ấy, việc có nhiều agent chưa chắc đem lại nhiều góc nhìn. Có thể chúng ta chỉ đang nhân rộng việc thực hiện cùng một giả định sai.</p>
+<p>Tôi muốn thử một bước nữa: Claude có thể phản biện Codex, Codex có thể phản biện Claude. Tôi không muốn phải chờ đến cuối một workflow mới được tham gia vào cuộc trao đổi đó.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 372" role="img" aria-labelledby="sd1-t sd1-d" font-size="13.5">
+  <title id="sd1-t">Ý tưởng khởi nguồn của ALP</title>
+  <desc id="sd1-d">Người kỹ sư trao đổi hai chiều với Main agent. Main agent trao đổi hai chiều với Claude Code và với Codex; Claude Code và Codex cũng trao đổi hai chiều với nhau. Cả hai tạo ra code, test và bằng chứng, rồi bằng chứng quay về người kỹ sư. Đường nét đứt: người kỹ sư quan sát và can thiệp trực tiếp vào Claude Code và vào Codex.</desc>
+  <defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="H &lt;--&gt; M" d="M170 48L170 98" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="M &lt;--&gt; C" d="M144 138L144 170L112 170L112 204" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="M &lt;--&gt; X" d="M196 138L196 170L228 170L228 204" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="C &lt;--&gt; X" d="M130 224L210 224" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="C --&gt; E" d="M90 244L90 308" marker-end="url(#sd1)"/>
+  <path class="e" data-edge="X --&gt; E" d="M250 244L250 308" marker-end="url(#sd1)"/>
+  <path class="e dash" data-edge="H -.-&gt; C" data-label="Quan sát và can thiệp" d="M108 30L46 30L46 204" marker-end="url(#sd1)"/>
+  <path class="e dash" data-edge="H -.-&gt; X" data-label="Quan sát và can thiệp" d="M232 36L294 36L294 204" marker-end="url(#sd1)"/>
+  <path class="e" data-edge="E --&gt; H" d="M288 330L346 330L346 20L232 20" marker-end="url(#sd1)"/>
+  <g class="n" data-node="H"><rect x="108" y="8" width="124" height="40"/><text x="170" y="32.7" text-anchor="middle">Người kỹ sư</text></g>
+  <g class="n strong" data-node="M"><rect x="108" y="98" width="124" height="40"/><text x="170" y="122.7" text-anchor="middle">Main agent</text></g>
+  <g class="n" data-node="C"><rect x="18" y="204" width="112" height="40"/><text x="74" y="228.7" text-anchor="middle">Claude Code</text></g>
+  <g class="n" data-node="X"><rect x="210" y="204" width="112" height="40"/><text x="266" y="228.7" text-anchor="middle">Codex</text></g>
+  <g class="n" data-node="E"><rect x="52" y="308" width="236" height="44"/><text x="170" y="334.7" text-anchor="middle">Code, test và bằng chứng</text></g>
+  <text class="l" data-for="H C" x="52" y="74" text-anchor="start">Quan sát và</text>
+  <text class="l" data-for="H C" x="52" y="89" text-anchor="start">can thiệp</text>
+  <text class="l" data-for="H X" x="288" y="74" text-anchor="end">Quan sát và</text>
+  <text class="l" data-for="H X" x="288" y="89" text-anchor="end">can thiệp</text>
+</svg>
+<figcaption>Ý tưởng khởi nguồn của ALP, không phải sơ đồ triển khai của một phiên bản cụ thể.</figcaption></figure>
+<div class="open"><h2 id="optimizing-the-wrong-thing">2. Khi tôi tối ưu nhầm thứ</h2><span class="charm" data-charm="implementer" aria-hidden="true"><canvas width="400" height="400"></canvas></span></div>
+<p>Sai lầm lớn nhất trong phiên bản đầu tiên của ALP là tôi chưa thực sự hiểu mình cần gì.</p>
+<p>Tôi trao cho agent khá nhiều quyền quyết định thiết kế, với kỳ vọng nó sẽ giúp ALP tốt hơn. Nhưng nếu không định nghĩa được thế nào là tốt, việc tối ưu rất dễ đi sai hướng.</p>
+<p>Cứ bắt gặp một skill thú vị, tôi lại bổ sung. Một workflow có vẻ hay, tôi thêm vào. Một quy trình review chặt hơn, tôi lại muốn tích hợp. Hệ thống dần có nhiều role, nhiều instruction, nhiều bước điều phối hơn. Từng thành phần riêng lẻ có thể hợp lý, nhưng cả hệ thống bắt đầu làm việc chậm hơn.</p>
+<p>Agent cũng góp phần vào vòng lặp đó: nó có thể chỉ ra những điều một framework chưa làm được, rồi đề xuất xây thêm để khắc phục. Nếu tôi không đặt câu hỏi liệu khả năng ấy có phục vụ công việc thực tế hay không, danh sách thứ cần làm sẽ không bao giờ kết thúc.</p>
+<p>Tôi đã dành công sức tối ưu khả năng của harness, thay vì hiệu quả công việc của người sử dụng harness.</p>
+<p>Anthropic từng đưa ra lời khuyên tương tự trong <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>: ưu tiên giải pháp đơn giản và chỉ tăng độ phức tạp khi lợi ích đáng với chi phí. Workflow định trước thích hợp với công việc có quy trình rõ; agent linh hoạt hơn khi không thể dự đoán trước cách giải quyết.</p>
+<p>Một vòng review bổ sung có thể phát hiện lỗi. Nó cũng có thể chỉ tạo thêm một vòng đọc code, gọi tool và sửa những gì vốn đã đúng. Nếu cứ mặc định cả hai trường hợp cần cùng một quy trình, tôi đã biến một lựa chọn kỹ thuật thành chi phí cố định.</p>
+<div class="open"><h2 id="removing-every-skill">3. Thử xóa toàn bộ skill</h2><span class="charm" data-charm="test-writer" aria-hidden="true"><canvas width="400" height="400"></canvas></span></div>
+<p>Sau khi nghiên cứu cách các coding agent hoạt động, tôi thử một việc khá đơn giản trên chính AI SDK Android mà mình từng viết tay: chạy lại cùng một task tìm kiếm và tối ưu trên codebase sau khi xóa toàn bộ bộ skill đang thử nghiệm.</p>
+<table role="table" class="stack">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Điều quan sát</th>
+<th role="columnheader">Có bộ skill</th>
+<th role="columnheader">Sau khi xóa</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell" data-label="Điều quan sát">Thời gian thực thi tương đối</td>
+<td role="cell" data-label="Có bộ skill" class="bar">100%<i aria-hidden="true" style="--v:100.0;--n:1;--c:var(--up)"></i></td>
+<td role="cell" data-label="Sau khi xóa" class="bar">Khoảng 75%<i aria-hidden="true" style="--v:75.0;--n:2;--c:var(--up)"></i></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Điều quan sát">Chất lượng đầu ra theo đánh giá của tôi</td>
+<td role="cell" data-label="Có bộ skill">Mốc đối chiếu</td>
+<td role="cell" data-label="Sau khi xóa">Tương đương</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Điều quan sát">Token sử dụng</td>
+<td role="cell" data-label="Có bộ skill">Chưa đo</td>
+<td role="cell" data-label="Sau khi xóa">Chưa đo</td>
+</tr>
+</tbody>
+</table>
+<p>Thời gian hoàn thành giảm khoảng 25%. Chất lượng đầu ra đối với bài toán được giao, theo đánh giá của tôi, không có khác biệt đáng kể.</p>
+<p>Đây chỉ là quan sát cá nhân trên một công việc cụ thể. Tôi chưa thực hiện đủ số lần lặp, chưa ghi lại đầy đủ cấu hình chạy, chưa đo token và chưa có bộ chấm độc lập. Tôi không thể từ đó kết luận rằng xóa skill luôn tiết kiệm 25% thời gian, hay việc xóa skill là nguyên nhân duy nhất của chênh lệch.</p>
+<p>Nhưng kết quả ấy khiến tôi xem xét lại giả định ban đầu.</p>
+<h3 id="what-the-model-does-not-know">Những gì model chưa biết</h3>
+<p>Có những skill tôi vẫn cần:</p>
+<ul>
+<li>Quy trình bắt buộc của dự án và công ty.</li>
+<li>Kiến thức nghiệp vụ, giới hạn kỹ thuật và ngoại lệ riêng của hệ thống.</li>
+<li>Cách sử dụng những MCP tool mà agent chưa biết.</li>
+</ul>
+<p>Ngược lại, trong thử nghiệm của tôi, nhiều skill hướng dẫn code hoặc kiểm thử theo những pattern cũ không mang lại lợi ích rõ ràng. Có thể các model hiện tại đã học được phần lớn kiến thức đó — hoặc những chỉ dẫn này không phù hợp với bài toán đang thực hiện.</p>
+<p>Nghiên cứu <a href="https://arxiv.org/abs/2602.12670v1">SkillsBench</a> cho thấy một bức tranh thú vị hơn là kết luận skill tốt hay xấu. Bản nghiên cứu tháng 2/2026 báo cáo skill được tuyển chọn giúp tăng tỷ lệ giải quyết trung bình 16,2 điểm phần trăm; riêng nhóm Software Engineering tăng 4,5 điểm phần trăm. Một số task giảm điểm, còn skill do model tự sinh không giúp cải thiện kết quả trung bình. Điều đáng lưu ý là đây là các task có điều kiện và verifier riêng, không phải thử nghiệm ALP của tôi.</p>
+<h3 id="when-many-skills-become-a-weakness">Khi nhiều skill trở thành một điểm yếu</h3>
+<p>Bài <a href="https://vhlam.com/than-chu">Thần chú Markdown: và cái giá của những chỉ dẫn thừa</a> của Vũ Hoàng Lâm giúp tôi nhìn lại trải nghiệm này từ một góc độ rộng hơn. Một skill không chỉ chiếm chỗ trong context: nó còn có thể buộc agent thực hiện những bước không cần thiết, hoặc khiến agent lựa chọn nhầm hướng xử lý. Tác giả đề xuất lọc skill trước khi thực thi và tách các bước audit ra khỏi luồng giải bài chính.</p>
+<p>Tôi đối chiếu thêm hai nguồn gốc được bài viết dẫn lại.</p>
+<p>Trong <a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">thử nghiệm của Randal Olson</a> ngày 12/12/2026, Codex được giao 42 issue thực tế với ba model, có và không có workflow Superpowers. Kết quả cho thấy tác động của cùng một bộ hướng dẫn thay đổi theo năng lực model:</p>
+<table role="table" class="stack">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Model</th>
+<th role="columnheader" class="num">Không có Superpowers</th>
+<th role="columnheader" class="num">Có Superpowers</th>
+<th role="columnheader">Chênh lệch (điểm phần trăm)</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell" data-label="Model">Sol</td>
+<td role="cell" data-label="Không có Superpowers" class="num">65,5%</td>
+<td role="cell" data-label="Có Superpowers" class="num">54,8%</td>
+<td role="cell" data-label="Chênh lệch (điểm phần trăm)" class="bar">−10,7<span class="axis minus"><i aria-hidden="true" style="--v:44.6;--n:1;--c:var(--down)"></i></span></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Model">Terra</td>
+<td role="cell" data-label="Không có Superpowers" class="num">56,0%</td>
+<td role="cell" data-label="Có Superpowers" class="num">53,6%</td>
+<td role="cell" data-label="Chênh lệch (điểm phần trăm)" class="bar">−2,4<span class="axis minus"><i aria-hidden="true" style="--v:10.0;--n:2;--c:var(--down)"></i></span></td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Model">Luna</td>
+<td role="cell" data-label="Không có Superpowers" class="num">27,4%</td>
+<td role="cell" data-label="Có Superpowers" class="num">34,5%</td>
+<td role="cell" data-label="Chênh lệch (điểm phần trăm)" class="bar">+7,1<span class="axis"><i aria-hidden="true" style="--v:29.6;--n:3;--c:var(--up)"></i></span></td>
+</tr>
+</tbody>
+</table>
+<p>Với Sol, chi phí token ước tính trung vị trên mỗi issue tăng từ 0,75 USD lên 2,19 USD. Đây là kết quả của cấu hình cụ thể, không phải phép so sánh mọi phiên bản model hay mọi skill. Các chênh lệch nhỏ hơn không nên được diễn giải thành hiệu ứng chắc chắn. Thử nghiệm cũng không tách riêng từng bước của Superpowers, vì thế chưa xác định bước nào gây suy giảm.</p>
+<p>Một vấn đề khác nằm ở khâu lựa chọn. Trong <a href="https://arxiv.org/html/2605.24050v2">More Skills, Worse Agents?</a>, Hongwen Song và Song Wei (Databricks) thử mở rộng thư viện skill trên hai model Claude Haiku 4.5 và Sonnet 4.6. Tỷ lệ các lượt thực thi chỉ gọi đúng bộ skill cần thiết thay đổi như sau:</p>
+<table>
+<thead>
+<tr>
+<th>Kích thước thư viện</th>
+<th>Tỷ lệ chỉ sử dụng skill đúng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chỉ bộ skill cần thiết</td>
+<td class="bar">88,0%<i aria-hidden="true" style="--v:88.0;--n:1;--c:var(--up)"></i></td>
+</tr>
+<tr>
+<td>52 skill</td>
+<td class="bar">80,3%<i aria-hidden="true" style="--v:80.3;--n:2;--c:var(--up)"></i></td>
+</tr>
+<tr>
+<td>102 skill</td>
+<td class="bar">64,4%<i aria-hidden="true" style="--v:64.4;--n:3;--c:var(--up)"></i></td>
+</tr>
+<tr>
+<td>202 skill</td>
+<td class="bar">52,6%<i aria-hidden="true" style="--v:52.6;--n:4;--c:var(--up)"></i></td>
+</tr>
+</tbody>
+</table>
+<p>Ở thư viện 202 skill, tỷ lệ hoàn thành đúng bài cũng giảm khoảng 21 điểm phần trăm so với thư viện chỉ chứa bộ skill cần thiết. Điều đáng chú ý là trong phạm vi thí nghiệm này, khó khăn khi chọn skill đóng góp chủ yếu vào sự suy giảm; ảnh hưởng riêng của context dài hơn chưa được xác nhận có ý nghĩa thống kê. Nghiên cứu không chứng minh context overhead luôn vô hại, cũng không đại diện cho tất cả model hay mọi thư viện.</p>
+<p>Điều này bổ sung một câu hỏi cho ALP: ngay cả khi nội dung skill chỉ được tải theo nhu cầu, liệu agent có đang phải chọn giữa quá nhiều metadata tương tự nhau? Rút gọn mô tả là một phần giải pháp; giới hạn tập lựa chọn theo nhiệm vụ có thể quan trọng không kém.</p>
+<p>Hai kết quả nghiên cứu không trực tiếp xác nhận mức giảm 25% mà tôi quan sát trên Android SDK. Chúng chỉ giúp tôi hình thành những giả thuyết có thể kiểm tra: skill có thể đem lại giá trị cho model này nhưng trở thành chi phí cho model khác; và một thư viện lớn có thể làm giảm hiệu quả tìm đúng công cụ.</p>
+<p>Đối với tôi, câu hỏi tốt hơn không phải là <em>còn thiếu skill nào</em>, mà là <em>model đang thiếu thông tin gì để thực hiện nhiệm vụ này?</em></p>
+<p>Một skill có giá trị cần có điều kiện sử dụng, mang đến thông tin hoặc thao tác thực sự hữu ích và được đánh giá lại khi model thay đổi. Quy tắc bắt buộc về bảo mật và release không tự hết giá trị khi model giỏi lên; hướng dẫn chung về cách viết một unit test thì có thể khác.</p>
+<div class="open"><h2 id="ultracode-workflows-shaped-by-the-problem">4. UltraCode: để workflow được tạo theo bài toán</h2><span class="charm" data-charm="planner" aria-hidden="true"><canvas width="400" height="400"></canvas></span></div>
+<p>Bước ngoặt tiếp theo đến khi tôi tình cờ đọc bài <a href="https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code">Introducing dynamic workflows in Claude Code</a> của Anthropic, công bố ngày 28/05/2026.</p>
+<p>Dynamic Workflow cho phép Claude xây dựng kịch bản điều phối cho một nhiệm vụ, phân chia công việc, chạy các subagent và kiểm chứng kết quả. Việc điều phối không còn chỉ là những cuộc hội thoại tuần tự với agent chính; một script có thể quản lý các bước, chạy song song và tổng hợp kết quả.</p>
+<p>Tôi thấy đây là cách tiếp cận phù hợp hơn việc chuẩn bị trước workflow cho mọi tình huống.</p>
+<p>Một task thay đổi một thuộc tính giao diện không cần nhiều tầng agent. Tìm nguyên nhân lỗi khó tái hiện có thể cần một vài hướng khảo sát độc lập. Một cuộc migration lớn lại cần kiểm soát phụ thuộc theo từng phase, chạy test và xem xét rollback.</p>
+<p>Workflow phải là kết quả của bài toán, không phải điều kiện đầu vào bất biến của mọi bài toán.</p>
+<p>Anthropic cũng cảnh báo rằng dynamic workflow có thể tăng đáng kể mức sử dụng token. <a href="https://code.claude.com/docs/en/workflows">Tài liệu Claude Code</a> mô tả cả cách yêu cầu workflow cho một task, tái sử dụng workflow đã lưu và bật chế độ tự động Ultracode. Tài liệu hiện tại còn phân biệt chế độ này với mức effort của session. Vì vậy, trải nghiệm của tôi về model bị chọn từ đầu là bối cảnh thúc đẩy ALP, không phải khẳng định mọi phiên bản UltraCode đều bắt buộc cùng một mức effort hay không hỗ trợ lựa chọn model trong hệ sinh thái Claude.</p>
+<p>Điều tôi muốn thêm vào là quyền lựa chọn giữa các hệ sinh thái model, ngay trong quá trình điều phối. Một worker phụ trách thay đổi nhỏ không cần mặc định dùng model đắt nhất. Một reviewer kiểm tra thiết kế do Claude đưa ra cũng không nhất thiết phải là một Claude khác.</p>
+<p>Phần điều phối của ALP được đặt tên <strong>UtraCode</strong> (không có chữ l sau chữ U), để phân biệt với <strong>UltraCode/ultracode</strong> của Claude Code.</p>
+<h2 id="alp-today-from-principles-to-implementation">5. ALP hôm nay: từ nguyên tắc đến implementation</h2>
+<p>Repo ALP hiện tại là một bản mở rộng của dự án open-source <a href="https://github.com/getpaseo/paseo">Paseo</a>, không phải mọi thành phần đều được xây từ đầu bởi tôi. Nền tảng daemon và các client cho phép quản lý session của nhiều coding agent, workspace, terminal, diff và worktree. Phần UtraCode bổ sung lựa chọn cách thực thi và phối hợp Main/Worker.</p>
+<p>Đây là một số mốc có thể đối chiếu trong lịch sử Git của ALP:</p>
+<table>
+<thead>
+<tr>
+<th>Thời điểm</th>
+<th>Thay đổi có thể kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05/12/2026</td>
+<td><a href="https://github.com/phucanh08/alp/commit/3d464b95dfdc43eaecf5a251fdf09a9539faa695">Đưa Main/Worker vào daemon</a>; <a href="https://github.com/phucanh08/alp/commit/0dc4a84f427e18afc4ddd6def36c2064a2e236f8">runner cho workflow script, lưu run và resume</a>.</td>
+</tr>
+<tr>
+<td>05/12/2026</td>
+<td><a href="https://github.com/phucanh08/alp/commit/89beeaccfdeb605009c76e0e132a49acb2e35f8e">Workflow Maker, fork và fallback model</a>.</td>
+</tr>
+<tr>
+<td>07–08/12/2026</td>
+<td><a href="https://github.com/phucanh08/alp/commit/ea0c34df06656bb342706b8add0a8e222278c5b7">Project memory</a>; <a href="https://github.com/phucanh08/alp/commit/8e92721d6e69a533c53b1883948b4b0723159c55">workflow và agent cấp dự án</a>; <a href="https://github.com/phucanh08/alp/commit/f44592eb101cb2286a743ffc03997dac7db61ec0">skill cấp dự án và host</a>.</td>
+</tr>
+<tr>
+<td>22/12/2026</td>
+<td><a href="https://github.com/phucanh08/alp/commit/b37e3306ec39f4a5dcd1f826b3cc7f5b6fb9ef42">Ưu tiên model family thay vì ghim ID model mới</a>.</td>
+</tr>
+<tr>
+<td>25–26/12/2026</td>
+<td><a href="https://github.com/phucanh08/alp/commit/757c4697ff2a9e6ec3353ae6dce1a72e41d70d42">Đồng bộ upstream Paseo 0.22.4</a> và <a href="https://github.com/phucanh08/alp/commit/7808227c0773b195d849d49b8c7164b7aa1f201e">reconcile desktop beta</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Các mốc trên là commit tiêu biểu, không phải toàn bộ lịch sử dự án. Tôi lấy snapshot main tại commit <a href="https://github.com/phucanh08/alp/commit/7808227c0773b195d849d49b8c7164b7aa1f201e">7808227</a> để mô tả phần đang có trong source. Những tính năng dưới đây là mô tả từ code và tài liệu, không phải kết quả benchmark hoặc chứng nhận mọi luồng đã được kiểm thử đầy đủ.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 846" role="img" aria-labelledby="sd2-t sd2-d" font-size="13.5">
+  <title id="sd2-t">Sơ đồ logic giản lược của ALP hiện tại</title>
+  <desc id="sd2-d">Human trao đổi hai chiều với ALP client hoặc CLI, client với ALP daemon, daemon với Main session. Daemon ghi run state, session và project memory. Main session xét có cần điều phối không: việc nhỏ thì Main hoặc một worker làm; cần quy trình thì đi qua Workflow library hoặc Workflow Maker, rồi Workflow runner. Main session cũng có thể gọi create_worker. Workflow runner và create_worker đều tới Worker model resolver, nơi chọn Claude worker hoặc Codex worker. Kết quả và bằng chứng của hai worker quay về Main session. Đường nét đứt: từ client có thể theo dõi, steer cả hai worker.</desc>
+  <defs><marker id="sd2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="H &lt;--&gt; UI" d="M134 44L134 82" marker-end="url(#sd2)" marker-start="url(#sd2)"/>
+  <path class="e" data-edge="UI &lt;--&gt; D" d="M134 120L134 158" marker-end="url(#sd2)" marker-start="url(#sd2)"/>
+  <path class="e" data-edge="D &lt;--&gt; M" d="M134 196L134 240" marker-end="url(#sd2)" marker-start="url(#sd2)"/>
+  <path class="e" data-edge="M --&gt; Q" d="M134 278L134 316" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="Q --&gt; S" data-label="Việc nhỏ" d="M134 386L134 416L86 416L86 446" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="Q --&gt; L" data-label="Cần quy trình" d="M217 351L236 351L236 446" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="L --&gt; R" d="M226 498L226 536" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="M --&gt; W" d="M192 259L222 259" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="R --&gt; P" d="M226 574L226 612" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="W --&gt; P" d="M320 278L320 631L285 631" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="P --&gt; C" d="M120 650L120 690" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="P --&gt; X" d="M260 650L260 690" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="C --&gt; A" d="M120 728L120 792" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="X --&gt; A" d="M250 728L250 792" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="A --&gt; M" d="M82 812L24 812L24 259L76 259" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="D --&gt; K" d="M192 177L222 177" marker-end="url(#sd2)"/>
+  <path class="e dash" data-edge="UI -.-&gt; C" data-label="Theo dõi, steer" d="M69 101L8 101L8 709L41 709" marker-end="url(#sd2)"/>
+  <path class="e dash" data-edge="UI -.-&gt; X" data-label="Theo dõi, steer" d="M199 101L352 101L352 709L327 709" marker-end="url(#sd2)"/>
+  <g class="n" data-node="H"><rect x="76" y="8" width="116" height="36"/><text x="134" y="30.7" text-anchor="middle">Human</text></g>
+  <g class="n" data-node="UI"><rect x="69" y="82" width="130" height="38"/><text x="134" y="105.7" text-anchor="middle">ALP client / CLI</text></g>
+  <g class="n" data-node="D"><rect x="76" y="158" width="116" height="38"/><text x="134" y="181.7" text-anchor="middle">ALP daemon</text></g>
+  <g class="n" data-node="K"><rect x="222" y="145" width="116" height="64"/><text x="280" y="165.7" text-anchor="middle">Run state /</text><text x="280" y="181.7" text-anchor="middle">session /</text><text x="280" y="197.7" text-anchor="middle">project memory</text></g>
+  <g class="n strong" data-node="M"><rect x="76" y="240" width="116" height="38"/><text x="134" y="263.7" text-anchor="middle">Main session</text></g>
+  <g class="n" data-node="W"><rect x="222" y="240" width="116" height="38"/><text x="280" y="263.7" text-anchor="middle">create_worker</text></g>
+  <g class="n" data-node="Q"><path d="M134 316L217 351L134 386L51 351Z"/><text x="134" y="355.7" text-anchor="middle">Cần điều phối?</text></g>
+  <g class="n" data-node="S"><rect x="34" y="446" width="104" height="52"/><text x="86" y="468.7" text-anchor="middle">Main hoặc</text><text x="86" y="484.7" text-anchor="middle">một worker</text></g>
+  <g class="n" data-node="L"><rect x="152" y="446" width="148" height="52"/><text x="226" y="468.7" text-anchor="middle">Workflow library /</text><text x="226" y="484.7" text-anchor="middle">Workflow Maker</text></g>
+  <g class="n" data-node="R"><rect x="152" y="536" width="148" height="38"/><text x="226" y="559.7" text-anchor="middle">Workflow runner</text></g>
+  <g class="n" data-node="P"><rect x="95" y="612" width="190" height="38"/><text x="190" y="635.7" text-anchor="middle">Worker model resolver</text></g>
+  <g class="n" data-node="C"><rect x="41" y="690" width="122" height="38"/><text x="102" y="713.7" text-anchor="middle">Claude worker</text></g>
+  <g class="n" data-node="X"><rect x="205" y="690" width="122" height="38"/><text x="266" y="713.7" text-anchor="middle">Codex worker</text></g>
+  <g class="n" data-node="A"><rect x="82" y="792" width="204" height="40"/><text x="184" y="816.7" text-anchor="middle">Kết quả và bằng chứng</text></g>
+  <text class="l" data-for="Q S" x="80" y="408" text-anchor="middle">Việc nhỏ</text>
+  <text class="l" data-for="Q L" x="230" y="408" text-anchor="end">Cần quy trình</text>
+  <text class="l" data-for="UI C" x="4" y="76" text-anchor="start">Theo dõi,</text>
+  <text class="l" data-for="UI C" x="4" y="91" text-anchor="start">steer</text>
+  <text class="l" data-for="UI X" x="276" y="93" text-anchor="middle">Theo dõi, steer</text>
+</svg>
+<figcaption>Sơ đồ logic giản lược từ implementation hiện tại; không phải ánh xạ chính xác giao thức mạng.</figcaption></figure>
+<h3 id="main-and-workers-are-observable-sessions">Main và worker là những session có thể theo dõi</h3>
+<p>Trong <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/docs/utracode.md">tài liệu UtraCode</a> và <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/prompts.ts">prompts.ts</a>, main được hướng dẫn xử lý trực tiếp việc nhỏ hoặc giao cho một worker không kèm workflow. Công việc cần phân chia có thể sử dụng agent chuyên trách, tra cứu workflow hay chạy script.</p>
+<p>Worker là session mà người dùng có thể theo dõi và trao đổi, thay vì chỉ là lời gọi model rồi nhận một đoạn tóm tắt. ALP còn cho phép agent gửi prompt tới nhau qua ID; cách xử lý khi agent đang chạy phụ thuộc khả năng steer/queue/interrupt của provider, như mô tả trong <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/public-docs/orchestration.md">tài liệu orchestration</a>.</p>
+<p>Worker UtraCode có giới hạn độ sâu ba tầng. Handoff nên mang theo mục tiêu, phạm vi, quyền hạn và tiêu chí kiểm chứng. Chỉ thông tin cần cho nhiệm vụ mới nên đi xuống worker; khi cần kế thừa hội thoại gần nhất, có cơ chế fork.</p>
+<h3 id="a-workflow-is-not-always-a-markdown-file">Workflow không nhất thiết là một file Markdown</h3>
+<p>UtraCode có hai dạng workflow: tài liệu Markdown chứa hướng dẫn và script JavaScript điều phối. Main có thể đọc workflow bằng read_workflow, khởi tạo worker qua create_worker, hoặc chạy script qua run_workflow.</p>
+<p><a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/workflow/runner.ts">Workflow runner</a> sử dụng tiến trình Node riêng và giao tiếp với daemon qua IPC để hạn chế quyền của script điều phối. Run có lưu trạng thái và kết quả; resume có thể sử dụng lại các bước khi cấu hình và đầu vào liên quan còn khớp. Workflow Maker hỗ trợ hình thành workflow mới; prompt hiện tại yêu cầu quyền cho phép từ người dùng khi muốn tạo workflow.</p>
+<p>Sandbox của script không đồng nghĩa với toàn bộ worker đều bị cô lập như sandbox ấy. Worker vẫn hoạt động qua provider và quyền tương ứng. Cần phân biệt ràng buộc cứng của runtime với quy tắc trong prompt. Chẳng hạn, cơ chế giới hạn tool theo role hiện khác nhau giữa Claude và Codex; không thể coi một lời dặn trong prompt là một security boundary.</p>
+<h3 id="choosing-model-effort-and-provider">Chọn model, effort và provider theo nhiệm vụ</h3>
+<p><a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/workflow/model-resolver.ts">Model resolver</a> của UtraCode hiện hỗ trợ Claude và Codex. Nó đọc catalog model khả dụng, kiểm tra cấu hình model/effort, có thể chọn phiên bản theo model family và xử lý fallback trong những điều kiện được hỗ trợ. Điều này khác với danh sách provider rộng hơn mà phần nền ALP có thể kết nối.</p>
+<p><a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html">RouteLLM</a> nghiên cứu việc định tuyến giữa model mạnh và nhẹ hơn nhằm cân bằng chi phí với chất lượng. ALP không triển khai router học từ preference data như bài báo ấy; hiện tại hướng dẫn của UtraCode kết hợp lựa chọn ngữ cảnh của agent với quy tắc và kiểm tra catalog trong runtime.</p>
+<p>Theo tôi, bốn chiều thích nghi cần được tách rõ:</p>
+<table>
+<thead>
+<tr>
+<th>Chiều thích nghi</th>
+<th>Câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workflow</td>
+<td>Có cần quy trình không? Tái sử dụng hay tạo mới?</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Năng lực nào đủ để giải quyết phần việc?</td>
+</tr>
+<tr>
+<td>Reasoning effort</td>
+<td>Cần suy luận sâu đến mức nào?</td>
+</tr>
+<tr>
+<td>Agent topology</td>
+<td>Cần một agent, nhiều worker độc lập hay review tuần tự?</td>
+</tr>
+</tbody>
+</table>
+<p>Model nhỏ không mặc định tốt hơn. Model lớn cũng không mặc định phù hợp hơn. Chọn sai model có thể dẫn tới nhiều lần sửa, làm mất lợi ích tiết kiệm ban đầu.</p>
+<h3 id="debate-must-lead-to-evidence">Phản biện phải dẫn đến bằng chứng</h3>
+<p>UtraCode có một ví dụ cụ thể là <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/assets/workflows/plan-redteam.workflow.js">plan-redteam.workflow.js</a>: chọn từ hai đến bốn reviewer theo quy mô plan, tổng hợp finding và kiểm chứng lại những finding nghiêm trọng, ưu tiên khác provider. Kết quả là đề xuất sửa, không phải tự ý thay đổi plan. Nếu chỉ còn một provider, hệ thống có đường xử lý thay thế và ghi nhận mức độc lập thấp hơn.</p>
+<p>Nghiên cứu của Du và cộng sự tại ICML 2024 <a href="https://proceedings.mlr.press/v235/du24e.html">multi-agent debate</a> cho thấy nhiều lượt thảo luận giữa model có thể cải thiện một số bài toán suy luận và độ chính xác. Nhưng <a href="https://arxiv.org/abs/2502.08788v1">một đánh giá năm 2025</a> chỉ ra rằng debate không ổn định vượt qua baseline một agent như self-consistency, ngay cả khi dùng thêm compute. Điều đó khiến tôi coi phản biện đa model là phương tiện cần kiểm chứng, không phải công thức tăng chất lượng mặc định.</p>
+<p>Reviewer nên được xem yêu cầu gốc, ràng buộc và artifact cần kiểm tra; nên được phép phản bác giả định thiết kế. Finding phải gắn với vị trí code, kịch bản lỗi hoặc test tái hiện khi có thể. Nếu hai model đồng ý nhưng test thất bại, sự đồng thuận không có nghĩa là hệ thống chạy đúng.</p>
+<h3 id="context-on-demand">Context được tổ chức theo nhu cầu</h3>
+<p>ALP hiện có các lớp project, host và bundled asset cho agent/workflow, cùng hệ thống skill cấp project và host. Trong <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/docs/project-memory.md">project memory</a>, index và metadata topic được đưa vào context lúc khởi tạo; nội dung chi tiết được đọc theo nhu cầu. Tương tự, catalog skill đưa tên và mô tả vào context, thay vì luôn nạp toàn bộ nội dung, ngoại trừ những skill được role hay workflow khai báo để nạp trực tiếp.</p>
+<p>Đó là một bước thực tế theo hướng just-in-time context, phù hợp với <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> của Anthropic. Nhưng ALP vẫn có những role, reference và workflow đóng gói sẵn. Việc chúng có thật sự mang lại lợi ích cần được đánh giá định kỳ. Dynamic không có nghĩa là mọi thứ hiện đã tự tối ưu.</p>
+<p>Từ kết quả về skill shadowing và gợi ý kiến trúc trong <a href="https://vhlam.com/than-chu">Thần chú Markdown</a>, tôi muốn xem xét bước tiến tiếp theo: một lớp discovery chỉ đưa tập skill phù hợp vào phiên thực thi, có quyền trả về kết quả không cần skill. Các tài liệu kiểm tra chuyên sâu có thể được gọi ở phiên audit độc lập; các tiêu chí kiểm tra được bằng máy nên nằm trong build, test và script xác thực thay vì lời cam kết của model.</p>
+<p>Đây là hướng thử nghiệm cho ALP, không phải một tính năng router skill độc lập đã được hoàn thiện. Những quy định nghiệp vụ, quyền hạn và giới hạn an toàn vẫn cần được áp dụng trước khi thực thi; không thể trì hoãn kiểm soát bắt buộc đến bước audit.</p>
+<p>Tôi cũng muốn phân biệt workflow sinh theo một nhiệm vụ với skill được lưu dài hạn: một workflow tạm thời có thể hữu ích ngay cả khi không đáng lưu vào thư viện. Skill muốn tồn tại qua nhiều phiên cần có bằng chứng sử dụng, người chịu trách nhiệm rà soát và điều kiện đánh giá lại khi model hoặc dự án thay đổi.</p>
+<h2 id="human-on-the-loop">6. Human-on-the-loop: context sạch cho cả con người</h2>
+<p>Tôi tự chia trải nghiệm làm việc với AI Agent thành ba mức.</p>
+<table role="table" class="stack">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Cách làm việc</th>
+<th role="columnheader">Vai trò của con người</th>
+<th role="columnheader">Chi phí đánh đổi</th>
+</tr>
+</thead>
+<tbody role="rowgroup">
+<tr role="row">
+<td role="cell" data-label="Cách làm việc">Human-out-of-the-loop</td>
+<td role="cell" data-label="Vai trò của con người">Đưa mục tiêu, agent tự thực hiện gần như toàn bộ</td>
+<td role="cell" data-label="Chi phí đánh đổi">Khó nắm các quyết định trung gian</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Cách làm việc">Human-in-the-loop</td>
+<td role="cell" data-label="Vai trò của con người">Tham gia trực tiếp các điểm quyết định; cách triển khai cực đoan sẽ hỏi mọi phát sinh</td>
+<td role="cell" data-label="Chi phí đánh đổi">Gián đoạn và quá tải thông tin</td>
+</tr>
+<tr role="row">
+<td role="cell" data-label="Cách làm việc">Human-on-the-loop</td>
+<td role="cell" data-label="Vai trò của con người">Nắm luồng công việc, giám sát và can thiệp theo ngoại lệ</td>
+<td role="cell" data-label="Chi phí đánh đổi">Cần observability và quyền kiểm soát thực chất</td>
+</tr>
+</tbody>
+</table>
+<p>Đây là cách tôi diễn giải trong môi trường phát triển phần mềm, không phải thang phân loại phổ quát hay ba nấc tự động hóa bắt buộc phải leo qua. <a href="https://pubmed.ncbi.nlm.nih.gov/11760769/">Parasuraman, Sheridan và Wickens</a> đã phân tích các mức tự động hóa theo từng loại công việc từ thu thập thông tin đến thực hiện hành động. Một hệ thống có thể tự động nhiều trong khâu thực thi nhưng vẫn cần con người quyết định.</p>
+<p>Cách tôi muốn làm việc với ALP bắt đầu từ brainstorm cùng main. Tôi làm rõ mục tiêu, nghiên cứu thuật ngữ chuyên ngành, khảo sát tính năng liên quan và các phương án giải quyết. Main giúp tìm kiếm thông tin, chất vấn những giả định tôi đưa ra. Khi có đủ cơ sở, main lập plan và tôi duyệt.</p>
+<p>Sau đó agent có thể tự giao việc, chọn hoặc tạo workflow trong giới hạn được đồng ý, chọn model, trao đổi, triển khai và kiểm chứng lẫn nhau.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 960" role="img" aria-labelledby="sd3-t sd3-d" font-size="13.5">
+  <title id="sd3-t">Quy trình làm việc mục tiêu</title>
+  <desc id="sd3-d">Human và Main brainstorm, rồi deep research, thiết kế và plan. Human duyệt plan: cần chỉnh thì quay lại thiết kế, đồng ý thì Main điều phối các worker thực thi, review và test. Nếu có rủi ro mới hoặc vượt phạm vi thì Human quyết định hoặc bổ sung context, rồi quay lại Main điều phối. Nếu không thì tổng hợp bằng chứng và Human nghiệm thu: cần sửa thì quay lại Main điều phối, chấp nhận thì hoàn thành. Đường nét đứt: từ bước brainstorm có thể quan sát hoặc can thiệp vào các worker.</desc>
+  <defs><marker id="sd3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="A --&gt; B" d="M168 60L168 90" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="B --&gt; C" d="M168 142L168 172" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="C --&gt; D" d="M168 210L168 240" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="D --&gt; C" data-label="Cần chỉnh" d="M256 277L268 277L268 191L243 191" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="D --&gt; E" data-label="Đồng ý" d="M168 314L168 362" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="E --&gt; F" d="M168 408L168 450" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="F --&gt; G" d="M168 502L168 560" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="G --&gt; H" data-label="Có" d="M266 608L300 608L300 530" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="H --&gt; E" d="M300 446L300 396L243 396" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="G --&gt; I" data-label="Không" d="M168 656L168 704" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="I --&gt; J" d="M168 756L168 786" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="J --&gt; E" data-label="Cần sửa" d="M263 825L356 825L356 376L243 376" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="J --&gt; K" data-label="Chấp nhận" d="M168 864L168 912" marker-end="url(#sd3)"/>
+  <path class="e dash" data-edge="A -.-&gt; F" data-label="Có thể quan sát hoặc can thiệp" d="M93 34L10 34L10 476L93 476" marker-end="url(#sd3)"/>
+  <g class="n" data-node="A"><rect x="93" y="8" width="150" height="52"/><text x="168" y="30.7" text-anchor="middle">Brainstorm:</text><text x="168" y="46.7" text-anchor="middle">Human + Main</text></g>
+  <g class="n" data-node="B"><rect x="93" y="90" width="150" height="52"/><text x="168" y="112.7" text-anchor="middle">Deep research /</text><text x="168" y="128.7" text-anchor="middle">discovery</text></g>
+  <g class="n" data-node="C"><rect x="93" y="172" width="150" height="38"/><text x="168" y="195.7" text-anchor="middle">Thiết kế và plan</text></g>
+  <g class="n" data-node="D"><path d="M168 240L256 277L168 314L80 277Z"/><text x="168" y="281.7" text-anchor="middle">Human duyệt plan</text></g>
+  <g class="n strong" data-node="E"><rect x="93" y="362" width="150" height="46"/><text x="168" y="389.7" text-anchor="middle">Main điều phối</text></g>
+  <g class="n" data-node="F"><rect x="93" y="450" width="150" height="52"/><text x="168" y="472.7" text-anchor="middle">Workers: execute /</text><text x="168" y="488.7" text-anchor="middle">review / test</text></g>
+  <g class="n" data-node="H"><rect x="248" y="446" width="100" height="84"/><text x="298" y="468.7" text-anchor="middle">Human</text><text x="298" y="484.7" text-anchor="middle">quyết định /</text><text x="298" y="500.7" text-anchor="middle">bổ sung</text><text x="298" y="516.7" text-anchor="middle">context</text></g>
+  <g class="n" data-node="G"><path d="M168 560L266 608L168 656L70 608Z"/><text x="168" y="604.7" text-anchor="middle">Rủi ro mới hoặc</text><text x="168" y="620.7" text-anchor="middle">vượt phạm vi?</text></g>
+  <g class="n" data-node="I"><rect x="93" y="704" width="150" height="52"/><text x="168" y="726.7" text-anchor="middle">Tổng hợp</text><text x="168" y="742.7" text-anchor="middle">bằng chứng</text></g>
+  <g class="n" data-node="J"><path d="M168 786L263 825L168 864L73 825Z"/><text x="168" y="829.7" text-anchor="middle">Human nghiệm thu</text></g>
+  <g class="n" data-node="K"><rect x="93" y="912" width="150" height="40"/><text x="168" y="936.7" text-anchor="middle">Hoàn thành</text></g>
+  <text class="l" data-for="D C" x="274" y="238" text-anchor="start">Cần chỉnh</text>
+  <text class="l" data-for="D E" x="176" y="342" text-anchor="start">Đồng ý</text>
+  <text class="l" data-for="G H" x="308" y="580" text-anchor="start">Có</text>
+  <text class="l" data-for="G I" x="176" y="684" text-anchor="start">Không</text>
+  <text class="l" data-for="J E" x="308" y="818" text-anchor="middle">Cần sửa</text>
+  <text class="l" data-for="J K" x="176" y="892" text-anchor="start">Chấp nhận</text>
+  <text class="l" data-for="A F" x="16" y="336" text-anchor="start">Có thể</text>
+  <text class="l" data-for="A F" x="16" y="351" text-anchor="start">quan sát</text>
+  <text class="l" data-for="A F" x="16" y="366" text-anchor="start">hoặc</text>
+  <text class="l" data-for="A F" x="16" y="381" text-anchor="start">can thiệp</text>
+</svg>
+<figcaption>Quy trình làm việc mục tiêu của tôi. Các điểm duyệt quan trọng giữ nguyên dù phần thực thi được tự động hóa.</figcaption></figure>
+<p>Tôi không muốn mọi agent đều phải chuyển cuộc trao đổi của mình qua tôi. Nếu một worker chỉ cần điều chỉnh một test hoặc hỏi agent khác về một file, chúng nên giải quyết trong phạm vi đã được phân quyền.</p>
+<p>Context của con người cũng có giới hạn. Một hệ thống liên tục yêu cầu tôi đọc log, duyệt thao tác nhỏ hoặc chuyển sự chú ý qua nhiều cuộc hội thoại có thể làm tôi mất khả năng tập trung vào thiết kế tổng thể.</p>
+<p>Tuy nhiên, Human-on-the-loop chỉ có ý nghĩa khi tôi quan sát được tiến độ, có thể truy ngược quyết định, dừng hoặc điều chỉnh công việc, và được cảnh báo kịp thời khi có rủi ro. Những quyết định như thay đổi kiến trúc, chấp nhận technical debt vì thời gian hoặc nguồn lực, triển khai production hoặc mở rộng phạm vi ảnh hưởng cần được đưa về người chịu trách nhiệm.</p>
+<p>Bainbridge đã nêu nghịch lý của tự động hóa từ năm 1983 trong <a href="https://doi.org/10.1016/0005-1098(83)90046-8">Ironies of automation</a>: càng tự động hóa, trách nhiệm giám sát và xử lý tình huống bất thường của con người càng khó xem nhẹ. Tôi không muốn một hệ thống khiến người sử dụng chỉ giỏi bấm nút bắt đầu.</p>
+<h2 id="software-engineers-as-agentic-engineers">7. Software Engineer nên trở thành Agentic Engineer</h2>
+<p>Tôi thường nghĩ về kế toán và quản lý kho khi máy tính được đưa vào công việc.</p>
+<p>Khi không còn phải tính toán và ghi chép từng con số bằng tay, người làm kế toán vẫn cần hiểu dòng tiền, quy tắc đối chiếu và chịu trách nhiệm về số liệu. Người quản lý kho có thể dùng phần mềm thay vì tổng hợp sổ sách thủ công, nhưng vẫn phải hiểu luồng hàng hóa và xử lý sai lệch.</p>
+<p>Đây là một phép liên hệ, không phải dự báo rằng quá trình chuyển dịch của ngành phần mềm sẽ giống hệt các ngành ấy.</p>
+<p>Khi AI đảm nhận nhiều phần lập trình hơn, tôi muốn giữ lại hai điều cốt lõi: <strong>nắm được flow xuyên suốt và chịu trách nhiệm về kết quả</strong>.</p>
+<p>Tôi muốn làm việc với vai trò kết hợp Project Owner và Solution Architect. Tôi xác định vấn đề cần giải quyết, đánh giá các lựa chọn kỹ thuật, hiểu dòng dữ liệu, xác định rủi ro và chấp nhận những đánh đổi tác động đến sản phẩm. Agent hỗ trợ nghiên cứu và thực thi.</p>
+<p>Một người điều phối AI xây dựng được phần mềm nhưng không đủ kiến thức để hiểu, đánh giá và chịu trách nhiệm về phần mềm đó, theo định nghĩa của tôi, chưa phải một Agentic Engineer. Sử dụng agent không thay thế năng lực engineering; nó tạo cơ hội mở rộng phạm vi năng lực ấy.</p>
+<p>Tôi cũng không muốn Agentic Engineer chỉ là người hoàn thành nhiều ticket hơn.</p>
+<p>Khách hàng thường biết vấn đề mình gặp phải, nhưng có thể chưa hình dung đầy đủ giải pháp cần xây. Một người quản lý muốn hỗ trợ nhiều bộ phận nhưng chưa nắm được từng bộ phận cần dữ liệu gì và đang gặp những khó khăn nào. Nếu tôi lấy yêu cầu ban đầu rồi giao nguyên văn cho AI, tôi có thể xây dựng rất nhanh một sản phẩm chưa giải quyết đúng nhu cầu.</p>
+<p>Khi bớt thời gian dành cho implementation, tôi có thêm cơ hội tìm hiểu nghiệp vụ, trao đổi với người dùng, xem xét những yêu cầu chưa được nói ra và phát hiện rủi ro trong tương lai. Nhưng nhìn xa hơn không đồng nghĩa với tự ý xây thêm chức năng: các giải pháp cần được xác nhận cùng khách hàng, cân đối với nguồn lực thực tế và tránh over-engineering.</p>
+<p>Giá trị của một Agentic Engineer không chỉ nằm ở số lượng công việc có thể giao cho AI, mà còn nằm ở chất lượng các quyết định mình đưa ra và phạm vi công việc mình có đủ khả năng chịu trách nhiệm.</p>
+<h2 id="alp-next-a-harness-for-everyone">8. ALP sau này: harness của mỗi người</h2>
+<p>Agentic Engineer là đối tượng đầu tiên của ALP, không phải đối tượng cuối cùng.</p>
+<p>Tôi hình dung một dược sĩ muốn dự trù hàng hóa có thể sử dụng ALP để đọc dữ liệu tồn kho, lập bảng theo nhu cầu sử dụng và cảnh báo sai lệch cần kiểm tra. Một người quản lý cửa hàng có thể theo dõi hàng hóa, chuẩn bị kế hoạch nhập hàng. Một sinh viên có thể nghiên cứu và xây dựng đồ án; một giảng viên có thể soạn bài tập, xây dựng tiêu chí đánh giá.</p>
+<p>Họ sẽ cần kiến thức, công cụ và quy trình khác nhau. Ngay cả hai người cùng nghề cũng sẽ có cách làm việc khác nhau.</p>
+<p>Tôi không muốn ALP chuẩn bị trước hàng trăm workflow theo tất cả ngành nghề ấy. Tôi muốn nó dần học được những đặc điểm công việc của người sử dụng, tìm skill và tool thích hợp, ghi nhớ các quy định đã xác nhận, xây dựng workflow khi cần và loại bỏ thứ không còn hữu ích.</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 604" role="img" aria-labelledby="sd4-t sd4-d" font-size="13.5">
+  <title id="sd4-t">Kiến trúc tầm nhìn của harness cá nhân</title>
+  <desc id="sd4-d">Người dùng, với mục tiêu, quyền hạn và thói quen, trao đổi hai chiều với personal adaptive harness. Harness dùng ba phần: context và memory theo phạm vi, tool và skill discovery, định tuyến workflow, model và effort. Cả ba dẫn tới thực thi và kiểm chứng, rồi tới kết quả, phản hồi và đánh giá. Người dùng duyệt thay đổi có tác động: chấp nhận thì quay về harness, không thì quay lại thực thi và kiểm chứng.</desc>
+  <defs><marker id="sd4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="U &lt;--&gt; H" d="M186 60L186 94" marker-end="url(#sd4)" marker-start="url(#sd4)"/>
+  <path class="e" data-edge="H --&gt; C" d="M110 146L110 166L76 166L76 186" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="H --&gt; T" d="M186 146L186 186" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="H --&gt; W" d="M262 146L262 166L296 166L296 186" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="C --&gt; X" d="M76 266L76 287L110 287L110 308" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="T --&gt; X" d="M186 266L186 308" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="W --&gt; X" d="M296 266L296 287L262 287L262 308" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="X --&gt; F" d="M186 348L186 384" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="F --&gt; G" d="M186 436L186 472" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="G --&gt; H" data-label="Chấp nhận" d="M73 534L12 534L12 120L86 120" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="G --&gt; X" data-label="Không" d="M299 534L346 534L346 328L286 328" marker-end="url(#sd4)"/>
+  <g class="n" data-node="U"><rect x="86" y="8" width="200" height="52"/><text x="186" y="30.7" text-anchor="middle">Người dùng: mục tiêu,</text><text x="186" y="46.7" text-anchor="middle">quyền hạn, thói quen</text></g>
+  <g class="n strong" data-node="H"><rect x="86" y="94" width="200" height="52"/><text x="186" y="116.7" text-anchor="middle">Personal adaptive</text><text x="186" y="132.7" text-anchor="middle">harness</text></g>
+  <g class="n" data-node="C"><rect x="27" y="186" width="98" height="80"/><text x="76" y="214.7" text-anchor="middle">Context /</text><text x="76" y="230.7" text-anchor="middle">memory theo</text><text x="76" y="246.7" text-anchor="middle">phạm vi</text></g>
+  <g class="n" data-node="T"><rect x="137" y="186" width="98" height="80"/><text x="186" y="214.7" text-anchor="middle">Tool và</text><text x="186" y="230.7" text-anchor="middle">skill</text><text x="186" y="246.7" text-anchor="middle">discovery</text></g>
+  <g class="n" data-node="W"><rect x="247" y="186" width="98" height="80"/><text x="296" y="206.7" text-anchor="middle">Workflow /</text><text x="296" y="222.7" text-anchor="middle">model /</text><text x="296" y="238.7" text-anchor="middle">effort</text><text x="296" y="254.7" text-anchor="middle">routing</text></g>
+  <g class="n" data-node="X"><rect x="86" y="308" width="200" height="40"/><text x="186" y="332.7" text-anchor="middle">Thực thi và kiểm chứng</text></g>
+  <g class="n" data-node="F"><rect x="86" y="384" width="200" height="52"/><text x="186" y="406.7" text-anchor="middle">Kết quả, phản hồi</text><text x="186" y="422.7" text-anchor="middle">và đánh giá</text></g>
+  <g class="n" data-node="G"><path d="M186 472L299 534L186 596L73 534Z"/><text x="186" y="522.7" text-anchor="middle">Người dùng duyệt</text><text x="186" y="538.7" text-anchor="middle">thay đổi</text><text x="186" y="554.7" text-anchor="middle">có tác động</text></g>
+  <text class="l" data-for="G H" x="18" y="522" text-anchor="start">Chấp nhận</text>
+  <text class="l" data-for="G X" x="340" y="522" text-anchor="end">Không</text>
+</svg>
+<figcaption>Kiến trúc tầm nhìn; khả năng tự hình thành và tự đánh giá harness đa ngành chưa phải tính năng đã hoàn thiện.</figcaption></figure>
+<p>Hướng đi này cần được xây cùng những cơ chế kiểm soát cụ thể: bộ nhớ tách theo người và dự án, quyền truy cập tối thiểu, lịch sử thay đổi, xác nhận với dữ liệu nhạy cảm, khả năng xóa thông tin đã ghi nhớ và kiểm chứng workflow trước khi áp dụng lại. Trong công việc dược hay giáo dục, AI hỗ trợ phần việc chứ không thay thế trách nhiệm chuyên môn, phê duyệt hàng hóa hoặc việc học của con người.</p>
+<p>Bài học từ phiên bản đầu tiên vẫn còn đó: một hệ thống có khả năng phát triển cũng phải có khả năng quên và tinh giản. Nếu không, một harness cá nhân chỉ là một thư viện khác ngày càng phình to.</p>
+<div class="open"><h2 id="what-i-want-to-measure-next">9. Tôi muốn đo điều gì tiếp theo?</h2><span class="charm" data-charm="verifier" aria-hidden="true"><canvas width="400" height="400"></canvas></span></div>
+<p>Thử nghiệm giảm 25% thời gian khiến tôi thay đổi cách nghĩ, nhưng chưa phải bằng chứng rằng UtraCode hiệu quả hơn UltraCode hoặc một coding agent nguyên bản.</p>
+<p>Tôi muốn ALP có những đánh giá lặp lại được: cùng snapshot code, cùng yêu cầu, cùng tiêu chí nghiệm thu, chạy nhiều lần với agent nguyên bản, cấu hình nhiều skill, workflow cố định và điều phối thích nghi. Cần tách thay đổi model khỏi thay đổi harness bằng các phép so sánh có kiểm soát.</p>
+<p>Những chỉ số cần quan tâm không chỉ là pass rate mà còn là thời gian từ yêu cầu đến nghiệm thu, mức tiêu thụ token và chi phí, số lần làm lại, lỗi còn sót, thời gian con người phải tham gia và khả năng truy vết được quyết định. Một workflow dài hơn có thể đáng giá nếu giảm rủi ro nghiêm trọng; một task nhỏ hoàn thành ngay nên được công nhận là lựa chọn tốt.</p>
+<p>Tôi chưa có các số liệu đó cho ALP. Đây là hướng đánh giá tôi muốn theo đuổi, không phải kết quả đã công bố.</p>
+<hr />
+<div class="open"><h2 id="closing">Kết</h2><span class="charm" data-charm="doc-writer" aria-hidden="true"><canvas width="400" height="400"></canvas></span></div>
+<p>Tôi bắt đầu xây dựng ALP vì muốn quan sát và giao việc chéo giữa Claude Code và Codex. Tôi từng nghĩ mình cần nhiều skill và nhiều quy trình hơn, rồi nhận ra chính những thứ đó có thể trở thành gánh nặng. UltraCode giúp tôi nhìn thấy hướng điều phối động; phản biện đa model và Human-on-the-loop giúp tôi định hình cách mình muốn làm việc.</p>
+<p>ALP không phải đích đến. Nó là một thử nghiệm để tìm hiểu cách con người và AI có thể cùng phát triển năng lực giải quyết vấn đề.</p>
+<p>Tôi không muốn trở thành người chỉ biết giao việc cho AI. Tôi muốn trở thành một kỹ sư có thể giải quyết những bài toán lớn hơn, đưa ra những quyết định tốt hơn và chịu trách nhiệm cho những sản phẩm phức tạp hơn nhờ AI.</p>
+<p>Và xa hơn, tôi muốn ALP là một harness có thể thích nghi và phát triển cùng bất kỳ ai đang sử dụng nó.</p>
+<hr />
+<h2 id="references-and-source-code">Tài liệu tham khảo và source code</h2>
+<p><strong>Nguồn cảm hứng và tài liệu kỹ thuật</strong></p>
+<ul>
+<li>Vũ Hoàng Lâm, <a href="https://vhlam.com/article/agent-orchestration-multi-agent-slp">Bàn về multi-agent orchestration và mô hình SLP</a>.</li>
+<li>Vũ Hoàng Lâm, <a href="https://vhlam.com/than-chu">Thần chú Markdown: và cái giá của những chỉ dẫn thừa</a> (đối chiếu lại 30/12/2026).</li>
+<li>Anthropic (2024), <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</li>
+<li>Anthropic (2025), <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>.</li>
+<li>Anthropic (28/05/2026), <a href="https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code">Introducing dynamic workflows in Claude Code</a>.</li>
+<li>Claude Code Docs, <a href="https://code.claude.com/docs/en/workflows">Orchestrate subagents at scale with dynamic workflows</a> (đối chiếu 30/12/2026).</li>
+</ul>
+<p><strong>Nghiên cứu</strong></p>
+<ul>
+<li>Li và cộng sự (2026), <a href="https://arxiv.org/abs/2602.12670v1">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks</a>, arXiv:2602.12670.</li>
+<li>Randal S. Olson (12/12/2026), <a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">The Superpowers plugin is probably making your AI coding agent worse</a>.</li>
+<li>Hongwen Song và Song Wei (2026), <a href="https://arxiv.org/html/2605.24050v2">More Skills, Worse Agents? Skill Shadowing Degrades Performance When Expanding Skill Libraries</a>, arXiv:2605.24050v2.</li>
+<li>Ong và cộng sự (ICLR 2025), <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html">RouteLLM: Learning to Route LLMs from Preference Data</a>.</li>
+<li>Du và cộng sự (ICML 2024), <a href="https://proceedings.mlr.press/v235/du24e.html">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a>.</li>
+<li><a href="https://arxiv.org/abs/2502.08788v1">If Multi-Agent Debate is the Answer, What is the Question?</a> (2025), arXiv:2502.08788.</li>
+<li>Parasuraman, Sheridan, Wickens (2000), <a href="https://pubmed.ncbi.nlm.nih.gov/11760769/">A model for types and levels of human interaction with automation</a>.</li>
+<li>Bainbridge (1983), <a href="https://doi.org/10.1016/0005-1098(83)90046-8">Ironies of automation</a>.</li>
+</ul>
+<p><strong>Repository</strong></p>
+<ul>
+<li><a href="https://github.com/phucanh08/alp">ALP</a> và <a href="https://github.com/getpaseo/paseo">Paseo</a>.</li>
+<li>Snapshot ALP tại <a href="https://github.com/phucanh08/alp/commit/7808227c0773b195d849d49b8c7164b7aa1f201e">7808227</a>, 26/12/2026: <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/docs/utracode.md">UtraCode docs</a>, <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/public-docs/orchestration.md">orchestration</a>, <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/prompts.ts">prompts</a>, <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/workflow/runner.ts">workflow runner</a>, <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/workflow/model-resolver.ts">model resolver</a>, <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/assets/workflows/plan-redteam.workflow.js">red-team plan</a>, <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/docs/project-memory.md">project memory</a>.</li>
+<li>Các mốc commit được liên kết trực tiếp trong phần 5. Sơ đồ là diễn giải logic, không thay thế tài liệu API hoặc kiểm tra runtime.</li>
+</ul>
+
+  </article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Muốn trò chuyện, viết cho tôi nhé</h2>
+    <p><a class="btn" href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/phucanh08">GitHub</a><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a><a href="/vi/feed.xml">RSS</a><a href="resume.html">CV</a></p>
+  </div>
+</footer>
+<script type="module" src="post.js"></script>
+</body>
+</html>

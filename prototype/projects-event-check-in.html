@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check-in hội nghị | Lê Phúc Anh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1322">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="fonts/grenze-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="post.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung chính</a>
+<header class="top wrap">
+  <a class="name" href="./">Lê Phúc Anh</a>
+  <nav aria-label="Menu chính"><a href="writing.html" lang="en">Articles</a><a href="projects.html" aria-current="true" lang="en">Projects</a><a href="lab.html" lang="en">Lab</a><a href="resume.html" lang="en">Resume</a></nav>
+  <div class="tools"><button type="button" data-theme-toggle>Nền sáng</button></div>
+</header>
+<main id="main">
+<div class="head"><div class="wrap">
+  <div><h1>Check-in hội nghị</h1><p class="ask">Hơn 800 khách, thời gian rất gấp. Bao giờ xong?</p><p class="reply">2 ngày cho phần lõi</p><button type="button" class="still" aria-pressed="false" hidden>Dừng chuyển động</button></div>
+  <div class="charm" data-charm="letter" aria-hidden="true"><canvas width="800" height="800"></canvas></div>
+</div></div>
+<div class="wrap">
+<dl class="facts"><div><dt>Vai trò</dt><dd>Kỹ sư duy nhất của hệ thống lõi</dd></div><div><dt>Thời gian</dt><dd>Tháng 12/2026</dd></div><div><dt>Trạng thái</dt><dd>Đã triển khai</dd></div><div class="long"><dt>Công nghệ</dt><dd>TypeScript, Fastify, SQLite, React, Vue 3, Kotlin, Jetpack Compose, C++, WebAssembly, Docker</dd></div></dl>
+<div class="story">
+<h2>Bối cảnh</h2>
+<p>Hội nghị khách hàng ACV 2026 cần hệ thống đăng ký và check-in khuôn mặt cho hơn 800 khách mời, trong thời gian rất gấp.</p>
+<p>Điều cần tìm là một hệ thống đăng ký và check-in xong kịp lúc, với từng luồng đã được khách hàng xác nhận.</p>
+<h2>Cách làm</h2>
+<p>Tôi chốt luồng với khách hàng, trong khi AI agent xây dựng theo kế hoạch tôi đã duyệt.</p>
+<ol class="route wide"><li style="--i:0">Khách đăng ký</li><li style="--i:1">Kiểm tra ảnh</li><li style="--i:2">Đồng bộ kiểm soát ra vào</li><li style="--i:3">Check-in khuôn mặt</li></ol>
+<ul class="points"><li>Khảo sát yêu cầu và xác nhận từng luồng với khách hàng.</li><li>Hoàn thành web đăng ký, backend, trang quản trị đầu tiên, đồng bộ kiểm soát ra vào và triển khai trong 2 ngày.</li><li>Các vòng sau bổ sung trang quản trị Vue 3, app kiosk Android và module C++ kiểm tra ảnh dùng chung cho server và trình duyệt.</li><li>Mã hoá ảnh khuôn mặt khi lưu trữ, cấp cho mỗi hệ thống đối tác một API key riêng có giới hạn quyền.</li></ul>
+<h2>Kết quả</h2>
+<dl class="nums"><div><dt>Thời gian hoàn thành phần lõi</dt><dd>2 ngày</dd></div><div><dt>Khách mời</dt><dd>800+</dd></div></dl>
+<div class="next"><div class="charm" data-charm="lock" aria-hidden="true"><canvas width="260" height="260"></canvas></div><div><p class="meta">Dự án tiếp theo</p><a href="projects-access-control.html">Kiểm soát ra vào SAC</a><p>Mất mạng thì cửa có mở được không?</p></div></div>
+</div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Muốn trò chuyện, viết cho tôi nhé</h2>
+    <p><a class="btn" href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/phucanh08">GitHub</a><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a><a href="/vi/feed.xml">RSS</a><a href="resume.html">CV</a></p>
+  </div>
+</footer>
+<script type="module" src="project.js"></script>
+</body>
+</html>

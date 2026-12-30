@@ -1,0 +1,35 @@
+/* Sơ yếu lý lịch: tờ giấy da trên mặt bàn. Giấy giữ màu ở cả hai nền, nên chữ trong giấy có màu mực riêng */
+.desk{background:var(--sky,radial-gradient(60rem 44rem at 50% 30%,#1c2a45,#0000 75%)),var(--bg);margin-top:-4.6rem;padding:clamp(6.5rem,11vw,8.5rem) 1.25rem 0}
+.sheet{--text:#4a3a2a;--strong:#22180f;--soft:#75614a;--line:#c9b48e;--gold:#8f5f22;--red:#8d2832;--btn:#8d2832;--on:#fbf1dc;--bg:#f3e6c8;color:var(--text);position:relative;isolation:isolate;max-width:58rem;margin:auto;padding:clamp(2.6rem,6.5vw,5rem) clamp(1.4rem,7vw,5.5rem) clamp(2.4rem,5vw,4rem);background:#f3e5c6 url(img/parchment.webp) center/100% 100%;background-blend-mode:multiply;box-shadow:0 1.6rem 3.4rem #0007,0 .2rem .5rem #0005;border-radius:3px}
+[data-theme=light] .sheet{box-shadow:0 1.4rem 3rem #4a3a2a40,0 .2rem .5rem #4a3a2a30}
+.sheet::before{content:"";position:absolute;inset:clamp(.8rem,2vw,1.5rem);border:1px solid #a98a55;outline:1px solid #a98a5566;outline-offset:4px;z-index:-1}
+.sheet>i{position:absolute;width:clamp(3.4rem,9vw,6rem);aspect-ratio:1;background:url(img/corner.webp) center/contain no-repeat;filter:drop-shadow(0 2px 3px #0006)}
+.c1{left:-.45rem;top:-.45rem}.c2{right:-.45rem;top:-.45rem;scale:-1 1}.c3{left:-.45rem;bottom:-.45rem;scale:1 -1}.c4{right:-.45rem;bottom:-.45rem;scale:-1 -1}
+.sheet h1{font-size:clamp(2.6rem,6.4vw,4.4rem);text-align:center}
+.sheet h2{font-size:clamp(1.8rem,3.2vw,2.4rem);margin:3.4rem 0 1.1rem}
+.self{display:grid;grid-template-columns:11.5rem minmax(0,1fr);gap:clamp(1.8rem,5vw,3.6rem);margin-top:2.6rem;align-items:start}
+.photo{position:relative;padding:.5rem;background:#fffaf0;box-shadow:0 .3rem .8rem #3a240f55;rotate:-1.6deg}
+.photo>img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 0}
+.sheet .charm::before{display:none}
+.photo .charm{position:absolute;right:-2.1rem;bottom:-1.9rem;width:6.2rem;z-index:2}
+.who{position:relative}.name{font:700 clamp(2.5rem,5.4vw,3.7rem)/1.05 Grenze,serif;color:var(--strong)}
+.flourish{position:absolute;left:-.3rem;bottom:calc(100% - clamp(2.5rem,5.4vw,3.7rem)*1.05 - 3rem);width:27rem;pointer-events:none;z-index:2}
+.who .post{margin-top:1.9rem;font-size:1.2rem;color:var(--strong)}.intro{margin-top:.6rem;font-size:1.12rem}.who .go{margin-top:1.4rem;gap:.8rem 1.4rem}
+.form>div{display:grid;grid-template-columns:9.6rem minmax(0,1fr);gap:0 1rem;padding:.55rem 0;border-bottom:1.5px dotted #a98a55}
+.form dt{color:var(--soft)}.form dd{color:var(--strong)}
+.me{margin-top:2.6rem;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 2.4rem}.me>div{grid-template-columns:7rem minmax(0,1fr)}.me>div:nth-child(2){order:1}.me>div:nth-child(4){order:2}
+.jobs{list-style:none;margin:0;padding:0}.jobs li{display:grid;grid-template-columns:9.6rem minmax(0,1fr);gap:0 1rem;padding:1rem 0;border-bottom:1.5px dotted #a98a55}.jobs li:first-child,.skills>div:first-child{border-top:1.5px dotted #a98a55}
+.when{color:var(--soft)}.sheet h3{font-size:1.65rem}.post{color:var(--strong);margin:.2rem 0 .3rem}
+.feats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(1.5rem,5vw,3.5rem)}.feats a{text-decoration:none;color:var(--text);display:block}.feats b{display:block;font:700 clamp(2.1rem,4vw,3rem)/1 Grenze,serif;color:var(--red);margin-bottom:.35rem}.feats a:hover span{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.25em}
+.end{margin-top:2.6rem}
+@media (max-width:40rem){
+  .desk{padding-inline:.7rem}.self{grid-template-columns:6.6rem minmax(0,1fr);gap:0 1.5rem;margin-top:1.8rem}.who{display:contents}
+  .photo{grid-row:1/3;padding:.35rem}.photo .charm{width:4.4rem;right:-1.4rem;bottom:-1.4rem}.name{font-size:2.15rem}.who .post{margin-top:0;font-size:1.05rem}.intro,.who .go{grid-column:1/-1}.intro{margin-top:2rem}
+  .flourish{display:none}.sheet::before{inset:.5rem}.sheet{padding-inline:1.5rem}
+  .self .form,.me dd{font-size:1rem}
+  .me{grid-template-columns:minmax(0,1fr)}.me>div{order:0!important;grid-template-columns:7rem minmax(0,1fr);gap:0 .3rem}.me dd a{white-space:nowrap;font-size:.95rem}.skills>div,.jobs li{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  body>.top,body>footer,.sheet>i,.charm,.still,.sheet::before{display:none!important}.desk,.sheet{all:unset;display:block;color:#000}.sheet *{color:#000!important}.btn{all:unset;text-decoration:underline}.btn::after{content:" (profile.anhlp.com/cv/vi)"}
+  .jobs li,.feats li,.form>div{break-inside:avoid}.sheet h2{margin-top:1.4rem;break-after:avoid}
+}

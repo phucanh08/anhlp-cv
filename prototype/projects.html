@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dự án | Lê Phúc Anh</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1322">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="fonts/grenze-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="post.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<a class="skip" href="#main">Tới nội dung chính</a>
+<header class="top wrap">
+  <a class="name" href="./">Lê Phúc Anh</a>
+  <nav aria-label="Menu chính"><a href="writing.html" lang="en">Articles</a><a href="projects.html" aria-current="true" lang="en">Projects</a><a href="lab.html" lang="en">Lab</a><a href="resume.html" lang="en">Resume</a></nav>
+  <div class="tools"><button type="button" data-theme-toggle>Nền sáng</button></div>
+</header>
+<main id="main">
+<div class="wrap"><div class="list-head"><h1>Dự án</h1><p class="lead">Sáu thứ tôi đã xây, mỗi thứ kèm kết quả thật.</p><button type="button" class="still" aria-pressed="false" hidden>Dừng chuyển động</button></div>
+<ul class="deeds">
+<li><div class="charm" data-charm="mirror" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="projects-face-sdk.html">SDK nhận diện khuôn mặt</a></h2><p class="q">Vì sao máy này chậm hơn cả máy rẻ hơn?</p><p>Một số thiết bị nhận diện dùng CPU tiết kiệm điện và có sẵn NPU. Đã bật NPU qua LiteRT, nhưng trên chip Rockchip nó lại đẩy việc về CPU.</p></div>
+  <p class="reply">Dưới 200 ms khi có NPU</p></li>
+<li><div class="charm" data-charm="book" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="projects-utracode.html">UtraCode</a></h2><p class="q">Làm sao để agent dám nghi ngờ đề bài?</p><p>UtraCode tách yêu cầu bắt buộc khỏi giải pháp đang giả định, rồi giao việc cho nhiều agent và nhờ model của hãng khác kiểm chứng.</p></div>
+  <p class="reply">20+ workflow, 12 vai trò agent</p></li>
+<li><div class="charm" data-charm="orb" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="projects-alp.html">Alp</a></h2><p class="q">Nhiều agent chạy cùng lúc thì trông chúng ở đâu?</p><p>Alp mở rộng dự án mã nguồn mở Paseo, thêm cơ chế điều phối, bộ nhớ dự án và trợ lý thường trực.</p></div>
+  <p class="reply">Bản fork có thêm điều phối và trợ lý</p></li>
+<li><div class="charm" data-charm="letter" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="projects-event-check-in.html">Check-in hội nghị</a></h2><p class="q">Hơn 800 khách, thời gian rất gấp. Bao giờ xong?</p><p>Hệ thống đăng ký và check-in khuôn mặt cho hội nghị khách hàng ACV 2026. AI agent xây theo kế hoạch tôi đã duyệt.</p></div>
+  <p class="reply">2 ngày cho phần lõi</p></li>
+<li><div class="charm" data-charm="lock" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="projects-access-control.html">Kiểm soát ra vào SAC</a></h2><p class="q">Mất mạng thì cửa có mở được không?</p><p>SAC chấm công và mở cửa bằng khuôn mặt hoặc thẻ NFC, tại văn phòng và sân bay.</p></div>
+  <p class="reply">Có, app chạy cả khi mất mạng</p></li>
+<li><div class="charm" data-charm="glider" aria-hidden="true"><canvas width="440" height="440"></canvas></div>
+  <div><h2><a href="projects-iacv.html">iACV và kiosk sân bay</a></h2><p class="q">Viết lại một app kiosk sân bay mất bao lâu?</p><p>Ba app FacePod được viết lại trên SDK Android tuỳ biến, bên cạnh app hành khách iACV.</p></div>
+  <p class="reply">Khoảng 2 tuần mỗi app</p></li>
+</ul></div>
+</main>
+<footer>
+  <div class="wrap">
+    <h2>Muốn trò chuyện, viết cho tôi nhé</h2>
+    <p><a class="btn" href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></p>
+    <p class="links"><a href="https://github.com/phucanh08">GitHub</a><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a><a href="/vi/feed.xml">RSS</a><a href="resume.html">CV</a></p>
+  </div>
+</footer>
+<script type="module" src="project.js"></script>
+</body>
+</html>
