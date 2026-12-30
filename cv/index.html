@@ -73,7 +73,7 @@
           <li><strong>Face Recognition SDK and Edge AI:</strong> Builds the on-device SDK used in attendance terminals and airport FacePods.
             <ul>
               <li>Developed the C++ pipeline behind JNI/NDK: YUV camera frames, detection, tracking, alignment, quality checks, liveness and 512-dimensional embeddings, with 1:N search on USearch (HNSW, cosine similarity).</li>
-              <li>Traced slow terminals to low-power CPUs with an unused NPU, converted the models to RKNN with output checks against the originals, and added automatic fallback to NCNN. End-to-end recognition on low-power CPUs took about 2,000 ms, of which embedding extraction was 1,500–1,800 ms. It now averages <strong>under 400 ms</strong>, and <strong>under 200 ms</strong> on NPU devices.</li>
+              <li>Traced slow Rockchip terminals to LiteRT sending NPU work back to low-power CPUs. Chose the runtime per chip: NCNN on Qualcomm and RKNN on the Rockchip NPU, with output checks against the original models and automatic fallback to NCNN. End-to-end recognition on low-power CPUs took about 2,000 ms, of which embedding extraction was 1,500–1,800 ms. It now averages <strong>under 400 ms</strong>, and <strong>under 200 ms</strong> on NPU devices.</li>
               <li>In an earlier version, moved from TensorFlow Lite to LiteRT and removed Bitmap conversion from preprocessing, raising camera throughput from about 20 to <strong>40 FPS</strong> on FacePod hardware.</li>
               <li>Combined several anti-spoofing models into one liveness decision and added mask and glasses detection.</li>
             </ul>

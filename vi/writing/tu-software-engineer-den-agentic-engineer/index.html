@@ -114,7 +114,7 @@
 <li>Cách sử dụng những MCP tool mà agent chưa biết.</li>
 </ul>
 <p>Ngược lại, trong thử nghiệm của tôi, nhiều skill hướng dẫn code hoặc kiểm thử theo những pattern cũ không mang lại lợi ích rõ ràng. Có thể các model hiện tại đã học được phần lớn kiến thức đó — hoặc những chỉ dẫn này không phù hợp với bài toán đang thực hiện.</p>
-<p>Nghiên cứu <a href="https://arxiv.org/abs/2602.12670">SkillsBench</a> cho thấy một bức tranh thú vị hơn là kết luận skill tốt hay xấu. Bản nghiên cứu tháng 2/2026 báo cáo skill được tuyển chọn giúp tăng tỷ lệ giải quyết trung bình 16,2 điểm phần trăm; riêng nhóm Software Engineering tăng 4,5 điểm phần trăm. Một số task giảm điểm, còn skill do model tự sinh không giúp cải thiện kết quả trung bình. Điều đáng lưu ý là đây là các task có điều kiện và verifier riêng, không phải thử nghiệm ALP của tôi.</p>
+<p>Nghiên cứu <a href="https://arxiv.org/abs/2602.12670v1">SkillsBench</a> cho thấy một bức tranh thú vị hơn là kết luận skill tốt hay xấu. Bản nghiên cứu tháng 2/2026 báo cáo skill được tuyển chọn giúp tăng tỷ lệ giải quyết trung bình 16,2 điểm phần trăm; riêng nhóm Software Engineering tăng 4,5 điểm phần trăm. Một số task giảm điểm, còn skill do model tự sinh không giúp cải thiện kết quả trung bình. Điều đáng lưu ý là đây là các task có điều kiện và verifier riêng, không phải thử nghiệm ALP của tôi.</p>
 <h3 id="khi-nhieu-skill-tro-thanh-mot-diem-yeu">Khi nhiều skill trở thành một điểm yếu</h3>
 <p>Bài <a href="https://vhlam.com/than-chu">Thần chú Markdown: và cái giá của những chỉ dẫn thừa</a> của Vũ Hoàng Lâm giúp tôi nhìn lại trải nghiệm này từ một góc độ rộng hơn. Một skill không chỉ chiếm chỗ trong context: nó còn có thể buộc agent thực hiện những bước không cần thiết, hoặc khiến agent lựa chọn nhầm hướng xử lý. Tác giả đề xuất lọc skill trước khi thực thi và tách các bước audit ra khỏi luồng giải bài chính.</p>
 <p>Tôi đối chiếu thêm hai nguồn gốc được bài viết dẫn lại.</p>
@@ -309,7 +309,7 @@
 <p>Model nhỏ không mặc định tốt hơn. Model lớn cũng không mặc định phù hợp hơn. Chọn sai model có thể dẫn tới nhiều lần sửa, làm mất lợi ích tiết kiệm ban đầu.</p>
 <h3 id="phan-bien-phai-dan-den-bang-chung">Phản biện phải dẫn đến bằng chứng</h3>
 <p>UtraCode có một ví dụ cụ thể là <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/packages/server/src/server/utracode/assets/workflows/plan-redteam.workflow.js">plan-redteam.workflow.js</a>: chọn từ hai đến bốn reviewer theo quy mô plan, tổng hợp finding và kiểm chứng lại những finding nghiêm trọng, ưu tiên khác provider. Kết quả là đề xuất sửa, không phải tự ý thay đổi plan. Nếu chỉ còn một provider, hệ thống có đường xử lý thay thế và ghi nhận mức độc lập thấp hơn.</p>
-<p>Nghiên cứu của Du và cộng sự tại ICML 2024 <a href="https://proceedings.mlr.press/v235/du24e.html">multi-agent debate</a> cho thấy nhiều lượt thảo luận giữa model có thể cải thiện một số bài toán suy luận và độ chính xác. Nhưng <a href="https://arxiv.org/abs/2502.08788">một đánh giá năm 2025</a> chỉ ra rằng debate không ổn định vượt qua baseline một agent như self-consistency, ngay cả khi dùng thêm compute. Điều đó khiến tôi coi phản biện đa model là phương tiện cần kiểm chứng, không phải công thức tăng chất lượng mặc định.</p>
+<p>Nghiên cứu của Du và cộng sự tại ICML 2024 <a href="https://proceedings.mlr.press/v235/du24e.html">multi-agent debate</a> cho thấy nhiều lượt thảo luận giữa model có thể cải thiện một số bài toán suy luận và độ chính xác. Nhưng <a href="https://arxiv.org/abs/2502.08788v1">một đánh giá năm 2025</a> chỉ ra rằng debate không ổn định vượt qua baseline một agent như self-consistency, ngay cả khi dùng thêm compute. Điều đó khiến tôi coi phản biện đa model là phương tiện cần kiểm chứng, không phải công thức tăng chất lượng mặc định.</p>
 <p>Reviewer nên được xem yêu cầu gốc, ràng buộc và artifact cần kiểm tra; nên được phép phản bác giả định thiết kế. Finding phải gắn với vị trí code, kịch bản lỗi hoặc test tái hiện khi có thể. Nếu hai model đồng ý nhưng test thất bại, sự đồng thuận không có nghĩa là hệ thống chạy đúng.</p>
 <h3 id="context-duoc-to-chuc-theo-nhu-cau">Context được tổ chức theo nhu cầu</h3>
 <p>ALP hiện có các lớp project, host và bundled asset cho agent/workflow, cùng hệ thống skill cấp project và host. Trong <a href="https://github.com/phucanh08/alp/blob/7808227c0773b195d849d49b8c7164b7aa1f201e/docs/project-memory.md">project memory</a>, index và metadata topic được đưa vào context lúc khởi tạo; nội dung chi tiết được đọc theo nhu cầu. Tương tự, catalog skill đưa tên và mô tả vào context, thay vì luôn nạp toàn bộ nội dung, ngoại trừ những skill được role hay workflow khai báo để nạp trực tiếp.</p>
@@ -462,12 +462,12 @@
 </ul>
 <p><strong>Nghiên cứu</strong></p>
 <ul>
-<li>Li và cộng sự (2026), <a href="https://arxiv.org/abs/2602.12670">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks</a>, arXiv:2602.12670.</li>
+<li>Li và cộng sự (2026), <a href="https://arxiv.org/abs/2602.12670v1">SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks</a>, arXiv:2602.12670.</li>
 <li>Randal S. Olson (12/12/2026), <a href="https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent/">The Superpowers plugin is probably making your AI coding agent worse</a>.</li>
 <li>Hongwen Song và Song Wei (2026), <a href="https://arxiv.org/html/2605.24050v2">More Skills, Worse Agents? Skill Shadowing Degrades Performance When Expanding Skill Libraries</a>, arXiv:2605.24050v2.</li>
 <li>Ong và cộng sự (ICLR 2025), <a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html">RouteLLM: Learning to Route LLMs from Preference Data</a>.</li>
 <li>Du và cộng sự (ICML 2024), <a href="https://proceedings.mlr.press/v235/du24e.html">Improving Factuality and Reasoning in Language Models through Multiagent Debate</a>.</li>
-<li><a href="https://arxiv.org/abs/2502.08788">If Multi-Agent Debate is the Answer, What is the Question?</a> (2025), arXiv:2502.08788.</li>
+<li><a href="https://arxiv.org/abs/2502.08788v1">If Multi-Agent Debate is the Answer, What is the Question?</a> (2025), arXiv:2502.08788.</li>
 <li>Parasuraman, Sheridan, Wickens (2000), <a href="https://pubmed.ncbi.nlm.nih.gov/11760769/">A model for types and levels of human interaction with automation</a>.</li>
 <li>Bainbridge (1983), <a href="https://doi.org/10.1016/0005-1098(83)90046-8">Ironies of automation</a>.</li>
 </ul>

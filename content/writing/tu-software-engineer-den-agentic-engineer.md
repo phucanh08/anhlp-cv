@@ -395,10 +395,10 @@ Và xa hơn, tôi muốn ALP là một harness có thể thích nghi và phát t
 [context]: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 [dynamic]: https://claude.com/resources/articles/introducing-dynamic-workflows-in-claude-code
 [claudedocs]: https://code.claude.com/docs/en/workflows
-[skillsbench]: https://arxiv.org/abs/2602.12670
+[skillsbench]: https://arxiv.org/abs/2602.12670v1
 [routing]: https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html
 [debate]: https://proceedings.mlr.press/v235/du24e.html
-[debate-limit]: https://arxiv.org/abs/2502.08788
+[debate-limit]: https://arxiv.org/abs/2502.08788v1
 [automation]: https://pubmed.ncbi.nlm.nih.gov/11760769/
 [ironies]: https://doi.org/10.1016/0005-1098(83)90046-8
 [alp]: https://github.com/phucanh08/alp

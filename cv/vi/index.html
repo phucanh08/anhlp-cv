@@ -73,7 +73,7 @@
           <li><strong>SDK nhận diện khuôn mặt và Edge AI:</strong> Xây dựng SDK chạy trên thiết bị, dùng trong máy chấm công và FacePod sân bay.
             <ul>
               <li>Phát triển pipeline C++ qua JNI/NDK: xử lý khung hình YUV, phát hiện, bám theo, căn chỉnh, kiểm tra chất lượng, chống giả mạo và trích xuất embedding 512 chiều, tìm kiếm 1:N bằng USearch (HNSW, cosine similarity).</li>
-              <li>Tìm ra nguyên nhân máy chậm là CPU tiết kiệm điện trong khi NPU chưa được dùng, chuyển model sang RKNN có đối chiếu đầu ra với bản gốc, tự quay về NCNN khi máy không hỗ trợ. Toàn bộ luồng nhận diện trên CPU tiết kiệm điện trước đây mất khoảng 2.000 ms, riêng bước trích xuất embedding chiếm 1.500–1.800 ms. Hiện trung bình còn <strong>dưới 400 ms</strong>, và <strong>dưới 200 ms</strong> trên thiết bị có NPU.</li>
+              <li>Tìm ra nguyên nhân máy Rockchip chậm là LiteRT đẩy việc từ NPU về CPU tiết kiệm điện. Chọn cách chạy theo từng dòng chip: NCNN cho Qualcomm, RKNN trên NPU cho Rockchip, có đối chiếu đầu ra với bản gốc và tự quay về NCNN khi không dùng được NPU. Toàn bộ luồng nhận diện trên CPU tiết kiệm điện trước đây mất khoảng 2.000 ms, riêng bước trích xuất embedding chiếm 1.500–1.800 ms. Hiện trung bình còn <strong>dưới 400 ms</strong>, và <strong>dưới 200 ms</strong> trên thiết bị có NPU.</li>
               <li>Ở phiên bản trước, chuyển từ TensorFlow Lite sang LiteRT và bỏ bước chuyển đổi Bitmap khi tiền xử lý, nâng tốc độ xử lý camera từ khoảng 20 lên <strong>40 FPS</strong> trên FacePod.</li>
               <li>Kết hợp nhiều model chống giả mạo thành một kết quả liveness, bổ sung nhận biết khẩu trang và kính.</li>
             </ul>
