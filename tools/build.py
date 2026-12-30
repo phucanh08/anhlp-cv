@@ -125,7 +125,7 @@ PROJECTS = [
                 "Đóng gói SDK khuôn mặt cho nhiều dòng thiết bị.", "Phát hành app mobile lên cả hai kho ứng dụng và sửa lỗi backend."],
             results=[("Nhân viên tại ETC", "1.000+"), ("Đơn vị và địa điểm đang dùng", "4")],
             stack="Kotlin, Jetpack Compose, Room, WorkManager, SignalR, NFC")),
-    dict(slug="iacv", year="2023", links=[("Google Play", PLAY + "vn.acv.iacv"), ("App Store", "https://apps.apple.com/vn/app/iacv/id6446394961")],
+    dict(slug="iacv", year="2026", period=dict(en="Latest release December 2026", vi="Bản mới nhất 12/2026"), links=[("Google Play", PLAY + "vn.acv.iacv"), ("App Store", "https://apps.apple.com/vn/app/iacv/id6446394961")],
         en=dict(name="iACV and airport kiosks", what="Passenger app and biometric kiosks for Vietnam's airports", status="Live", role="Mobile team lead, ETC",
             lead="Passengers use the iACV app to look up flights and airport services, and the kiosks to verify their identity and check in.",
             points=["Led the 4-engineer mobile team and owned mobile architecture, sprint planning, QA review and store releases.",
@@ -141,6 +141,19 @@ PROJECTS = [
             results=[("Hành khách mỗi ngày, riêng Nội Bài", "10.000+"), ("Nhóm mobile", "4 kỹ sư")],
             stack="Flutter, Dart, Java, Kotlin, Platform Channels, LiteRT")),
 ]
+
+
+# Ảnh dự án: (tệp trong assets/shots, rộng, cao, mô tả en, mô tả vi)
+SHOTS = {
+    "utracode": [("utracode-workflows.png", 1110, 930, "Workflow library, with the code review workflow open", "Thư viện workflow, đang mở workflow code review"),
+                 ("utracode-agents.png", 1110, 930, "Agent roles and the providers they may use", "Các vai trò agent và provider được phép dùng")],
+    "alp": [("alp-assistant.png", 1420, 350, "An assistant that has finished a queued task", "Trợ lý vừa hoàn thành một việc trong hàng đợi"),
+            ("alp-settings.png", 750, 625, "Agent tools and UtraCode settings in Vietnamese", "Cài đặt công cụ agent và UtraCode bằng tiếng Việt")],
+    "iacv": [("iacv-eboard.jpg", 600, 1300, "E-Board registration", "Đăng ký E-Board"),
+             ("iacv-flight.jpg", 600, 1300, "Live flight tracking", "Theo dõi chuyến bay thời gian thực"),
+             ("iacv-assistant.jpg", 600, 1300, "Airport assistant", "Trợ lý ảo tại sân bay")],
+}
+SHOT_SOURCE = {"iacv": {"en": "Images from the app's App Store page.", "vi": "Ảnh từ trang App Store của ứng dụng."}}
 
 
 def esc(s):
@@ -281,13 +294,20 @@ def project(lang, i):
             f'        <tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>\n' for a, b in c["results"]) + "      </table>\n"
     if p["links"]:
         links = '      <div class="links">\n' + "".join(f'        <a class="btn" href="{u}">{a}</a>\n' for a, u in p["links"]) + "      </div>\n"
+    shots = ""
+    if p["slug"] in SHOTS:
+        shots = f'      <div class="shots n{len(SHOTS[p["slug"]])} {p["slug"]}">\n' + "".join(
+            f'        <figure><a href="{{up}}assets/shots/{a}"><img src="{{up}}assets/shots/{a}" width="{w}" height="{h}" loading="lazy" alt="{esc(en if lang == "en" else vi)}"></a>'
+            f'<figcaption>{esc(en if lang == "en" else vi)}</figcaption></figure>\n' for a, w, h, en, vi in SHOTS[p["slug"]]) + "      </div>\n"
+        if p["slug"] in SHOT_SOURCE:
+            shots += f'      <p class="source">{esc(SHOT_SOURCE[p["slug"]][lang])}</p>\n'
     points = "".join(f"        <li>{esc(x)}</li>\n" for x in c["points"])
     body = f"""    <article class="case">
       <h1>{esc(c['name'])}</h1>
       <p class="lead">{esc(c['lead'])}</p>
       <dl class="fields">
 {fields(zip(t['flabels'], (c['role'], period, c['status'])))}      </dl>
-{route}      <h2>{t['built']}</h2>
+{route}{shots}      <h2>{t['built']}</h2>
       <ul class="points">
 {points}      </ul>
 {results}      <h2>{t['stack']}</h2>
