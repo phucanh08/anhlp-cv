@@ -35,6 +35,7 @@ from content import (FEATURED, GH, KIT, LAB, LINKEDIN, MAIL, PROJECTS, SHOT_SOUR
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "content" / "writing"
+OUTPUTS = ROOT / "tools" / "outputs.txt"  # danh sách tệp của lần build gần nhất, được commit
 LANGS = ("en", "vi")
 PRE = {"en": "/", "vi": "/vi/"}
 CV = {"en": "/cv/", "vi": "/cv/vi/"}
@@ -56,16 +57,22 @@ def save(path, text):
 
 
 def remove_stale():
-    """Xóa đầu ra của bài đã gỡ, đổi tên hoặc chuyển về bản nháp. Chỉ đụng tới chỗ do script này sinh toàn bộ."""
-    made = [f for d in ("writing", "vi/writing", "assets/og") for f in (ROOT / d).rglob("*") if f.is_file()]
-    for f in made + [ROOT / "feed.xml", ROOT / "vi/feed.xml"]:
-        if f not in written and f.exists():
-            print(f"xóa đầu ra cũ: {f.relative_to(ROOT)}")
-            f.unlink()
-            for d in f.parents:
-                if d == ROOT or any(d.iterdir()):
-                    break
-                d.rmdir()
+    """Xóa tệp mà lần build trước đã sinh nhưng lần này không còn, ví dụ bài gỡ xuống hoặc về bản nháp.
+    Chỉ xóa tệp có tên trong OUTPUTS, nên tệp đặt tay không bao giờ bị đụng tới."""
+    now = sorted(f.relative_to(ROOT).as_posix() for f in written)
+    before = OUTPUTS.read_text(encoding="utf-8").splitlines() if OUTPUTS.exists() else []
+    keep = {p.casefold() for p in now}  # ổ đĩa macOS không phân biệt hoa thường
+    for p in before:
+        f = ROOT / p
+        if p.casefold() in keep or not f.is_file() or f.resolve() != ROOT / p:  # bỏ qua symlink và đường dẫn ra ngoài
+            continue
+        print(f"xóa đầu ra cũ: {p}")
+        f.unlink()
+        for d in f.parents:
+            if d == ROOT or any(d.iterdir()):
+                break
+            d.rmdir()
+    OUTPUTS.write_text("\n".join(now) + "\n", encoding="utf-8")
 
 
 # ---------- Khung trang ----------
@@ -301,6 +308,8 @@ def load_posts():
     posts = []
     for f in sorted(POSTS_DIR.glob("*.md")):
         p, text = front_matter(f)
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", f.stem):
+            fail(f"{f.name}: tên tệp là URL, chỉ dùng chữ thường không dấu, số và gạch nối")
         if p.get("status") not in ("draft", "published"):
             fail(f"{f.name}: status phải là draft hoặc published")
         if p["status"] == "draft":

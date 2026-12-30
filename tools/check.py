@@ -134,7 +134,8 @@ def main():
                 errors.append(f"{name}: link hỏng {link}")
             elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:
                 errors.append(f"{name}: không có neo {link}")
-    drafts = {md.stem for md in (ROOT / "content/writing").glob("*.md") if "\nstatus: published\n" not in md.read_text(encoding="utf-8")}
+    drafts = {md.stem for md in (ROOT / "content/writing").glob("*.md")
+              if not re.search(r'^status:\s*"?published"?\s*$', md.read_text(encoding="utf-8").split("\n---\n")[0], re.M)}
     errors.extend(f"{f.relative_to(ROOT)}: bài nháp vẫn có trang" for f in pages if f.parent.name in drafts and f.parent.parent.name == "writing")
     errors.extend(f"URL cũ bị mất: {u}" for u in LEGACY if not target(u))
     for x in ("sitemap.xml", "feed.xml", "vi/feed.xml"):

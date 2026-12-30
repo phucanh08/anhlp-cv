@@ -61,7 +61,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 header.top{display:flex;border-block:1px solid var(--rule);background:var(--paper);position:relative;font:500 1rem/1.3 var(--head)}
 header.top a,header.top button{padding:.9rem 1.1rem;text-decoration:none;border-left:1px solid var(--rule);display:flex;align-items:center;white-space:nowrap}
 header.top .me{width:var(--m);border-left:0;font-weight:700}
-header.top nav{display:flex;flex:1}
+header.top nav{display:flex;flex-wrap:wrap;flex:1}
 header.top nav a:first-child{border-left:0}
 header.top button{margin-left:auto}
 header.top a:hover,header.top button:hover{background:var(--well);color:var(--ink)}
@@ -218,7 +218,7 @@ figure .l{font-weight:500;paint-order:stroke;stroke:var(--paper);stroke-width:5p
   header.top{flex-wrap:wrap}
   header.top .me{width:auto;flex:1}
   header.top button{margin:0}
-  header.top nav{order:3;flex:0 0 100%;flex-wrap:wrap;border-top:1px solid var(--rule)}
+  header.top nav{order:3;flex:0 0 100%;border-top:1px solid var(--rule)}
   header.top nav a{flex:auto;justify-content:center;padding:.8rem .3rem}
   .hero,.hero.small{padding-block:2.25rem 2.5rem}
   .hero .m:not(:empty){display:flex;gap:1rem;align-items:center;margin-bottom:1.75rem}
