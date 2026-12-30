@@ -32,9 +32,9 @@
 <header class="top"><a class="me" href="/">Le Phuc Anh</a><nav aria-label="Main menu"><a href="/writing/">Writing</a><a href="/projects/" aria-current="true">Projects</a><a href="/lab/">Lab</a><a href="/cv/">CV</a><a href="/vi/projects/face-sdk/" hreflang="vi" lang="vi">Tiếng Việt</a></nav><button type="button" data-toggle data-dark="Dark" data-light="Light" hidden>Dark</button></header>
 <main id="main" class="project">
 <div class="hero row"><div class="m"></div><div class="main"><h1><span class="nm">Face Recognition SDK</span> Why is this terminal slower than a cheaper one?</h1><p class="desc">Recognition on the device, for terminals and airport FacePods</p></div><div class="side"><dl><div><dt>Role</dt><dd>SDK developer, ETC</dd></div><div><dt>Period</dt><dd>Since 2025</dd></div><div><dt>Status</dt><dd>In use</dd></div><div><dt>Technology</dt><dd>C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java</dd></div></dl></div></div>
-<section class="sec row part"><div class="m"><h2>Given</h2></div><div class="main"><p>Some recognition terminals run on low-power CPUs. They have an NPU that nobody was using.</p></div></section>
+<section class="sec row part"><div class="m"><h2>Given</h2></div><div class="main"><p>Some recognition terminals run on low-power CPUs and have an NPU. We turned on NPU support in LiteRT, but on Rockchip chips it sent the work back to the CPU.</p></div></section>
 <section class="sec row part"><div class="m"><h2>Find</h2></div><div class="main"><p>Why they are slow, and how to make those same terminals faster.</p></div></section>
-<section class="sec row part"><div class="m"><h2>Solution</h2></div><div class="main"><p>Move the models to the Rockchip NPU and check their outputs against the originals. Terminals without a supported NPU fall back to NCNN.</p>
+<section class="sec row part"><div class="m"><h2>Solution</h2></div><div class="main"><p>Choose the runtime for each chip. NCNN was clearly faster on Qualcomm but slower on the RK3568. Qualcomm devices now use NCNN. Rockchip devices with a supported NPU run the pipeline on the NPU and keep only face detection on the CPU.</p>
 <ol class="route">
 <li>Camera</li>
 <li>Detect</li>
@@ -46,8 +46,11 @@
 </ol>
 <ul class="points">
 <li>Built the C++ pipeline behind JNI/NDK, from camera frames to 1:N search with USearch.</li>
-<li>Converted the models to run on Rockchip NPUs and checked their outputs against the originals.</li>
-<li>Added automatic fallback to NCNN on devices without a supported NPU.</li>
+<li>Tried LiteRT with NPU support first. On Rockchip chips it ran on the CPU instead.</li>
+<li>Moved to NCNN next. It was clearly faster on Qualcomm, but slower on the RK3568.</li>
+<li>On Qualcomm, kept NCNN and pinned its threads to the faster CPU cores.</li>
+<li>On Rockchip, converted the models to RKNN for the NPU and checked their outputs against the originals. Detection stays on the CPU.</li>
+<li>Added automatic fallback to NCNN when the NPU cannot be used.</li>
 <li>Combined several anti-spoofing models into one liveness decision.</li>
 </ul>
 </div></section>
