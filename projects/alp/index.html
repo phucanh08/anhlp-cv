@@ -1,77 +1,61 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alp | Le Phuc Anh</title>
-  <meta name="description" content="A development environment for running and supervising agents">
-  <meta property="og:title" content="Alp | Le Phuc Anh">
-  <meta property="og:description" content="A development environment for running and supervising agents">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://profile.anhlp.com/projects/alp/">
-  <meta property="og:image" content="https://profile.anhlp.com/avatar.jpeg">
-  <link rel="canonical" href="https://profile.anhlp.com/projects/alp/">
-  <link rel="alternate" hreflang="en" href="https://profile.anhlp.com/projects/alp/">
-  <link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/projects/alp/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="../../assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alp | Le Phuc Anh</title>
+<meta name="description" content="A development environment for running and supervising agents">
+<link rel="canonical" href="https://profile.anhlp.com/projects/alp/">
+<link rel="alternate" hreflang="en" href="https://profile.anhlp.com/projects/alp/">
+<link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/projects/alp/">
+<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/projects/alp/">
+<meta property="og:title" content="Alp | Le Phuc Anh">
+<meta property="og:description" content="A development environment for running and supervising agents">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://profile.anhlp.com/projects/alp/">
+<meta property="og:site_name" content="Le Phuc Anh">
+<meta property="og:image" content="https://profile.anhlp.com/assets/og/alp-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Le Phuc Anh" href="/feed.xml">
+<script>(()=>{const r=document.documentElement,k='theme';if(!CSS.supports('color','light-dark(red,red)'))return;try{const t=localStorage.getItem(k);if(t==='dark'||t==='light')r.dataset.theme=t}catch{}addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-toggle]'),m=matchMedia('(prefers-color-scheme:dark)'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,p=()=>{b.textContent=dark()?b.dataset.light:b.dataset.dark};b.hidden=false;p();m.addEventListener('change',p);b.addEventListener('click',()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch{}p()})})})()</script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <nav class="wrap" aria-label="Main menu">
-      <a class="home" href="../../">Le Phuc Anh</a>
-      <a href="../../#projects">Projects</a>
-      <a href="../../cv/">CV</a>
-      <a href="../../vi/projects/alp/" hreflang="vi" lang="vi">Tiếng Việt</a>
-    </nav>
-  </header>
-  <main id="main" class="wrap">
-    <article class="case">
-      <h1>Alp</h1>
-      <p class="lead">Alp is my extended fork of the open-source Paseo. Paseo provides the foundation. I add the orchestration and assistants I need for daily work.</p>
-      <dl class="fields">
-        <div><dt>Role</dt><dd>Maintainer of the fork</dd></div>
-        <div><dt>Period</dt><dd>Since 2026</dd></div>
-        <div><dt>Status</dt><dd>Released</dd></div>
-      </dl>
-      <div class="shots n2 alp">
-        <figure><a href="../../assets/shots/alp-assistant.png"><img src="../../assets/shots/alp-assistant.png" width="1420" height="350" loading="lazy" alt="An assistant that has finished a queued task"></a><figcaption>An assistant that has finished a queued task</figcaption></figure>
-        <figure><a href="../../assets/shots/alp-settings.png"><img src="../../assets/shots/alp-settings.png" width="750" height="625" loading="lazy" alt="Agent tools and UtraCode settings in Vietnamese"></a><figcaption>Agent tools and UtraCode settings in Vietnamese</figcaption></figure>
-      </div>
-      <h2>What I built</h2>
-      <ul class="points">
-        <li>Main and worker orchestration built into the background service.</li>
-        <li>Project memory, skills and commands that work across providers.</li>
-        <li>Persistent assistants with task queues and permission controls.</li>
-        <li>A Vietnamese interface and my own desktop releases.</li>
-      </ul>
-      <h2>Technology</h2>
-      <p>TypeScript, React Native, Electron, Node.js</p>
-      <div class="links">
-        <a class="btn" href="https://github.com/phucanh08/alp">GitHub</a>
-        <a class="btn" href="https://github.com/getpaseo/paseo">Paseo</a>
-      </div>
-    </article>
-    <div class="next">
-      <a href="../../#projects">All projects</a>
-      <span>Next project: <a href="../../projects/face-sdk/">Face Recognition SDK</a></span>
-    </div>
-  </main>
-  <footer class="foot">
-    <div class="wrap">
-      <div>
-        <h2>Get in touch</h2>
-        <p>Email is the quickest way to reach me.</p>
-      </div>
-      <ul>
-        <li><a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></li>
-        <li><a href="https://github.com/phucanh08">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li>
-      </ul>
-    </div>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+<header class="top"><a class="me" href="/">Le Phuc Anh</a><nav aria-label="Main menu"><a href="/writing/">Writing</a><a href="/projects/" aria-current="true">Projects</a><a href="/lab/">Lab</a><a href="/cv/">CV</a><a href="/vi/projects/alp/" hreflang="vi" lang="vi">Tiếng Việt</a></nav><button type="button" data-toggle data-dark="Dark" data-light="Light" hidden>Dark</button></header>
+<main id="main" class="project">
+<div class="hero row"><div class="m"></div><div class="main"><h1><span class="nm">Alp</span> Where do you watch many agents at once?</h1><p class="desc">A development environment for running and supervising agents</p></div><div class="side"><dl><div><dt>Role</dt><dd>Maintainer of the fork</dd></div><div><dt>Period</dt><dd>Since 2026</dd></div><div><dt>Status</dt><dd>Released</dd></div><div><dt>Technology</dt><dd>TypeScript, React Native, Electron, Node.js</dd></div><div><dt>Links</dt><dd><a href="https://github.com/phucanh08/alp">GitHub</a><br><a href="https://github.com/getpaseo/paseo">Paseo</a></dd></div></dl></div></div>
+<section class="sec row part"><div class="m"><h2>Given</h2></div><div class="main"><p>Several agents work at the same time. The open-source Paseo already provides the foundation.</p></div></section>
+<section class="sec row part"><div class="m"><h2>Find</h2></div><div class="main"><p>One place to run and supervise them, with the orchestration and assistants I need for daily work.</p></div></section>
+<section class="sec row part"><div class="m"><h2>Solution</h2></div><div class="main"><p>Alp is my extended fork of Paseo. Paseo provides the foundation, and I add the rest on top.</p>
+<ul class="points">
+<li>Main and worker orchestration built into the background service.</li>
+<li>Project memory, skills and commands that work across providers.</li>
+<li>Persistent assistants with task queues and permission controls.</li>
+<li>A Vietnamese interface and my own desktop releases.</li>
+</ul>
+<div class="shots n2 alp">
+<figure><a href="/assets/shots/alp-assistant.webp"><img src="/assets/shots/alp-assistant.webp" width="1420" height="350" loading="lazy" alt="An assistant that has finished a queued task"></a><figcaption>An assistant that has finished a queued task</figcaption></figure>
+<figure><a href="/assets/shots/alp-settings.webp"><img src="/assets/shots/alp-settings.webp" width="750" height="625" loading="lazy" alt="Agent tools and UtraCode settings in Vietnamese"></a><figcaption>Agent tools and UtraCode settings in Vietnamese</figcaption></figure>
+</div>
+</div></section>
+<section class="sec row part"><div class="m"><h2>Answer</h2></div><div class="main"><div class="ans big first">a fork with orchestration and assistants</div>
+</div></section>
+<section class="sec row"><div class="m"></div><div class="main"><h2>Related writing</h2>
+<ul class="qs">
+<li><span class="nm"><time datetime="2026-12-30">30 December 2026</time></span><h3><a href="/vi/writing/tu-software-engineer-den-agentic-engineer/" lang="vi">Từ Software Engineer đến Agentic Engineer: ALP, UltraCode và hành trình xây dựng một harness thích nghi với con người</a></h3><p lang="vi">Những bài học từ việc xây dựng ALP: Dynamic Workflow, phản biện đa model, context engineering và trách nhiệm của người kỹ sư.</p><p class="meta">AI and agents<span class="lang">In Vietnamese</span></p></li>
+</ul>
+</div></section>
+<div class="sec row"><div class="m">Next problem</div><div class="main"><p class="nextp"><a href="/projects/event-check-in/">800+ guests and very little time. How soon can it be ready?</a></p></div></div>
+</main>
+<footer class="end row"><div></div><div class="main"><p>Found a mistake in a solution, or have a good question? Write to me.</p><ul><li><a href="mailto:anh.lp240198@gmail.com">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li><li><a href="/cv/">CV</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div></footer>
+</div>
 </body>
 </html>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Lê Phúc Anh</title>
+<link>https://profile.anhlp.com/vi/</link>
+<atom:link href="https://profile.anhlp.com/vi/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Những ghi chép dài hơn về agent, kỹ thuật và các hệ thống tôi xây.</description>
+<language>vi</language>
+<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0700</lastBuildDate>
+<item>
+<title>Từ Software Engineer đến Agentic Engineer: ALP, UltraCode và hành trình xây dựng một harness thích nghi với con người</title>
+<link>https://profile.anhlp.com/vi/writing/tu-software-engineer-den-agentic-engineer/</link>
+<guid isPermaLink="true">https://profile.anhlp.com/vi/writing/tu-software-engineer-den-agentic-engineer/</guid>
+<pubDate>Wed, 30 Dec 2026 00:00:00 +0700</pubDate>
+<description>Những bài học từ việc xây dựng ALP: Dynamic Workflow, phản biện đa model, context engineering và trách nhiệm của người kỹ sư.</description>
+<category>AI và agent</category>
+</item>
+</channel>
+</rss>

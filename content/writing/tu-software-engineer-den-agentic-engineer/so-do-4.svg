@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 604" role="img" aria-labelledby="sd4-t sd4-d" font-size="13.5">
+  <title id="sd4-t">Kiến trúc tầm nhìn của harness cá nhân</title>
+  <desc id="sd4-d">Người dùng, với mục tiêu, quyền hạn và thói quen, trao đổi hai chiều với personal adaptive harness. Harness dùng ba phần: context và memory theo phạm vi, tool và skill discovery, định tuyến workflow, model và effort. Cả ba dẫn tới thực thi và kiểm chứng, rồi tới kết quả, phản hồi và đánh giá. Người dùng duyệt thay đổi có tác động: chấp nhận thì quay về harness, không thì quay lại thực thi và kiểm chứng.</desc>
+  <defs><marker id="sd4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="U &lt;--&gt; H" d="M186 60L186 94" marker-end="url(#sd4)" marker-start="url(#sd4)"/>
+  <path class="e" data-edge="H --&gt; C" d="M110 146L110 166L76 166L76 186" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="H --&gt; T" d="M186 146L186 186" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="H --&gt; W" d="M262 146L262 166L296 166L296 186" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="C --&gt; X" d="M76 266L76 287L110 287L110 308" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="T --&gt; X" d="M186 266L186 308" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="W --&gt; X" d="M296 266L296 287L262 287L262 308" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="X --&gt; F" d="M186 348L186 384" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="F --&gt; G" d="M186 436L186 472" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="G --&gt; H" data-label="Chấp nhận" d="M73 534L12 534L12 120L86 120" marker-end="url(#sd4)"/>
+  <path class="e" data-edge="G --&gt; X" data-label="Không" d="M299 534L346 534L346 328L286 328" marker-end="url(#sd4)"/>
+  <g class="n" data-node="U"><rect x="86" y="8" width="200" height="52"/><text x="186" y="30.7" text-anchor="middle">Người dùng: mục tiêu,</text><text x="186" y="46.7" text-anchor="middle">quyền hạn, thói quen</text></g>
+  <g class="n strong" data-node="H"><rect x="86" y="94" width="200" height="52"/><text x="186" y="116.7" text-anchor="middle">Personal adaptive</text><text x="186" y="132.7" text-anchor="middle">harness</text></g>
+  <g class="n" data-node="C"><rect x="27" y="186" width="98" height="80"/><text x="76" y="214.7" text-anchor="middle">Context /</text><text x="76" y="230.7" text-anchor="middle">memory theo</text><text x="76" y="246.7" text-anchor="middle">phạm vi</text></g>
+  <g class="n" data-node="T"><rect x="137" y="186" width="98" height="80"/><text x="186" y="214.7" text-anchor="middle">Tool và</text><text x="186" y="230.7" text-anchor="middle">skill</text><text x="186" y="246.7" text-anchor="middle">discovery</text></g>
+  <g class="n" data-node="W"><rect x="247" y="186" width="98" height="80"/><text x="296" y="206.7" text-anchor="middle">Workflow /</text><text x="296" y="222.7" text-anchor="middle">model /</text><text x="296" y="238.7" text-anchor="middle">effort</text><text x="296" y="254.7" text-anchor="middle">routing</text></g>
+  <g class="n" data-node="X"><rect x="86" y="308" width="200" height="40"/><text x="186" y="332.7" text-anchor="middle">Thực thi và kiểm chứng</text></g>
+  <g class="n" data-node="F"><rect x="86" y="384" width="200" height="52"/><text x="186" y="406.7" text-anchor="middle">Kết quả, phản hồi</text><text x="186" y="422.7" text-anchor="middle">và đánh giá</text></g>
+  <g class="n" data-node="G"><path d="M186 472L299 534L186 596L73 534Z"/><text x="186" y="522.7" text-anchor="middle">Người dùng duyệt</text><text x="186" y="538.7" text-anchor="middle">thay đổi</text><text x="186" y="554.7" text-anchor="middle">có tác động</text></g>
+  <text class="l" x="18" y="522" text-anchor="start">Chấp nhận</text>
+  <text class="l" x="340" y="522" text-anchor="end">Không</text>
+</svg>

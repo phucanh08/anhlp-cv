@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab | Le Phuc Anh</title>
+<meta name="description" content="Experiments without an answer yet, and small tools that came out of the work.">
+<link rel="canonical" href="https://profile.anhlp.com/lab/">
+<link rel="alternate" hreflang="en" href="https://profile.anhlp.com/lab/">
+<link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/lab/">
+<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/lab/">
+<meta property="og:title" content="Lab | Le Phuc Anh">
+<meta property="og:description" content="Experiments without an answer yet, and small tools that came out of the work.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://profile.anhlp.com/lab/">
+<meta property="og:site_name" content="Le Phuc Anh">
+<meta property="og:image" content="https://profile.anhlp.com/assets/og/home-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Le Phuc Anh" href="/feed.xml">
+<script>(()=>{const r=document.documentElement,k='theme';if(!CSS.supports('color','light-dark(red,red)'))return;try{const t=localStorage.getItem(k);if(t==='dark'||t==='light')r.dataset.theme=t}catch{}addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-toggle]'),m=matchMedia('(prefers-color-scheme:dark)'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,p=()=>{b.textContent=dark()?b.dataset.light:b.dataset.dark};b.hidden=false;p();m.addEventListener('change',p);b.addEventListener('click',()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch{}p()})})})()</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sheet">
+<header class="top"><a class="me" href="/">Le Phuc Anh</a><nav aria-label="Main menu"><a href="/writing/">Writing</a><a href="/projects/">Projects</a><a href="/lab/" aria-current="page">Lab</a><a href="/cv/">CV</a><a href="/vi/lab/" hreflang="vi" lang="vi">Tiếng Việt</a></nav><button type="button" data-toggle data-dark="Dark" data-light="Light" hidden>Dark</button></header>
+<main id="main">
+<div class="hero row small"><div class="m"></div><div class="main"><h1>Lab</h1><p class="intro">Experiments without an answer yet, and small tools that came out of the work.</p></div></div>
+<section class="sec row"><div class="m">Still open</div><div class="main"><ul class="qs">
+<li class="open" id="alpnn"><span class="nm">ALPNN</span><h2>Can one model file run on NCNN, LiteRT and RKNN?</h2><p>ALPNN is an early C++17 runtime aimed at exactly that. The API, build system and backend design exist.</p><div class="ans"><span>Where it stands</span> inference is not implemented yet</div></li>
+<li class="open" id="anti-spoofing"><span class="nm">Face anti-spoofing</span><h2>We know the face is fake. Can we tell what kind of fake?</h2><p>Extends the open-source Silent-Face model with a second branch that classifies the type of attack.</p><div class="ans"><span>Where it stands</span> evaluated on validation data only</div></li>
+</ul>
+</div></section>
+<section class="sec row"><div class="m">Ready to reuse</div><div class="main"><h2>Toolbox</h2>
+<ul class="kit">
+<li><a href="https://tools.anhlp.com/">Dev Tools</a>27 small tools that run entirely in the browser</li>
+<li><a href="https://github.com/phucanh08/bcbp">bcbp</a>Reads and writes IATA boarding pass barcodes</li>
+<li><a href="https://github.com/phucanh08/barcode_scanner">barcode_scanner</a>Flutter scanner on native camera streams</li>
+<li><a href="https://github.com/phucanh08/usearch-android">usearch-android</a>Android package for the USearch vector search library</li>
+</ul>
+</div></section>
+</main>
+<footer class="end row"><div></div><div class="main"><p>Found a mistake in a solution, or have a good question? Write to me.</p><ul><li><a href="mailto:anh.lp240198@gmail.com">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li><li><a href="/cv/">CV</a></li><li><a href="/feed.xml">RSS feed</a></li></ul></div></footer>
+</div>
+</body>
+</html>

@@ -1,334 +1,594 @@
-#!/usr/bin/env python3
-"""Sinh trang profile (/, /vi/, /projects/, /vi/projects/). Chạy: python3 tools/build.py
-Trang CV trong cv/ được viết tay, script này không đụng tới."""
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = [
+#   "markdown-it-py==4.4.0",
+#   "mdit-py-plugins==0.8.0",
+#   "pillow==13.0.0",
+#   "Pygments==2.21.1",
+# ]
+# ///
+"""Sinh toàn bộ site trừ cv/ (CV viết tay, script này không đụng tới).
+Chạy: uv run --script tools/build.py
+
+Chữ trên các trang: tools/content.py. Bài viết: content/writing/<slug>.md."""
+import json
+import re
+import shutil
+import sys
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
+from email.utils import format_datetime
+from html import escape as esc
 from pathlib import Path
 
+from markdown_it import MarkdownIt
+from markdown_it.token import Token
+from mdit_py_plugins.footnote import footnote_plugin
+from PIL import Image, ImageDraw, ImageFont
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import get_lexer_by_name
+from pygments.util import ClassNotFound
+
+from content import (FEATURED, GH, KIT, LAB, LINKEDIN, MAIL, PROJECTS, SHOT_SOURCE, SHOTS, SITE, TOPICS, UI)
+
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://profile.anhlp.com"
-GH = "https://github.com/phucanh08/"
-PLAY = "https://play.google.com/store/apps/details?id="
-MAIL = "anh.lp240198@gmail.com"
-LINKEDIN = "https://www.linkedin.com/in/lê-phúc-anh-61195a256/"
-
-UI = {
-    "en": dict(name="Le Phuc Anh", skip="Skip to content", projects="Projects", cv="View CV", email="Email me", other="Tiếng Việt",
-        role="Agentic Software Engineer | AI & Edge Systems",
-        desc="Le Phuc Anh, Agentic Software Engineer in Hanoi. Multi-agent tooling, on-device face recognition and airport software.",
-        lead="I build face recognition that runs on kiosks and door terminals, apps used in Vietnam's airports, and the multi-agent tools I use to ship them.",
-        fields=[("Based in", "Hanoi"), ("Role", "Dev Lead, ETC"), ("Building since", "2019")],
-        qr="Scan to open the CV on your phone", work="Experience", oss="Open source", contact="Get in touch",
-        contact_text="Email is the quickest way to reach me.", back="All projects", next="Next project", main="Main", nav="Main menu",
-        flabels=("Role", "Period", "Status"), built="What I built", results="Results", stack="Technology"),
-    "vi": dict(name="Lê Phúc Anh", skip="Tới nội dung chính", projects="Dự án", cv="Xem CV", email="Gửi email", other="English",
-        role="Agentic Software Engineer | AI & Edge Systems",
-        desc="Lê Phúc Anh, Agentic Software Engineer tại Hà Nội. Công cụ điều phối AI agent, nhận diện khuôn mặt trên thiết bị và phần mềm sân bay.",
-        lead="Tôi xây dựng hệ thống nhận diện khuôn mặt chạy ngay trên kiosk và thiết bị cửa, ứng dụng dùng tại các sân bay Việt Nam, và bộ công cụ nhiều AI agent mà tôi dùng để làm ra chúng.",
-        fields=[("Nơi ở", "Hà Nội"), ("Vai trò", "Dev Lead, ETC"), ("Làm nghề từ", "2019")],
-        qr="Quét để mở CV trên điện thoại", work="Kinh nghiệm", oss="Mã nguồn mở", contact="Liên hệ",
-        contact_text="Email là cách nhanh nhất để liên hệ với tôi.", back="Tất cả dự án", next="Dự án tiếp theo", main="Chính", nav="Menu chính",
-        flabels=("Vai trò", "Thời gian", "Trạng thái"), built="Phần tôi đã làm", results="Kết quả", stack="Công nghệ"),
-}
-
-JOBS = {
-    "en": [("ETC Technology Systems JSC", "Dev Lead / Senior Mobile Engineer", "Dec 2022 – Present"),
-           ("DIGI DINOS JSC", "Flutter Developer", "Apr 2022 – Nov 2022"), ("BKME JSC", "Full-stack Developer", "Dec 2019 – Feb 2022")],
-    "vi": [("ETC Technology Systems JSC", "Dev Lead / Senior Mobile Engineer", "12/2022 – Hiện tại"),
-           ("DIGI DINOS JSC", "Flutter Developer", "04/2022 – 11/2022"), ("BKME JSC", "Full-stack Developer", "12/2019 – 02/2022")],
-}
-OSS = {
-    "en": [("bcbp", "Encoder and decoder for IATA boarding pass barcodes"), ("barcode_scanner", "Flutter scanner on native camera streams"),
-           ("usearch-android", "Android package for the USearch vector search library")],
-    "vi": [("bcbp", "Mã hoá và giải mã mã vạch thẻ lên máy bay chuẩn IATA"), ("barcode_scanner", "Bộ quét mã Flutter dùng luồng camera native"),
-           ("usearch-android", "Gói Android cho thư viện tìm kiếm vector USearch")],
-}
-
-# slug, năm, liên kết, rồi nội dung theo ngôn ngữ
-PROJECTS = [
-    dict(slug="utracode", year="2026", links=[("GitHub", GH + "utracode")],
-        en=dict(name="UtraCode", what="Coordinates Claude and Codex agents on real codebases", status="Released", role="Creator",
-            lead="An agent told to optimize a parachute will do it well, even when the bicycle needed a brake. UtraCode is a plugin that helps agents question the task before they work on it.",
-            route=["Main agent scopes the task", "Workers build", "Tests run", "Another provider's model verifies"],
-            points=["Each brief separates fixed requirements from assumed solutions, so workers can challenge the approach.",
-                "Workers run in separate sessions, up to three levels deep, with provider, model and reasoning effort chosen per task.",
-                "A sandboxed workflow runner supports parallel steps, token budgets and resuming from completed steps.",
-                "All agents on a project share one memory."],
-            results=[("Workflows included", "20+"), ("Agent roles included", "12")],
-            stack="TypeScript, Node.js, React, MCP tools, Claude Code, Codex"),
-        vi=dict(name="UtraCode", what="Điều phối agent Claude và Codex trên dự án thật", status="Đã phát hành", role="Tác giả",
-            lead="Giao agent tối ưu cái dù, nó sẽ làm cái dù thật tốt, dù thứ chiếc xe đạp cần là cái phanh. UtraCode là plugin giúp agent biết đặt câu hỏi về đề bài trước khi bắt tay làm.",
-            route=["Agent chính xác định phạm vi", "Worker thực hiện", "Chạy test", "Model của hãng khác kiểm chứng"],
-            points=["Mỗi đề bài tách yêu cầu bắt buộc khỏi giải pháp đang giả định, để worker có thể phản biện cách làm.",
-                "Worker chạy ở phiên riêng, tối đa ba tầng, chọn provider, model và mức suy luận theo từng việc.",
-                "Bộ chạy workflow trong sandbox hỗ trợ bước song song, giới hạn token và chạy tiếp từ các bước đã xong.",
-                "Mọi agent trong một dự án dùng chung một bộ nhớ."],
-            results=[("Workflow có sẵn", "20+"), ("Vai trò agent có sẵn", "12")],
-            stack="TypeScript, Node.js, React, công cụ MCP, Claude Code, Codex")),
-    dict(slug="alp", year="2026", links=[("GitHub", GH + "alp"), ("Paseo", "https://github.com/getpaseo/paseo")],
-        en=dict(name="Alp", what="A development environment for running and supervising agents", status="Released", role="Maintainer of the fork",
-            lead="Alp is my extended fork of the open-source Paseo. Paseo provides the foundation. I add the orchestration and assistants I need for daily work.",
-            points=["Main and worker orchestration built into the background service.", "Project memory, skills and commands that work across providers.",
-                "Persistent assistants with task queues and permission controls.", "A Vietnamese interface and my own desktop releases."],
-            stack="TypeScript, React Native, Electron, Node.js"),
-        vi=dict(name="Alp", what="Môi trường phát triển để chạy và giám sát agent", status="Đã phát hành", role="Duy trì bản fork",
-            lead="Alp là bản fork mở rộng của tôi từ dự án mã nguồn mở Paseo. Paseo là phần nền, tôi bổ sung cơ chế điều phối và trợ lý phục vụ công việc hằng ngày.",
-            points=["Điều phối main và worker tích hợp ngay trong dịch vụ chạy nền.", "Bộ nhớ dự án, skill và lệnh dùng được với nhiều provider.",
-                "Trợ lý thường trực có hàng đợi công việc và kiểm soát quyền.", "Giao diện tiếng Việt và bản desktop tự phát hành."],
-            stack="TypeScript, React Native, Electron, Node.js")),
-    dict(slug="face-sdk", year="2025", links=[],
-        en=dict(name="Face Recognition SDK", what="Recognition on the device, for terminals and airport FacePods", status="In use", role="SDK developer, ETC",
-            lead="Some of our terminals were slower than cheaper ones bought at the same time. They had low-power CPUs and an NPU nobody was using.",
-            route=["Camera", "Detect", "Track", "Align", "Liveness", "Embed", "Search"],
-            points=["Built the C++ pipeline behind JNI/NDK, from camera frames to 1:N search with USearch.",
-                "Converted the models to run on Rockchip NPUs and checked their outputs against the originals.",
-                "Added automatic fallback to NCNN on devices without a supported NPU.",
-                "Combined several anti-spoofing models into one liveness decision."],
-            results=[("End-to-end recognition before, on low-power CPUs", "about 2,000 ms"), ("Average now", "under 400 ms"), ("On devices with an NPU", "under 200 ms")],
-            stack="C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java"),
-        vi=dict(name="SDK nhận diện khuôn mặt", what="Nhận diện ngay trên thiết bị, cho máy chấm công và FacePod sân bay", status="Đang sử dụng", role="Phát triển SDK, ETC",
-            lead="Một số thiết bị của chúng tôi chạy chậm hơn cả máy rẻ hơn mua cùng thời điểm. Nguyên nhân là CPU tiết kiệm điện, trong khi NPU có sẵn lại chưa được dùng.",
-            route=["Camera", "Phát hiện", "Bám theo", "Căn chỉnh", "Chống giả mạo", "Embedding", "Tìm kiếm"],
-            points=["Xây dựng pipeline C++ qua JNI/NDK, từ khung hình camera đến tìm kiếm 1:N bằng USearch.",
-                "Chuyển model sang chạy trên NPU Rockchip và đối chiếu đầu ra với bản gốc.",
-                "Tự quay về NCNN trên thiết bị không có NPU phù hợp.",
-                "Kết hợp nhiều model chống giả mạo thành một kết quả liveness."],
-            results=[("Toàn luồng nhận diện trước đây, trên CPU tiết kiệm điện", "khoảng 2.000 ms"), ("Trung bình hiện nay", "dưới 400 ms"), ("Trên thiết bị có NPU", "dưới 200 ms")],
-            stack="C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java")),
-    dict(slug="event-check-in", year="2026", period=dict(en="December 2026", vi="Tháng 12/2026"), links=[],
-        en=dict(name="Conference check-in", what="Registration and face check-in for 800+ invited guests", status="Deployed", role="Sole engineer, core system",
-            lead="The ACV Customer Conference 2026 needed registration and face check-in at short notice. I agreed the flows with the customer while AI agents built against a plan I had approved.",
-            route=["Guest registers", "Photo is checked", "Access control syncs", "Face check-in"],
-            points=["Gathered requirements and confirmed each flow with the customer.",
-                "Delivered the registration site, backend, first admin console, access-control sync and deployment in 2 days.",
-                "Added a Vue 3 admin, an Android kiosk app and a C++ photo check shared by server and browser in later iterations.",
-                "Encrypted face images at rest and gave each partner system its own API key with limited scopes."],
-            results=[("Core system delivered in", "2 days"), ("Invited guests", "800+")],
-            stack="TypeScript, Fastify, SQLite, React, Vue 3, Kotlin, Jetpack Compose, C++, WebAssembly, Docker"),
-        vi=dict(name="Check-in hội nghị", what="Đăng ký và check-in khuôn mặt cho hơn 800 khách mời", status="Đã triển khai", role="Kỹ sư duy nhất của hệ thống lõi",
-            lead="Hội nghị khách hàng ACV 2026 cần hệ thống đăng ký và check-in khuôn mặt trong thời gian rất gấp. Tôi chốt luồng với khách hàng, trong khi AI agent xây dựng theo kế hoạch tôi đã duyệt.",
-            route=["Khách đăng ký", "Kiểm tra ảnh", "Đồng bộ kiểm soát ra vào", "Check-in khuôn mặt"],
-            points=["Khảo sát yêu cầu và xác nhận từng luồng với khách hàng.",
-                "Hoàn thành web đăng ký, backend, trang quản trị đầu tiên, đồng bộ kiểm soát ra vào và triển khai trong 2 ngày.",
-                "Các vòng sau bổ sung trang quản trị Vue 3, app kiosk Android và module C++ kiểm tra ảnh dùng chung cho server và trình duyệt.",
-                "Mã hoá ảnh khuôn mặt khi lưu trữ, cấp cho mỗi hệ thống đối tác một API key riêng có giới hạn quyền."],
-            results=[("Thời gian hoàn thành phần lõi", "2 ngày"), ("Khách mời", "800+")],
-            stack="TypeScript, Fastify, SQLite, React, Vue 3, Kotlin, Jetpack Compose, C++, WebAssembly, Docker")),
-    dict(slug="access-control", year="2026", links=[],
-        en=dict(name="SAC access control", what="Attendance and door access by face or NFC card", status="In use", role="Dev Lead, ETC",
-            lead="SAC records attendance and opens doors at offices and an airport. The terminal has to keep working when the network does not.",
-            points=["Built the offline-first Android kiosk app with face and NFC check-in, relay door control and real-time sync.",
-                "Packaged the face SDK for several terminal models.", "Released the mobile app on both stores and fixed backend issues."],
-            results=[("Employees at ETC", "1,000+"), ("Organizations and sites using it", "4")],
-            stack="Kotlin, Jetpack Compose, Room, WorkManager, SignalR, NFC"),
-        vi=dict(name="Kiểm soát ra vào SAC", what="Chấm công và mở cửa bằng khuôn mặt hoặc thẻ NFC", status="Đang sử dụng", role="Dev Lead, ETC",
-            lead="SAC ghi nhận chấm công và điều khiển cửa tại các văn phòng và sân bay. Thiết bị phải tiếp tục hoạt động ngay cả khi mất mạng.",
-            points=["Xây dựng app kiosk Android hoạt động khi mất mạng, check-in bằng khuôn mặt và NFC, điều khiển cửa qua relay, đồng bộ thời gian thực.",
-                "Đóng gói SDK khuôn mặt cho nhiều dòng thiết bị.", "Phát hành app mobile lên cả hai kho ứng dụng và sửa lỗi backend."],
-            results=[("Nhân viên tại ETC", "1.000+"), ("Đơn vị và địa điểm đang dùng", "4")],
-            stack="Kotlin, Jetpack Compose, Room, WorkManager, SignalR, NFC")),
-    dict(slug="iacv", year="2026", period=dict(en="Latest release December 2026", vi="Bản mới nhất 12/2026"), links=[("Google Play", PLAY + "vn.acv.iacv"), ("App Store", "https://apps.apple.com/vn/app/iacv/id6446394961")],
-        en=dict(name="iACV and airport kiosks", what="Passenger app and biometric kiosks for Vietnam's airports", status="Live", role="Mobile team lead, ETC",
-            lead="Passengers use the iACV app to look up flights and airport services, and the kiosks to verify their identity and check in.",
-            points=["Led the 4-engineer mobile team and owned mobile architecture, sprint planning, QA review and store releases.",
-                "Rebuilt three FacePod apps on a custom Android SDK, each in about 2 weeks.", "Led 2 engineers on the self-service check-in kiosk.",
-                "Raised camera throughput from about 20 to 40 FPS in an earlier version of the face SDK."],
-            results=[("Passengers per day at Noi Bai alone", "10,000+"), ("Mobile team", "4 engineers")],
-            stack="Flutter, Dart, Java, Kotlin, Platform Channels, LiteRT"),
-        vi=dict(name="iACV và kiosk sân bay", what="App hành khách và kiosk sinh trắc học cho các sân bay Việt Nam", status="Đang vận hành", role="Trưởng nhóm mobile, ETC",
-            lead="Hành khách dùng app iACV để tra cứu chuyến bay và dịch vụ sân bay, dùng kiosk để xác thực danh tính và làm thủ tục.",
-            points=["Dẫn dắt nhóm mobile 4 kỹ sư, phụ trách kiến trúc mobile, kế hoạch sprint, QA và phát hành ứng dụng.",
-                "Viết lại ba app FacePod trên SDK Android tuỳ biến, mỗi app khoảng 2 tuần.", "Dẫn dắt 2 kỹ sư làm kiosk tự làm thủ tục.",
-                "Nâng tốc độ xử lý camera từ khoảng 20 lên 40 FPS ở phiên bản trước của SDK khuôn mặt."],
-            results=[("Hành khách mỗi ngày, riêng Nội Bài", "10.000+"), ("Nhóm mobile", "4 kỹ sư")],
-            stack="Flutter, Dart, Java, Kotlin, Platform Channels, LiteRT")),
-]
+POSTS_DIR = ROOT / "content" / "writing"
+LANGS = ("en", "vi")
+PRE = {"en": "/", "vi": "/vi/"}
+CV = {"en": "/cv/", "vi": "/cv/vi/"}
+OTHER = {"en": "vi", "vi": "en"}
+urls = []  # (đường dẫn, lastmod) cho sitemap
 
 
-# Ảnh dự án: (tệp trong assets/shots, rộng, cao, mô tả en, mô tả vi)
-SHOTS = {
-    "utracode": [("utracode-workflows.png", 1110, 930, "Workflow library, with the code review workflow open", "Thư viện workflow, đang mở workflow code review"),
-                 ("utracode-agents.png", 1110, 930, "Agent roles and the providers they may use", "Các vai trò agent và provider được phép dùng")],
-    "alp": [("alp-assistant.png", 1420, 350, "An assistant that has finished a queued task", "Trợ lý vừa hoàn thành một việc trong hàng đợi"),
-            ("alp-settings.png", 750, 625, "Agent tools and UtraCode settings in Vietnamese", "Cài đặt công cụ agent và UtraCode bằng tiếng Việt")],
-    "iacv": [("iacv-eboard.jpg", 600, 1300, "E-Board registration", "Đăng ký E-Board"),
-             ("iacv-flight.jpg", 600, 1300, "Live flight tracking", "Theo dõi chuyến bay thời gian thực"),
-             ("iacv-assistant.jpg", 600, 1300, "Airport assistant", "Trợ lý ảo tại sân bay")],
-}
-SHOT_SOURCE = {"iacv": {"en": "Images from the app's App Store page.", "vi": "Ảnh từ trang App Store của ứng dụng."}}
+def fail(msg):
+    sys.exit(f"build dừng: {msg}")
 
 
-def esc(s):
-    return s.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+def save(path, text):
+    f = ROOT / path.lstrip("/")
+    f = f / "index.html" if path.endswith("/") else f
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
 
 
-def shell(lang, path, title, desc, body, home=False):
-    """path: đường dẫn sau tiền tố ngôn ngữ, ví dụ '' hoặc 'projects/alp/'."""
-    t = UI[lang]
-    depth = path.count("/") + (lang == "vi")
-    up = "../" * depth
-    base = up + ("vi/" if lang == "vi" else "")
-    base = base or "./"
-    other = up + ("" if lang == "vi" else "vi/") + path or "./"
-    olang = "en" if lang == "vi" else "vi"
-    cv = up + ("cv/vi/" if lang == "vi" else "cv/")
-    url = f"{SITE}/{'vi/' if lang == 'vi' else ''}{path}"
-    return f"""<!DOCTYPE html>
+# ---------- Khung trang ----------
+
+THEME_JS = """(()=>{const r=document.documentElement,k='theme';if(!CSS.supports('color','light-dark(red,red)'))return;try{const t=localStorage.getItem(k);if(t==='dark'||t==='light')r.dataset.theme=t}catch{}addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-toggle]'),m=matchMedia('(prefers-color-scheme:dark)'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,p=()=>{b.textContent=dark()?b.dataset.light:b.dataset.dark};b.hidden=false;p();m.addEventListener('change',p);b.addEventListener('click',()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch{}p()})})})()"""
+
+
+def page(lang, path, title, desc, body, section="", alt=True, og="home", ld=None, kind="website", lastmod=None, main_class=""):
+    """path: đường dẫn sau tiền tố ngôn ngữ, ví dụ '' hoặc 'projects/alp/'.
+    alt: True nếu trang có bản dịch cùng đường dẫn, hoặc đường dẫn của bản dịch. False nếu chỉ có một ngôn ngữ."""
+    t, o = UI[lang], OTHER[lang]
+    here = PRE[lang] + path
+    url = SITE + here
+    there = PRE[o] + (path if alt is True else alt or f"{section}/")
+    hreflang = ""
+    if alt:
+        en, vi = (here, there) if lang == "en" else (there, here)
+        hreflang = "".join(f'<link rel="alternate" hreflang="{h}" href="{SITE}{p}">\n' for h, p in (("en", en), ("vi", vi), ("x-default", en)))
+    og_file = f"/assets/og/{og}-{lang}.png"
+    if not (ROOT / og_file.lstrip("/")).exists():
+        fail(f"thiếu ảnh {og_file}")
+    menu = "".join(f'<a href="{PRE[lang]}{s}/"{" aria-current=" + chr(34) + ("page" if path == s + "/" else "true") + chr(34) if section == s else ""}>{t[s]}</a>'
+                   for s in (["writing"] if POSTS else []) + ["projects", "lab"])
+    ld_html = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>\n' if ld else ""
+    extra = '<meta property="article:published_time" content="%s">\n' % ld["datePublished"] if kind == "article" else ""
+    save(here, f"""<!DOCTYPE html>
 <html lang="{lang}">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)}</title>
-  <meta name="description" content="{esc(desc)}">
-  <meta property="og:title" content="{esc(title)}">
-  <meta property="og:description" content="{esc(desc)}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/avatar.jpeg">
-  <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="en" href="{SITE}/{path}">
-  <link rel="alternate" hreflang="vi" href="{SITE}/vi/{path}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="{up}assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{url}">
+{hreflang}<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:type" content="{kind}">
+<meta property="og:url" content="{url}">
+<meta property="og:site_name" content="{t['name']}">
+<meta property="og:image" content="{SITE}{og_file}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{extra}{HEAD}{feed_link(lang)}{ld_html}<script>{THEME_JS}</script>
 </head>
 <body>
-  <a class="skip" href="#main">{t['skip']}</a>
-  <header class="top">
-    <nav class="wrap" aria-label="{t['nav']}">
-      <a class="home" href="{base}"{' aria-current="page"' if home else ''}>{t['name']}</a>
-      <a href="{'' if home else base}#projects">{t['projects']}</a>
-      <a href="{cv}">CV</a>
-      <a href="{other}" hreflang="{olang}" lang="{olang}">{t['other']}</a>
-    </nav>
-  </header>
-  <main id="main" class="wrap">
-{body.replace('{up}', up).replace('{base}', base).replace('{cv}', cv)}  </main>
-  <footer class="foot">
-    <div class="wrap">
-      <div>
-        <h2>{t['contact']}</h2>
-        <p>{t['contact_text']}</p>
-      </div>
-      <ul>
-        <li><a href="mailto:{MAIL}">{MAIL}</a></li>
-        <li><a href="https://github.com/phucanh08">GitHub</a></li>
-        <li><a href="{LINKEDIN}">LinkedIn</a></li>
-      </ul>
-    </div>
-  </footer>
+<a class="skip" href="#main">{t['skip']}</a>
+<div class="sheet">
+<header class="top"><a class="me" href="{PRE[lang]}"{' aria-current="page"' if not path else ''}>{t['name']}</a><nav aria-label="{t['nav']}">{menu}<a href="{CV[lang]}">CV</a><a href="{there}" hreflang="{o}" lang="{o}">{t['other']}</a></nav><button type="button" data-toggle data-dark="{t['dark']}" data-light="{t['light']}" hidden>{t['dark']}</button></header>
+<main id="main"{f' class="{main_class}"' if main_class else ''}>
+{body}</main>
+{footer(lang)}</div>
 </body>
 </html>
+""")
+    urls.append((here, lastmod))
+
+
+HEAD = """<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 """
 
 
-def fields(items):
-    return "".join(f"        <div><dt>{esc(a)}</dt><dd>{esc(b)}</dd></div>\n" for a, b in items)
+def feed_link(lang):
+    if not POSTS:
+        return ""
+    return f'<link rel="alternate" type="application/rss+xml" title="{UI[lang]["name"]}" href="{PRE[lang]}feed.xml">\n'
+
+
+def footer(lang):
+    t = UI[lang]
+    feed = f'<li><a href="{PRE[lang]}feed.xml">{t["feed"]}</a></li>' if POSTS else ""
+    return f"""<footer class="end row"><div></div><div class="main"><p>{t['foot']}</p><ul><li><a href="mailto:{MAIL}">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="{CV[lang]}">CV</a></li>{feed}</ul></div></footer>
+"""
+
+
+def row(margin, main, side="", tag="section", cls="", attrs=""):
+    s = f'<div class="side">{side}</div>' if side else ""
+    return f'<{tag} class="sec row{" " + cls if cls else ""}"{attrs}><div class="m">{margin}</div><div class="main">{main}</div>{s}</{tag}>\n'
+
+
+def answer(lang, text, opened=False, big=False):
+    t = UI[lang]
+    return f'<div class="ans{" big" if big else ""}"><span>{t["open"] if opened else t["answer"]}</span> {esc(text)}</div>'
+
+
+def bars(p, c):
+    """Biểu đồ thanh từ số liệu của dự án."""
+    rows = "".join(f'<tr><th scope="row">{esc(a)}</th><td><div class="bar" style="--v:{v:g}"><i></i>{esc(b)}</div></td></tr>\n'
+                   for (a, b), v in zip(c["results"], p["bars"]))
+    return f'<div class="plot"><table><caption>{esc(c["caption"])}</caption><tbody>\n{rows}</tbody></table><p>{esc(c["note"])}</p></div>\n'
+
+
+# ---------- Dự án, Lab, trang chủ ----------
+
+def problem_list(lang, h, skip=""):
+    """Danh sách dự án, mỗi dòng là một câu hỏi. h: cấp heading. skip: dự án đã hiện ở chỗ khác trên trang."""
+    return '<ul class="qs">\n' + "".join(
+        f'<li><span class="nm">{esc(c["name"])}</span><{h}><a href="{PRE[lang]}projects/{p["slug"]}/">{esc(c["q"])}</a></{h}><p>{esc(c.get("short") or c["given"])}</p>{answer(lang, c["answer"])}</li>\n'
+        for p, c in ((p, p[lang]) for p in PROJECTS if p["slug"] != skip)) + "</ul>\n"
+
+
+def lab_list(lang, h):
+    return '<ul class="qs">\n' + "".join(
+        f'<li class="open" id="{x["id"]}"><span class="nm">{esc(c["name"])}</span><{h}>{esc(c["q"])}</{h}><p>{esc(c["short"])}</p>{answer(lang, c["answer"], opened=True)}</li>\n'
+        for x, c in ((x, x[lang]) for x in LAB)) + "</ul>\n"
+
+
+def kit_list(lang):
+    return '<ul class="kit">\n' + "".join(f'<li><a href="{u}">{n}</a>{esc(d[lang])}</li>\n' for n, u, d in KIT) + "</ul>\n"
+
+
+def day(d, lang):
+    return d.strftime("%d/%m/%Y") if lang == "vi" else f"{d.day} {d.strftime('%B %Y')}"
+
+
+def post_list(lang, posts, h):
+    out = '<ul class="qs">\n'
+    for p in posts:
+        own = p["lang"] == lang
+        la = "" if own else f' lang="{p["lang"]}"'
+        label = "" if own else f'<span class="lang">{UI[lang]["in_lang"]}</span>'
+        out += (f'<li><span class="nm"><time datetime="{p["date"]}">{day(p["date"], lang)}</time></span><{h}><a href="{p["url"]}"{la}>{esc(p["title"])}</a></{h}>'
+                f'<p{la}>{esc(p["description"])}</p><p class="meta">{esc(TOPICS[p["topic"]][lang])}{label}</p></li>\n')
+    return out + "</ul>\n"
+
+
+def visible_posts(lang):
+    """Bài đúng ngôn ngữ, cộng bài chỉ có ở ngôn ngữ kia."""
+    return [p for p in POSTS if p["lang"] == lang or not p["translation"]]
 
 
 def home(lang):
     t = UI[lang]
-    board = "".join(
-        f"""        <li><a href="{{base}}projects/{p['slug']}/">
-          <span class="year">{p['year']}</span>
-          <span class="name">{esc(p[lang]['name'])}</span>
-          <span class="what">{esc(p[lang]['what'])}</span>
-          <span class="status">{esc(p[lang]['status'])}</span>
-        </a></li>
-""" for p in PROJECTS)
-    jobs = "".join(f'          <li><strong>{c}</strong>{r}<br><span class="when">{d}</span></li>\n' for c, r, d in JOBS[lang])
-    oss = "".join(f'          <li><strong><a href="{GH}{n}">{n}</a></strong>{d}</li>\n' for n, d in OSS[lang])
-    body = f"""    <div class="pass">
-      <div class="pass-main">
-        <div class="who">
-          <img src="{{up}}avatar.jpeg" alt="{t['name']}" width="104" height="104">
-          <div>
-            <h1>{t['name']}</h1>
-            <p class="role">{esc(t['role'])}</p>
-          </div>
-        </div>
-        <p class="lead">{esc(t['lead'])}</p>
-        <dl class="fields">
-{fields(t['fields'])}        </dl>
-      </div>
-      <div class="pass-stub">
-        <div class="actions">
-          <a class="btn main" href="{{cv}}">{t['cv']}</a>
-          <a class="btn" href="mailto:{MAIL}">{t['email']}</a>
-        </div>
-        <div class="qr">
-          <img src="{{up}}assets/qr-cv.svg" alt="" width="108" height="108">
-          <p>{t['qr']}</p>
-        </div>
-      </div>
-    </div>
-    <section class="board" id="projects">
-      <h2>{t['projects']}</h2>
-      <ul>
-{board}      </ul>
-    </section>
-    <div class="two">
-      <section>
-        <h2>{t['work']}</h2>
-        <ul class="rows">
-{jobs}        </ul>
-      </section>
-      <section>
-        <h2>{t['oss']}</h2>
-        <ul class="rows">
-{oss}        </ul>
-      </section>
-    </div>
+    p = next(p for p in PROJECTS if p["slug"] == FEATURED)
+    c = p[lang]
+    base = PRE[lang]
+    body = f"""<div class="hero row"><div class="m"><img src="/assets/avatar-224.webp" alt="{t['name']}" width="112" height="112"><span>{t['place']}</span></div>
+<div class="main"><h1>{t['hero']}</h1><p class="intro">{t['intro']}</p></div>
+<div class="side"><strong class="head">{t['now']}</strong><br><a href="{base}projects/alp/">Alp</a><br><a href="{base}projects/utracode/">UtraCode</a><br><a href="{base}lab/#alpnn">ALPNN</a>, {t['now_open']}</div></div>
 """
-    return shell(lang, "", f"{t['name']} | Agentic Software Engineer", t["desc"], body, home=True)
+    body += row(f'{t["from_"]}<br><a href="{base}projects/{p["slug"]}/">{esc(c["name"])}</a>',
+                f'<h2>{esc(c["q"])}</h2>\n<dl class="given"><dt>{t["given"]}</dt><dd>{esc(c["given"])}</dd><dt>{t["find"]}</dt><dd>{esc(c["find"])}</dd><dt>{t["solution"]}</dt><dd>{esc(c["solve"])}</dd></dl>\n'
+                + bars(p, c) + answer(lang, c["answer"], big=True), cls="problem")
+    posts = visible_posts(lang)
+    if posts:
+        more = f'<p class="more"><a href="{base}writing/">{t["all_writing"]}</a></p>' if len(posts) > 3 else ""
+        body += row(t["latest"], f"<h2>{t['writing']}</h2>\n" + post_list(lang, posts[:3], "h3") + more, attrs=' id="writing"')
+    body += row(t["solved"], f"<h2>{t['projects']}</h2>\n" + problem_list(lang, "h3", skip=FEATURED), attrs=' id="projects"')
+    body += row(t["unsolved"], f"<h2>{t['lab']}</h2>\n" + lab_list(lang, "h3"), attrs=' id="lab"')
+    body += row(t["reusable"], f"<h2>{t['kit']}</h2>\n" + kit_list(lang))
+    ld = {"@context": "https://schema.org", "@type": "Person", "name": t["name"], "url": SITE + base, "image": SITE + "/avatar.jpeg",
+          "jobTitle": t["job"], "sameAs": ["https://github.com/phucanh08", LINKEDIN]}
+    page(lang, "", f"{t['name']} | {t['job']}", t["desc"], body, ld=ld)
+
+
+def index(lang, section, body):
+    t = UI[lang]
+    hero = f'<div class="hero row small"><div class="m"></div><div class="main"><h1>{t[section]}</h1><p class="intro">{t[section + "_desc"]}</p></div></div>\n'
+    page(lang, f"{section}/", f"{t[section]} | {t['name']}", t[section + "_desc"], hero + body, section=section)
 
 
 def project(lang, i):
     t, p = UI[lang], PROJECTS[i]
     c, n = p[lang], PROJECTS[(i + 1) % len(PROJECTS)]
     period = p["period"][lang] if "period" in p else {"en": f"Since {p['year']}", "vi": f"Từ {p['year']}"}[lang]
-    route = results = links = ""
-    if c.get("route"):
-        route = '      <ol class="route" style="margin-top:2rem">\n' + "".join(f"        <li>{esc(x)}</li>\n" for x in c["route"]) + "      </ol>\n"
-    if c.get("results"):
-        results = f"      <h2>{t['results']}</h2>\n      <table class=\"figures\">\n" + "".join(
-            f'        <tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>\n' for a, b in c["results"]) + "      </table>\n"
+    meta = [(t["role"], esc(c["role"])), (t["period"], period), (t["status"], esc(c["status"])), (t["stack"], esc(c["stack"]))]
     if p["links"]:
-        links = '      <div class="links">\n' + "".join(f'        <a class="btn" href="{u}">{a}</a>\n' for a, u in p["links"]) + "      </div>\n"
-    shots = ""
-    if p["slug"] in SHOTS:
-        shots = f'      <div class="shots n{len(SHOTS[p["slug"]])} {p["slug"]}">\n' + "".join(
-            f'        <figure><a href="{{up}}assets/shots/{a}"><img src="{{up}}assets/shots/{a}" width="{w}" height="{h}" loading="lazy" alt="{esc(en if lang == "en" else vi)}"></a>'
-            f'<figcaption>{esc(en if lang == "en" else vi)}</figcaption></figure>\n' for a, w, h, en, vi in SHOTS[p["slug"]]) + "      </div>\n"
-        if p["slug"] in SHOT_SOURCE:
-            shots += f'      <p class="source">{esc(SHOT_SOURCE[p["slug"]][lang])}</p>\n'
-    points = "".join(f"        <li>{esc(x)}</li>\n" for x in c["points"])
-    body = f"""    <article class="case">
-      <h1>{esc(c['name'])}</h1>
-      <p class="lead">{esc(c['lead'])}</p>
-      <dl class="fields">
-{fields(zip(t['flabels'], (c['role'], period, c['status'])))}      </dl>
-{route}{shots}      <h2>{t['built']}</h2>
-      <ul class="points">
-{points}      </ul>
-{results}      <h2>{t['stack']}</h2>
-      <p>{esc(c['stack'])}</p>
-{links}    </article>
-    <div class="next">
-      <a href="{{base}}#projects">{t['back']}</a>
-      <span>{t['next']}: <a href="{{base}}projects/{n['slug']}/">{esc(n[lang]['name'])}</a></span>
-    </div>
+        meta.append((t["links"], "<br>".join(f'<a href="{u}">{a}</a>' for a, u in p["links"])))
+    side = "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in meta) + "</dl>"
+    body = f"""<div class="hero row"><div class="m"></div><div class="main"><h1><span class="nm">{esc(c['name'])}</span> {esc(c['q'])}</h1><p class="desc">{esc(c['what'])}</p></div><div class="side">{side}</div></div>
 """
-    return shell(lang, f"projects/{p['slug']}/", f"{c['name']} | {t['name']}", c["what"], body)
+
+    def part(label, html, cls=""):
+        return row(f"<h2>{t[label]}</h2>", html, cls="part" + cls)
+    body += part("given", f"<p>{esc(c['given'])}</p>") + part("find", f"<p>{esc(c['find'])}</p>")
+    solve = f"<p>{esc(c['solve'])}</p>\n"
+    if c.get("route"):
+        solve += '<ol class="route">\n' + "".join(f"<li>{esc(x)}</li>\n" for x in c["route"]) + "</ol>\n"
+    solve += '<ul class="points">\n' + "".join(f"<li>{esc(x)}</li>\n" for x in c["points"]) + "</ul>\n"
+    if p["slug"] in SHOTS:
+        shots = SHOTS[p["slug"]]
+        solve += f'<div class="shots n{len(shots)} {p["slug"]}">\n' + "".join(
+            f'<figure><a href="/assets/shots/{a}.webp"><img src="/assets/shots/{a}.webp" width="{w}" height="{h}" loading="lazy" alt="{esc(cap)}"></a><figcaption>{esc(cap)}</figcaption></figure>\n'
+            for a, w, h, cap in ((a, w, h, en if lang == "en" else vi) for a, w, h, en, vi in shots)) + "</div>\n"
+        if p["slug"] in SHOT_SOURCE:
+            solve += f'<p class="source">{esc(SHOT_SOURCE[p["slug"]][lang])}</p>\n'
+    body += part("solution", solve)
+    res = ""
+    if p.get("bars"):
+        res = bars(p, c)
+    elif c.get("results"):
+        res = '<table class="figures">\n' + "".join(f'<tr><th scope="row">{esc(a)}</th><td>{esc(b)}</td></tr>\n' for a, b in c["results"]) + "</table>\n"
+    body += part("answer", f'<div class="ans big first">{esc(c["answer"])}</div>\n' + res)
+    related = [x for x in visible_posts(lang) if x["project"] == p["slug"]]
+    if related:
+        body += row("", f"<h2>{t['related']}</h2>\n" + post_list(lang, related, "h3"))
+    body += row(t["next"], f'<p class="nextp"><a href="{PRE[lang]}projects/{n["slug"]}/">{esc(n[lang]["q"])}</a></p>', tag="div")
+    page(lang, f"projects/{p['slug']}/", f"{c['name']} | {t['name']}", c["what"], body, section="projects", og=p["slug"], main_class="project")
 
 
-def write(path, html):
-    f = ROOT / path / "index.html"
+# ---------- Bài viết ----------
+
+FIELDS = {"title", "description", "lang", "topic", "tags", "status", "date", "updated", "translation", "project"}
+
+
+def front_matter(f):
+    """Front matter chỉ nhận dạng 'khóa: giá trị' trên một dòng. Khóa lạ là lỗi để không gõ nhầm mà không biết."""
+    m = re.match(r"---\n(.*?)\n---\n", raw := f.read_text(encoding="utf-8"), re.S)
+    if not m:
+        fail(f"{f.name}: thiếu front matter")
+    meta = {}
+    for line in m[1].splitlines():
+        k, sep, v = line.partition(":")
+        v = v.strip()
+        if not sep or k not in FIELDS:
+            fail(f"{f.name}: không hiểu dòng front matter: {line!r}")
+        try:
+            meta[k] = json.loads(v) if v.startswith('"') else [x.strip() for x in v[1:-1].split(",") if x.strip()] if v.startswith("[") else v
+        except json.JSONDecodeError:
+            fail(f"{f.name}: dấu ngoặc kép chưa đúng ở {k}")
+    return meta, raw[m.end():]
+
+
+def load_posts():
+    posts = []
+    for f in sorted(POSTS_DIR.glob("*.md")):
+        p, text = front_matter(f)
+        if p.get("status") not in ("draft", "published"):
+            fail(f"{f.name}: status phải là draft hoặc published")
+        if p["status"] == "draft":
+            print(f"bỏ qua bản nháp: {f.name}")
+            continue
+        for k in ("title", "description", "lang", "topic", "date"):
+            if not p.get(k):
+                fail(f"{f.name}: thiếu {k}")
+        if p["lang"] not in LANGS or p["topic"] not in TOPICS:
+            fail(f"{f.name}: lang hoặc topic không hợp lệ")
+        if p.get("project") and p["project"] not in {x["slug"] for x in PROJECTS}:
+            fail(f"{f.name}: không có dự án {p['project']}")
+        if "[Anh viết:" in text:
+            fail(f"{f.name}: còn đoạn [Anh viết: ...]")
+        for k in ("date", "updated"):
+            try:
+                p[k] = date.fromisoformat(p[k]) if p.get(k) else None
+            except ValueError:
+                fail(f"{f.name}: {k} phải có dạng 2026-12-30")
+        p |= dict(slug=f.stem, text=text, tags=p.get("tags") or [], translation=p.get("translation") or "", project=p.get("project") or "",
+                  url=f"{PRE[p['lang']]}writing/{f.stem}/")
+        posts.append(p)
+    known = {p["slug"]: p for p in posts}
+    for p in posts:
+        other = known.get(p["translation"])
+        if p["translation"] and (not other or other["lang"] == p["lang"] or other["translation"] != p["slug"]):
+            fail(f"{p['slug']}: translation phải là bài đã đăng ở ngôn ngữ kia và trỏ ngược lại")
+    return sorted(posts, key=lambda p: (p["date"], p["slug"]), reverse=True)
+
+
+def slugify(s):
+    s = unicodedata.normalize("NFD", s.lower().replace("đ", "d"))
+    s = re.sub(r"[^a-z0-9]+", "-", "".join(c for c in s if not unicodedata.combining(c)))
+    return re.sub(r"^[0-9-]+(?=[a-z])", "", s).strip("-") or "muc"
+
+
+def html_token(content):
+    return Token("html_block", "", 0, content=content)
+
+
+def code_html(self, tokens, idx, options, env):
+    t = tokens[idx]
+    lang = t.info.split()[0] if t.info.strip() else ""
+    try:
+        code = highlight(t.content, get_lexer_by_name(lang), HtmlFormatter(nowrap=True)) if lang else esc(t.content)
+    except ClassNotFound:
+        fail(f"không tô màu được khối code {lang!r}")
+    return f'<pre tabindex="0"><code>{code}</code></pre>\n'
+
+
+MD = MarkdownIt("commonmark", {"alerts": True}).enable(["table", "strikethrough"]).use(footnote_plugin)
+MD.add_render_rule("fence", code_html)
+NOTE = {"NOTE": ("Note", "Ghi chú"), "TIP": ("Tip", "Mẹo"), "IMPORTANT": ("Important", "Quan trọng"), "WARNING": ("Warning", "Cảnh báo"), "CAUTION": ("Caution", "Cẩn thận")}
+
+
+def figure(svg_or_img, caption):
+    return html_token(f'<figure>{svg_or_img}{f"<figcaption>{caption}</figcaption>" if caption else ""}</figure>\n')
+
+
+def svg_file(post, name):
+    f = POSTS_DIR / post["slug"] / name
+    if not f.exists():
+        fail(f"{post['slug']}: thiếu hình {f.relative_to(ROOT)}")
+    return f.read_text(encoding="utf-8")
+
+
+def render(post):
+    """Trả về (html, mục lục). Sơ đồ mermaid thứ N dùng hình vẽ sẵn <slug>/so-do-N.svg."""
+    env = {}
+    toks = MD.parse(post["text"], env)
+    out, toc, seen, diagrams, i = [], [], {}, 0, 0
+
+    def inline(children):
+        return MD.renderer.render(children, MD.options, env)
+
+    while i < len(toks):
+        t = toks[i]
+        if t.type == "heading_open":
+            if t.tag == "h1":
+                fail(f"{post['slug']}: bỏ tiêu đề h1 trong bài, trang đã hiện title")
+            text = "".join(c.content for c in toks[i + 1].children if c.type in ("text", "code_inline"))
+            s = slugify(text)
+            seen[s] = seen.get(s, 0) + 1
+            s += f"-{seen[s]}" if seen[s] > 1 else ""
+            t.attrSet("id", s)
+            if t.tag == "h2":
+                toc.append((s, text))
+        elif t.type == "fence" and t.info.strip() == "mermaid":
+            diagrams += 1
+            svg = svg_file(post, f"so-do-{diagrams}.svg")
+            # Đoạn chỉ có chữ nghiêng ngay sau sơ đồ là chú thích của hình
+            cap = ""
+            nxt = toks[i + 1:i + 4]
+            if len(nxt) == 3 and nxt[0].type == "paragraph_open":
+                ch = [c for c in nxt[1].children if c.type != "text" or c.content]
+                if ch and ch[0].type == "em_open" and ch[-1].type == "em_close" and sum(c.type == "em_open" for c in ch) == 1:
+                    cap = inline(ch[1:-1])
+                    i += 3
+            out.append(figure(svg, cap))
+            i += 1
+            continue
+        elif t.type == "paragraph_open" and len(toks[i + 1].children) == 1 and toks[i + 1].children[0].type == "image":
+            img = toks[i + 1].children[0]
+            src, alt, cap = img.attrs["src"], img.content, esc(img.attrs.get("title", ""))
+            if not alt.strip():
+                fail(f"{post['slug']}: ảnh {src} thiếu mô tả")
+            if src.endswith(".svg") and "/" not in src:
+                out.append(figure(svg_file(post, src), cap))
+            else:
+                f = POSTS_DIR / post["slug"] / src
+                if not f.is_file():
+                    fail(f"{post['slug']}: thiếu ảnh {f.relative_to(ROOT)}")
+                dest = ROOT / post["url"].lstrip("/") / src
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, dest)
+                w, h = Image.open(f).size
+                out.append(figure(f'<img src="{post["url"]}{src}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">', cap))
+            i += 3
+            continue
+        elif t.type == "table_open":
+            end = next(j for j in range(i, len(toks)) if toks[j].type == "table_close")
+            tbl = toks[i:end + 1]
+            heads = [inline(tbl[j + 1].children) for j, x in enumerate(tbl) if x.type == "th_open"]
+            # Bảng từ ba cột trở lên xếp dọc trên điện thoại. role giữ nghĩa của bảng khi display đổi
+            stack = len(heads) > 2
+            col = 0
+            roles = {"table_open": "table", "thead_open": "rowgroup", "tbody_open": "rowgroup", "tr_open": "row", "th_open": "columnheader", "td_open": "cell"}
+            for x in tbl:
+                if stack and x.type in roles:
+                    x.attrSet("role", roles[x.type])
+                if x.type == "tr_open":
+                    col = 0
+                if x.type == "td_open":
+                    if stack:
+                        x.attrSet("data-label", re.sub(r"<[^>]+>", "", heads[col]))
+                    col += 1
+                if "style" in x.attrs:  # text-align từ cú pháp ---:
+                    x.attrSet("class", "num")
+                    del x.attrs["style"]
+            if stack:
+                t.attrSet("class", "stack")
+        elif t.type == "alert_open":
+            t.attrs["class"] = "note" + (" warning" if t.meta["kind"] in ("WARNING", "CAUTION") else "")
+            t.attrSet("role", "note")
+            toks[i + 2].children = [Token("text", "", 0, content=NOTE[t.meta["kind"]][LANGS.index(post["lang"])])]
+        out.append(t)
+        i += 1
+    left = sorted(p.name for p in (POSTS_DIR / post["slug"]).glob("so-do-*.svg"))[diagrams:]
+    if left:
+        fail(f"{post['slug']}: hình không khớp số sơ đồ mermaid: {left}")
+    return MD.renderer.render(out, MD.options, env), toc
+
+
+def post_page(post):
+    lang = post["lang"]
+    t = UI[lang]
+    html, toc = render(post)
+    meta = [(t["topic"], esc(TOPICS[post["topic"]][lang]))]
+    if post["updated"]:
+        meta.append((t["updated"], f'<time datetime="{post["updated"]}">{day(post["updated"], lang)}</time>'))
+    if post["project"]:
+        pr = next(p for p in PROJECTS if p["slug"] == post["project"])
+        meta.append((t["project"], f'<a href="{PRE[lang]}projects/{pr["slug"]}/">{esc(pr[lang]["name"])}</a>'))
+    if post["tags"]:
+        meta.append((t["tags"], esc(", ".join(post["tags"]))))
+    side = "<dl>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in meta) + "</dl>"
+    long = " long" if len(post["title"]) > 60 else ""
+    contents = f'<nav class="toc" aria-label="{t["toc"]}"><strong class="head">{t["toc"]}</strong><ol>' + "".join(f'<li><a href="#{s}">{esc(x)}</a></li>' for s, x in toc) + "</ol></nav>" if len(toc) > 2 else ""
+    body = f"""<div class="hero row{long}"><div class="m"></div><div class="main"><h1>{esc(post['title'])}</h1><p class="desc">{esc(post['description'])}</p><p class="by">{t['short']} · <time datetime="{post['date']}">{day(post['date'], lang)}</time></p></div><div class="side">{side}</div></div>
+<div class="row sec"><div class="m">{contents}</div><article class="main body">
+{html}</article></div>
+"""
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": post["title"], "description": post["description"], "inLanguage": lang,
+          "datePublished": str(post["date"]), "dateModified": str(post["updated"] or post["date"]), "keywords": post["tags"], "mainEntityOfPage": SITE + post["url"],
+          "image": f"{SITE}/assets/og/{post['slug']}-{lang}.png",
+          "author": {"@type": "Person", "name": t["name"], "url": SITE + PRE[lang]}}
+    page(lang, f"writing/{post['slug']}/", f"{post['title']} | {t['name']}", post["description"], body, section="writing",
+         alt=f"writing/{post['translation']}/" if post["translation"] else False, og=post["slug"], ld=ld, kind="article",
+         lastmod=post["updated"] or post["date"], main_class="post")
+
+
+def rss(lang, posts):
+    t = UI[lang]
+
+    def when(d):
+        return format_datetime(datetime(d.year, d.month, d.day, tzinfo=timezone(timedelta(hours=7))))
+    items = "".join(f"""<item>
+<title>{esc(p['title'])}</title>
+<link>{SITE}{p['url']}</link>
+<guid isPermaLink="true">{SITE}{p['url']}</guid>
+<pubDate>{when(p['date'])}</pubDate>
+<description>{esc(p['description'])}</description>
+<category>{esc(TOPICS[p['topic']][lang])}</category>
+</item>
+""" for p in posts)
+    save(f"{PRE[lang]}feed.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{t['name']}</title>
+<link>{SITE}{PRE[lang]}</link>
+<atom:link href="{SITE}{PRE[lang]}feed.xml" rel="self" type="application/rss+xml"/>
+<description>{esc(t['writing_desc'])}</description>
+<language>{lang}</language>
+<lastBuildDate>{when(max(p['updated'] or p['date'] for p in posts))}</lastBuildDate>
+{items}</channel>
+</rss>
+""")
+
+
+# ---------- Ảnh Open Graph ----------
+
+def og_image(name, lang, label, text):
+    """Ảnh 1200x630: ô đầu trang, lề đôi và một câu. Font chia hai tệp Latin và tiếng Việt nên vẽ từng ký tự."""
+    paper, ink, soft, rule = "#eff4ea", "#1d2a21", "#4c5c50", "#a9bfa1"
+
+    def fonts(size, weight):
+        fs = [ImageFont.truetype(ROOT / f"assets/fonts/recursive-{s}.woff2", size) for s in ("latin", "vietnamese")]
+        for f in fs:
+            f.set_variation_by_axes([weight])
+        return fs
+
+    def pick(fs, ch):
+        o = ord(ch)
+        return fs[o in (0x102, 0x103, 0x110, 0x111, 0x128, 0x129, 0x168, 0x169, 0x1A0, 0x1A1, 0x1AF, 0x1B0) or 0x1EA0 <= o <= 0x1EF9]
+
+    def width(fs, s):
+        return sum(pick(fs, ch).getlength(ch) for ch in s)
+
+    def draw_text(xy, s, fs, fill):
+        x, y = xy
+        for ch in s:
+            d.text((x, y), ch, font=pick(fs, ch), fill=fill, anchor="ls")
+            x += pick(fs, ch).getlength(ch)
+
+    img = Image.new("RGB", (1200, 630), paper)
+    d = ImageDraw.Draw(img)
+    for x in (118, 126):
+        d.line((x, 0, x, 630), fill=rule, width=2)
+    d.line((0, 92, 1200, 92), fill=rule, width=2)
+    draw_text((172, 58), UI[lang]["name"], fonts(30, 700), ink)
+    draw_text((172, 578), label, fonts(28, 500), soft)
+    for size in (104, 88, 76, 66, 58, 50, 44):
+        fs, lines = fonts(size, 800), [""]
+        for word in text.split():
+            trial = f"{lines[-1]} {word}".strip()
+            if width(fs, trial) <= 940:
+                lines[-1] = trial
+            else:
+                lines.append(word)
+        if len(lines) * size * 1.16 <= 390:
+            break
+    top = 92 + (440 - len(lines) * size * 1.16) / 2 + size * .95
+    for i, line in enumerate(lines):
+        draw_text((168, top + i * size * 1.16), line, fs, ink)
+    f = ROOT / f"assets/og/{name}-{lang}.png"
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(html, encoding="utf-8")
+    img.quantize(32).save(f, optimize=True)
 
 
-for lang, pre in (("en", ""), ("vi", "vi/")):
-    write(pre, home(lang))
-    for i, p in enumerate(PROJECTS):
-        write(f"{pre}projects/{p['slug']}", project(lang, i))
-print("ok")
+# ---------- Chạy ----------
+
+POSTS = load_posts()
+
+if __name__ == "__main__":
+    host = SITE.removeprefix("https://")
+    for lang in LANGS:
+        t = UI[lang]
+        og_image("home", lang, host, t["hero"])
+        for p in PROJECTS:
+            og_image(p["slug"], lang, f"{p[lang]['name']} · {host}", p[lang]["q"])
+    for p in POSTS:
+        og_image(p["slug"], p["lang"], f"{day(p['date'], p['lang'])} · {host}", p["title"])
+    for lang in LANGS:
+        t = UI[lang]
+        home(lang)
+        if POSTS:
+            index(lang, "writing", row("", post_list(lang, visible_posts(lang), "h2")))
+            own = [p for p in POSTS if p["lang"] == lang]
+            rss(lang, POSTS if lang == "en" else own)
+        index(lang, "projects", row(t["solved"], problem_list(lang, "h2")))
+        index(lang, "lab", row(t["unsolved"], lab_list(lang, "h2")) + row(t["reusable"], f"<h2>{t['kit']}</h2>\n" + kit_list(lang)))
+        for i in range(len(PROJECTS)):
+            project(lang, i)
+    for p in POSTS:
+        post_page(p)
+
+    save("/404.html", f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | {UI['en']['name']}</title>
+{HEAD}<script>{THEME_JS}</script>
+</head>
+<body>
+<a class="skip" href="#main">{UI['en']['skip']}</a>
+<div class="sheet">
+<header class="top"><a class="me" href="/">{UI['en']['name']}</a><nav aria-label="{UI['en']['nav']}"><a href="/projects/">{UI['en']['projects']}</a><a href="/cv/">CV</a><a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a></nav><button type="button" data-toggle data-dark="Dark" data-light="Light" hidden>Dark</button></header>
+<main id="main"><div class="hero row small"><div class="m">404</div><div class="main"><h1>There is no page here.</h1><p class="intro">The address may be mistyped, or the page has moved. Try the <a href="/">home page</a>.</p>
+<p class="intro" lang="vi">Không có trang nào ở địa chỉ này. Về <a href="/vi/">trang chủ tiếng Việt</a>.</p></div></div>
+</main>
+</div>
+</body>
+</html>
+""")
+    pages = urls + [(CV["en"], None), (CV["vi"], None)]
+    save("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+         + "".join(f"<url><loc>{SITE}{u}</loc>{f'<lastmod>{m}</lastmod>' if m else ''}</url>\n" for u, m in pages) + "</urlset>\n")
+    save("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    print(f"ok: {len(urls)} trang, {len(POSTS)} bài")

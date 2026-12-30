@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 372" role="img" aria-labelledby="sd1-t sd1-d" font-size="13.5">
+  <title id="sd1-t">Ý tưởng khởi nguồn của ALP</title>
+  <desc id="sd1-d">Người kỹ sư trao đổi hai chiều với Main agent. Main agent trao đổi hai chiều với Claude Code và với Codex; Claude Code và Codex cũng trao đổi hai chiều với nhau. Cả hai tạo ra code, test và bằng chứng, rồi bằng chứng quay về người kỹ sư. Đường nét đứt: người kỹ sư quan sát và can thiệp trực tiếp vào Claude Code và vào Codex.</desc>
+  <defs><marker id="sd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="H &lt;--&gt; M" d="M170 48L170 98" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="M &lt;--&gt; C" d="M144 138L144 170L112 170L112 204" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="M &lt;--&gt; X" d="M196 138L196 170L228 170L228 204" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="C &lt;--&gt; X" d="M130 224L210 224" marker-end="url(#sd1)" marker-start="url(#sd1)"/>
+  <path class="e" data-edge="C --&gt; E" d="M90 244L90 308" marker-end="url(#sd1)"/>
+  <path class="e" data-edge="X --&gt; E" d="M250 244L250 308" marker-end="url(#sd1)"/>
+  <path class="e dash" data-edge="H -.-&gt; C" data-label="Quan sát và can thiệp" d="M108 30L46 30L46 204" marker-end="url(#sd1)"/>
+  <path class="e dash" data-edge="H -.-&gt; X" data-label="Quan sát và can thiệp" d="M232 36L294 36L294 204" marker-end="url(#sd1)"/>
+  <path class="e" data-edge="E --&gt; H" d="M288 330L346 330L346 20L232 20" marker-end="url(#sd1)"/>
+  <g class="n" data-node="H"><rect x="108" y="8" width="124" height="40"/><text x="170" y="32.7" text-anchor="middle">Người kỹ sư</text></g>
+  <g class="n strong" data-node="M"><rect x="108" y="98" width="124" height="40"/><text x="170" y="122.7" text-anchor="middle">Main agent</text></g>
+  <g class="n" data-node="C"><rect x="18" y="204" width="112" height="40"/><text x="74" y="228.7" text-anchor="middle">Claude Code</text></g>
+  <g class="n" data-node="X"><rect x="210" y="204" width="112" height="40"/><text x="266" y="228.7" text-anchor="middle">Codex</text></g>
+  <g class="n" data-node="E"><rect x="52" y="308" width="236" height="44"/><text x="170" y="334.7" text-anchor="middle">Code, test và bằng chứng</text></g>
+  <text class="l" x="52" y="74" text-anchor="start">Quan sát và</text>
+  <text class="l" x="52" y="89" text-anchor="start">can thiệp</text>
+  <text class="l" x="288" y="74" text-anchor="end">Quan sát và</text>
+  <text class="l" x="288" y="89" text-anchor="end">can thiệp</text>
+</svg>

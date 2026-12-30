@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 960" role="img" aria-labelledby="sd3-t sd3-d" font-size="13.5">
+  <title id="sd3-t">Quy trình làm việc mục tiêu</title>
+  <desc id="sd3-d">Human và Main brainstorm, rồi deep research, thiết kế và plan. Human duyệt plan: cần chỉnh thì quay lại thiết kế, đồng ý thì Main điều phối các worker thực thi, review và test. Nếu có rủi ro mới hoặc vượt phạm vi thì Human quyết định hoặc bổ sung context, rồi quay lại Main điều phối. Nếu không thì tổng hợp bằng chứng và Human nghiệm thu: cần sửa thì quay lại Main điều phối, chấp nhận thì hoàn thành. Đường nét đứt: từ bước brainstorm có thể quan sát hoặc can thiệp vào các worker.</desc>
+  <defs><marker id="sd3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="A --&gt; B" d="M168 60L168 90" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="B --&gt; C" d="M168 142L168 172" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="C --&gt; D" d="M168 210L168 240" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="D --&gt; C" data-label="Cần chỉnh" d="M256 277L284 277L284 191L243 191" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="D --&gt; E" data-label="Đồng ý" d="M168 314L168 362" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="E --&gt; F" d="M168 408L168 450" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="F --&gt; G" d="M168 502L168 560" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="G --&gt; H" data-label="Có" d="M266 608L300 608L300 530" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="H --&gt; E" d="M300 446L300 396L243 396" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="G --&gt; I" data-label="Không" d="M168 656L168 704" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="I --&gt; J" d="M168 756L168 786" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="J --&gt; E" data-label="Cần sửa" d="M263 825L356 825L356 376L243 376" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="J --&gt; K" data-label="Chấp nhận" d="M168 864L168 912" marker-end="url(#sd3)"/>
+  <path class="e dash" data-edge="A -.-&gt; F" data-label="Có thể quan sát hoặc can thiệp" d="M93 34L10 34L10 476L93 476" marker-end="url(#sd3)"/>
+  <g class="n" data-node="A"><rect x="93" y="8" width="150" height="52"/><text x="168" y="30.7" text-anchor="middle">Brainstorm:</text><text x="168" y="46.7" text-anchor="middle">Human + Main</text></g>
+  <g class="n" data-node="B"><rect x="93" y="90" width="150" height="52"/><text x="168" y="112.7" text-anchor="middle">Deep research /</text><text x="168" y="128.7" text-anchor="middle">discovery</text></g>
+  <g class="n" data-node="C"><rect x="93" y="172" width="150" height="38"/><text x="168" y="195.7" text-anchor="middle">Thiết kế và plan</text></g>
+  <g class="n" data-node="D"><path d="M168 240L256 277L168 314L80 277Z"/><text x="168" y="281.7" text-anchor="middle">Human duyệt plan</text></g>
+  <g class="n strong" data-node="E"><rect x="93" y="362" width="150" height="46"/><text x="168" y="389.7" text-anchor="middle">Main điều phối</text></g>
+  <g class="n" data-node="F"><rect x="93" y="450" width="150" height="52"/><text x="168" y="472.7" text-anchor="middle">Workers: execute /</text><text x="168" y="488.7" text-anchor="middle">review / test</text></g>
+  <g class="n" data-node="H"><rect x="248" y="446" width="100" height="84"/><text x="298" y="468.7" text-anchor="middle">Human</text><text x="298" y="484.7" text-anchor="middle">quyết định /</text><text x="298" y="500.7" text-anchor="middle">bổ sung</text><text x="298" y="516.7" text-anchor="middle">context</text></g>
+  <g class="n" data-node="G"><path d="M168 560L266 608L168 656L70 608Z"/><text x="168" y="604.7" text-anchor="middle">Rủi ro mới hoặc</text><text x="168" y="620.7" text-anchor="middle">vượt phạm vi?</text></g>
+  <g class="n" data-node="I"><rect x="93" y="704" width="150" height="52"/><text x="168" y="726.7" text-anchor="middle">Tổng hợp</text><text x="168" y="742.7" text-anchor="middle">bằng chứng</text></g>
+  <g class="n" data-node="J"><path d="M168 786L263 825L168 864L73 825Z"/><text x="168" y="829.7" text-anchor="middle">Human nghiệm thu</text></g>
+  <g class="n" data-node="K"><rect x="93" y="912" width="150" height="40"/><text x="168" y="936.7" text-anchor="middle">Hoàn thành</text></g>
+  <text class="l" x="290" y="238" text-anchor="start">Cần chỉnh</text>
+  <text class="l" x="176" y="342" text-anchor="start">Đồng ý</text>
+  <text class="l" x="308" y="580" text-anchor="start">Có</text>
+  <text class="l" x="176" y="684" text-anchor="start">Không</text>
+  <text class="l" x="308" y="818" text-anchor="middle">Cần sửa</text>
+  <text class="l" x="176" y="892" text-anchor="start">Chấp nhận</text>
+  <text class="l" x="16" y="336" text-anchor="start">Có thể</text>
+  <text class="l" x="16" y="351" text-anchor="start">quan sát</text>
+  <text class="l" x="16" y="366" text-anchor="start">hoặc</text>
+  <text class="l" x="16" y="381" text-anchor="start">can thiệp</text>
+</svg>

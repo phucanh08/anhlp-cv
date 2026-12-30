@@ -1,77 +1,61 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alp | Lê Phúc Anh</title>
-  <meta name="description" content="Môi trường phát triển để chạy và giám sát agent">
-  <meta property="og:title" content="Alp | Lê Phúc Anh">
-  <meta property="og:description" content="Môi trường phát triển để chạy và giám sát agent">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://profile.anhlp.com/vi/projects/alp/">
-  <meta property="og:image" content="https://profile.anhlp.com/avatar.jpeg">
-  <link rel="canonical" href="https://profile.anhlp.com/vi/projects/alp/">
-  <link rel="alternate" hreflang="en" href="https://profile.anhlp.com/projects/alp/">
-  <link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/projects/alp/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap">
-  <link rel="stylesheet" href="../../../assets/site.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alp | Lê Phúc Anh</title>
+<meta name="description" content="Môi trường phát triển để chạy và giám sát agent">
+<link rel="canonical" href="https://profile.anhlp.com/vi/projects/alp/">
+<link rel="alternate" hreflang="en" href="https://profile.anhlp.com/projects/alp/">
+<link rel="alternate" hreflang="vi" href="https://profile.anhlp.com/vi/projects/alp/">
+<link rel="alternate" hreflang="x-default" href="https://profile.anhlp.com/projects/alp/">
+<meta property="og:title" content="Alp | Lê Phúc Anh">
+<meta property="og:description" content="Môi trường phát triển để chạy và giám sát agent">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://profile.anhlp.com/vi/projects/alp/">
+<meta property="og:site_name" content="Lê Phúc Anh">
+<meta property="og:image" content="https://profile.anhlp.com/assets/og/alp-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/recursive-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Lê Phúc Anh" href="/vi/feed.xml">
+<script>(()=>{const r=document.documentElement,k='theme';if(!CSS.supports('color','light-dark(red,red)'))return;try{const t=localStorage.getItem(k);if(t==='dark'||t==='light')r.dataset.theme=t}catch{}addEventListener('DOMContentLoaded',()=>{const b=document.querySelector('[data-toggle]'),m=matchMedia('(prefers-color-scheme:dark)'),dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches,p=()=>{b.textContent=dark()?b.dataset.light:b.dataset.dark};b.hidden=false;p();m.addEventListener('change',p);b.addEventListener('click',()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch{}p()})})})()</script>
 </head>
 <body>
-  <a class="skip" href="#main">Tới nội dung chính</a>
-  <header class="top">
-    <nav class="wrap" aria-label="Menu chính">
-      <a class="home" href="../../../vi/">Lê Phúc Anh</a>
-      <a href="../../../vi/#projects">Dự án</a>
-      <a href="../../../cv/vi/">CV</a>
-      <a href="../../../projects/alp/" hreflang="en" lang="en">English</a>
-    </nav>
-  </header>
-  <main id="main" class="wrap">
-    <article class="case">
-      <h1>Alp</h1>
-      <p class="lead">Alp là bản fork mở rộng của tôi từ dự án mã nguồn mở Paseo. Paseo là phần nền, tôi bổ sung cơ chế điều phối và trợ lý phục vụ công việc hằng ngày.</p>
-      <dl class="fields">
-        <div><dt>Vai trò</dt><dd>Duy trì bản fork</dd></div>
-        <div><dt>Thời gian</dt><dd>Từ 2026</dd></div>
-        <div><dt>Trạng thái</dt><dd>Đã phát hành</dd></div>
-      </dl>
-      <div class="shots n2 alp">
-        <figure><a href="../../../assets/shots/alp-assistant.png"><img src="../../../assets/shots/alp-assistant.png" width="1420" height="350" loading="lazy" alt="Trợ lý vừa hoàn thành một việc trong hàng đợi"></a><figcaption>Trợ lý vừa hoàn thành một việc trong hàng đợi</figcaption></figure>
-        <figure><a href="../../../assets/shots/alp-settings.png"><img src="../../../assets/shots/alp-settings.png" width="750" height="625" loading="lazy" alt="Cài đặt công cụ agent và UtraCode bằng tiếng Việt"></a><figcaption>Cài đặt công cụ agent và UtraCode bằng tiếng Việt</figcaption></figure>
-      </div>
-      <h2>Phần tôi đã làm</h2>
-      <ul class="points">
-        <li>Điều phối main và worker tích hợp ngay trong dịch vụ chạy nền.</li>
-        <li>Bộ nhớ dự án, skill và lệnh dùng được với nhiều provider.</li>
-        <li>Trợ lý thường trực có hàng đợi công việc và kiểm soát quyền.</li>
-        <li>Giao diện tiếng Việt và bản desktop tự phát hành.</li>
-      </ul>
-      <h2>Công nghệ</h2>
-      <p>TypeScript, React Native, Electron, Node.js</p>
-      <div class="links">
-        <a class="btn" href="https://github.com/phucanh08/alp">GitHub</a>
-        <a class="btn" href="https://github.com/getpaseo/paseo">Paseo</a>
-      </div>
-    </article>
-    <div class="next">
-      <a href="../../../vi/#projects">Tất cả dự án</a>
-      <span>Dự án tiếp theo: <a href="../../../vi/projects/face-sdk/">SDK nhận diện khuôn mặt</a></span>
-    </div>
-  </main>
-  <footer class="foot">
-    <div class="wrap">
-      <div>
-        <h2>Liên hệ</h2>
-        <p>Email là cách nhanh nhất để liên hệ với tôi.</p>
-      </div>
-      <ul>
-        <li><a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></li>
-        <li><a href="https://github.com/phucanh08">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li>
-      </ul>
-    </div>
-  </footer>
+<a class="skip" href="#main">Tới nội dung chính</a>
+<div class="sheet">
+<header class="top"><a class="me" href="/vi/">Lê Phúc Anh</a><nav aria-label="Menu chính"><a href="/vi/writing/">Viết</a><a href="/vi/projects/" aria-current="true">Dự án</a><a href="/vi/lab/">Lab</a><a href="/cv/vi/">CV</a><a href="/projects/alp/" hreflang="en" lang="en">English</a></nav><button type="button" data-toggle data-dark="Nền tối" data-light="Nền sáng" hidden>Nền tối</button></header>
+<main id="main" class="project">
+<div class="hero row"><div class="m"></div><div class="main"><h1><span class="nm">Alp</span> Nhiều agent chạy cùng lúc thì trông chúng ở đâu?</h1><p class="desc">Môi trường phát triển để chạy và giám sát agent</p></div><div class="side"><dl><div><dt>Vai trò</dt><dd>Duy trì bản fork</dd></div><div><dt>Thời gian</dt><dd>Từ 2026</dd></div><div><dt>Trạng thái</dt><dd>Đã phát hành</dd></div><div><dt>Công nghệ</dt><dd>TypeScript, React Native, Electron, Node.js</dd></div><div><dt>Liên kết</dt><dd><a href="https://github.com/phucanh08/alp">GitHub</a><br><a href="https://github.com/getpaseo/paseo">Paseo</a></dd></div></dl></div></div>
+<section class="sec row part"><div class="m"><h2>Cho</h2></div><div class="main"><p>Nhiều agent làm việc cùng lúc. Dự án mã nguồn mở Paseo đã có sẵn phần nền.</p></div></section>
+<section class="sec row part"><div class="m"><h2>Tìm</h2></div><div class="main"><p>Một chỗ để chạy và giám sát chúng, có thêm cơ chế điều phối và trợ lý cho công việc hằng ngày.</p></div></section>
+<section class="sec row part"><div class="m"><h2>Giải</h2></div><div class="main"><p>Alp là bản fork mở rộng của tôi từ Paseo. Paseo là phần nền, tôi bổ sung những phần còn lại.</p>
+<ul class="points">
+<li>Điều phối main và worker tích hợp ngay trong dịch vụ chạy nền.</li>
+<li>Bộ nhớ dự án, skill và lệnh dùng được với nhiều provider.</li>
+<li>Trợ lý thường trực có hàng đợi công việc và kiểm soát quyền.</li>
+<li>Giao diện tiếng Việt và bản desktop tự phát hành.</li>
+</ul>
+<div class="shots n2 alp">
+<figure><a href="/assets/shots/alp-assistant.webp"><img src="/assets/shots/alp-assistant.webp" width="1420" height="350" loading="lazy" alt="Trợ lý vừa hoàn thành một việc trong hàng đợi"></a><figcaption>Trợ lý vừa hoàn thành một việc trong hàng đợi</figcaption></figure>
+<figure><a href="/assets/shots/alp-settings.webp"><img src="/assets/shots/alp-settings.webp" width="750" height="625" loading="lazy" alt="Cài đặt công cụ agent và UtraCode bằng tiếng Việt"></a><figcaption>Cài đặt công cụ agent và UtraCode bằng tiếng Việt</figcaption></figure>
+</div>
+</div></section>
+<section class="sec row part"><div class="m"><h2>Đáp số</h2></div><div class="main"><div class="ans big first">bản fork có thêm điều phối và trợ lý</div>
+</div></section>
+<section class="sec row"><div class="m"></div><div class="main"><h2>Bài viết liên quan</h2>
+<ul class="qs">
+<li><span class="nm"><time datetime="2026-12-30">30/12/2026</time></span><h3><a href="/vi/writing/tu-software-engineer-den-agentic-engineer/">Từ Software Engineer đến Agentic Engineer: ALP, UltraCode và hành trình xây dựng một harness thích nghi với con người</a></h3><p>Những bài học từ việc xây dựng ALP: Dynamic Workflow, phản biện đa model, context engineering và trách nhiệm của người kỹ sư.</p><p class="meta">AI và agent</p></li>
+</ul>
+</div></section>
+<div class="sec row"><div class="m">Bài toán tiếp theo</div><div class="main"><p class="nextp"><a href="/vi/projects/event-check-in/">Hơn 800 khách, thời gian rất gấp. Bao giờ xong?</a></p></div></div>
+</main>
+<footer class="end row"><div></div><div class="main"><p>Thấy lời giải nào sai, hoặc có một câu hỏi hay? Viết cho tôi.</p><ul><li><a href="mailto:anh.lp240198@gmail.com">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li><li><a href="/cv/vi/">CV</a></li><li><a href="/vi/feed.xml">RSS</a></li></ul></div></footer>
+</div>
 </body>
 </html>

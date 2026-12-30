@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 846" role="img" aria-labelledby="sd2-t sd2-d" font-size="13.5">
+  <title id="sd2-t">Sơ đồ logic giản lược của ALP hiện tại</title>
+  <desc id="sd2-d">Human trao đổi hai chiều với ALP client hoặc CLI, client với ALP daemon, daemon với Main session. Daemon ghi run state, session và project memory. Main session xét có cần điều phối không: việc nhỏ thì Main hoặc một worker làm; cần quy trình thì đi qua Workflow library hoặc Workflow Maker, rồi Workflow runner. Main session cũng có thể gọi create_worker. Workflow runner và create_worker đều tới Worker model resolver, nơi chọn Claude worker hoặc Codex worker. Kết quả và bằng chứng của hai worker quay về Main session. Đường nét đứt: từ client có thể theo dõi, steer cả hai worker.</desc>
+  <defs><marker id="sd2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z"/></marker></defs>
+  <path class="e" data-edge="H &lt;--&gt; UI" d="M134 44L134 82" marker-end="url(#sd2)" marker-start="url(#sd2)"/>
+  <path class="e" data-edge="UI &lt;--&gt; D" d="M134 120L134 158" marker-end="url(#sd2)" marker-start="url(#sd2)"/>
+  <path class="e" data-edge="D &lt;--&gt; M" d="M134 196L134 240" marker-end="url(#sd2)" marker-start="url(#sd2)"/>
+  <path class="e" data-edge="M --&gt; Q" d="M134 278L134 316" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="Q --&gt; S" data-label="Việc nhỏ" d="M134 386L134 416L86 416L86 446" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="Q --&gt; L" data-label="Cần quy trình" d="M217 351L236 351L236 446" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="L --&gt; R" d="M226 498L226 536" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="M --&gt; W" d="M192 259L222 259" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="R --&gt; P" d="M226 574L226 612" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="W --&gt; P" d="M320 278L320 631L285 631" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="P --&gt; C" d="M120 650L120 690" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="P --&gt; X" d="M260 650L260 690" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="C --&gt; A" d="M120 728L120 792" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="X --&gt; A" d="M250 728L250 792" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="A --&gt; M" d="M82 812L24 812L24 259L76 259" marker-end="url(#sd2)"/>
+  <path class="e" data-edge="D --&gt; K" d="M192 177L222 177" marker-end="url(#sd2)"/>
+  <path class="e dash" data-edge="UI -.-&gt; C" data-label="Theo dõi, steer" d="M69 101L8 101L8 709L41 709" marker-end="url(#sd2)"/>
+  <path class="e dash" data-edge="UI -.-&gt; X" data-label="Theo dõi, steer" d="M199 101L352 101L352 709L327 709" marker-end="url(#sd2)"/>
+  <g class="n" data-node="H"><rect x="76" y="8" width="116" height="36"/><text x="134" y="30.7" text-anchor="middle">Human</text></g>
+  <g class="n" data-node="UI"><rect x="69" y="82" width="130" height="38"/><text x="134" y="105.7" text-anchor="middle">ALP client / CLI</text></g>
+  <g class="n" data-node="D"><rect x="76" y="158" width="116" height="38"/><text x="134" y="181.7" text-anchor="middle">ALP daemon</text></g>
+  <g class="n" data-node="K"><rect x="222" y="145" width="116" height="64"/><text x="280" y="165.7" text-anchor="middle">Run state /</text><text x="280" y="181.7" text-anchor="middle">session /</text><text x="280" y="197.7" text-anchor="middle">project memory</text></g>
+  <g class="n strong" data-node="M"><rect x="76" y="240" width="116" height="38"/><text x="134" y="263.7" text-anchor="middle">Main session</text></g>
+  <g class="n" data-node="W"><rect x="222" y="240" width="116" height="38"/><text x="280" y="263.7" text-anchor="middle">create_worker</text></g>
+  <g class="n" data-node="Q"><path d="M134 316L217 351L134 386L51 351Z"/><text x="134" y="355.7" text-anchor="middle">Cần điều phối?</text></g>
+  <g class="n" data-node="S"><rect x="34" y="446" width="104" height="52"/><text x="86" y="468.7" text-anchor="middle">Main hoặc</text><text x="86" y="484.7" text-anchor="middle">một worker</text></g>
+  <g class="n" data-node="L"><rect x="152" y="446" width="148" height="52"/><text x="226" y="468.7" text-anchor="middle">Workflow library /</text><text x="226" y="484.7" text-anchor="middle">Workflow Maker</text></g>
+  <g class="n" data-node="R"><rect x="152" y="536" width="148" height="38"/><text x="226" y="559.7" text-anchor="middle">Workflow runner</text></g>
+  <g class="n" data-node="P"><rect x="95" y="612" width="190" height="38"/><text x="190" y="635.7" text-anchor="middle">Worker model resolver</text></g>
+  <g class="n" data-node="C"><rect x="41" y="690" width="122" height="38"/><text x="102" y="713.7" text-anchor="middle">Claude worker</text></g>
+  <g class="n" data-node="X"><rect x="205" y="690" width="122" height="38"/><text x="266" y="713.7" text-anchor="middle">Codex worker</text></g>
+  <g class="n" data-node="A"><rect x="82" y="792" width="204" height="40"/><text x="184" y="816.7" text-anchor="middle">Kết quả và bằng chứng</text></g>
+  <text class="l" x="80" y="408" text-anchor="middle">Việc nhỏ</text>
+  <text class="l" x="230" y="408" text-anchor="end">Cần quy trình</text>
+  <text class="l" x="4" y="76" text-anchor="start">Theo dõi,</text>
+  <text class="l" x="4" y="91" text-anchor="start">steer</text>
+  <text class="l" x="276" y="93" text-anchor="middle">Theo dõi, steer</text>
+</svg>
