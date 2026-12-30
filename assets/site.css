@@ -218,7 +218,7 @@ figure .l{font-weight:500;paint-order:stroke;stroke:var(--paper);stroke-width:5p
   header.top{flex-wrap:wrap}
   header.top .me{width:auto;flex:1}
   header.top button{margin:0}
-  header.top nav{order:3;flex:0 0 100%;border-top:1px solid var(--rule)}
+  header.top nav{order:3;flex:0 0 100%;flex-wrap:wrap;border-top:1px solid var(--rule)}
   header.top nav a{flex:auto;justify-content:center;padding:.8rem .3rem}
   .hero,.hero.small{padding-block:2.25rem 2.5rem}
   .hero .m:not(:empty){display:flex;gap:1rem;align-items:center;margin-bottom:1.75rem}
