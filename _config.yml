@@ -1,0 +1,6 @@
+# GitHub Pages chạy Jekyll mặc định. Danh sách này giữ tệp nguồn không có URL trên site.
+exclude:
+  - content
+  - docs
+  - tools
+  - README.md
