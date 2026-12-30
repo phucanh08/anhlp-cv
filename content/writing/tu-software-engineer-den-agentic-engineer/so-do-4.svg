@@ -21,6 +21,6 @@
   <g class="n" data-node="X"><rect x="86" y="308" width="200" height="40"/><text x="186" y="332.7" text-anchor="middle">Thực thi và kiểm chứng</text></g>
   <g class="n" data-node="F"><rect x="86" y="384" width="200" height="52"/><text x="186" y="406.7" text-anchor="middle">Kết quả, phản hồi</text><text x="186" y="422.7" text-anchor="middle">và đánh giá</text></g>
   <g class="n" data-node="G"><path d="M186 472L299 534L186 596L73 534Z"/><text x="186" y="522.7" text-anchor="middle">Người dùng duyệt</text><text x="186" y="538.7" text-anchor="middle">thay đổi</text><text x="186" y="554.7" text-anchor="middle">có tác động</text></g>
-  <text class="l" x="18" y="522" text-anchor="start">Chấp nhận</text>
-  <text class="l" x="340" y="522" text-anchor="end">Không</text>
+  <text class="l" data-for="G H" x="18" y="522" text-anchor="start">Chấp nhận</text>
+  <text class="l" data-for="G X" x="340" y="522" text-anchor="end">Không</text>
 </svg>

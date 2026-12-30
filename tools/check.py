@@ -86,13 +86,16 @@ def check_diagrams(md):
         svg = ET.parse(f).getroot()
         drawn = {g.get("data-node"): " ".join(t.text for t in g.iter(ns + "text")) for g in svg.iter(ns + "g") if g.get("data-node")}
         lines = {(*p.get("data-edge").split(), p.get("data-label", "")) for p in svg.iter(ns + "path") if p.get("data-edge")}
-        shown = " ".join(t.text for t in svg.iter(ns + "text") if t.get("class") == "l")
-        want = " ".join(sorted(e[3] for e in edges))
+        shown = {}  # nhãn người đọc thấy, theo mũi tên mà nó đứng cạnh
+        for t in svg.iter(ns + "text"):
+            if t.get("class") == "l":
+                shown.setdefault(t.get("data-for"), []).append(t.text)
+        want = {f"{a} {b}": label for a, _, b, label in edges if label}
         if drawn != nodes:
             errors.append(f"{name}: nút không khớp: {sorted(set(drawn.items()) ^ set(nodes.items()))}")
         if lines != edges:
             errors.append(f"{name}: mũi tên không khớp: {sorted(lines ^ edges)}")
-        if sorted(shown.split()) != sorted(want.split()):
+        if {k: " ".join(v) for k, v in shown.items()} != want:
             errors.append(f"{name}: nhãn trên mũi tên không khớp")
         if not all((svg.findtext(ns + t) or "").strip() for t in ("title", "desc")):
             errors.append(f"{name}: thiếu title hoặc desc")
@@ -131,6 +134,8 @@ def main():
                 errors.append(f"{name}: link hỏng {link}")
             elif u.fragment and dest in pages and unquote(u.fragment) not in pages[dest].ids:
                 errors.append(f"{name}: không có neo {link}")
+    drafts = {md.stem for md in (ROOT / "content/writing").glob("*.md") if "\nstatus: published\n" not in md.read_text(encoding="utf-8")}
+    errors.extend(f"{f.relative_to(ROOT)}: bài nháp vẫn có trang" for f in pages if f.parent.name in drafts and f.parent.parent.name == "writing")
     errors.extend(f"URL cũ bị mất: {u}" for u in LEGACY if not target(u))
     for x in ("sitemap.xml", "feed.xml", "vi/feed.xml"):
         f = ROOT / x

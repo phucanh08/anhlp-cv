@@ -64,4 +64,4 @@ Ngoài Markdown thường, bài viết dùng được:
 - Ảnh đặt trong `content/writing/<ten-bai>/`: `![Mô tả ảnh](anh.webp "Chú thích")`. Tệp SVG được chèn thẳng vào trang nên đổi màu theo nền.
 - Sơ đồ mermaid: giữ khối `mermaid` trong bài và đặt hình vẽ sẵn `so-do-1.svg`, `so-do-2.svg`... trong thư mục ảnh của bài, theo thứ tự. Đoạn chữ nghiêng ngay dưới khối là chú thích. `check.py` báo lỗi nếu hình thiếu hoặc thừa nút, nhãn, mũi tên.
 
-Bài xóa đi hoặc chuyển về `draft` thì tự xóa thư mục HTML và ảnh `assets/og/` tương ứng.
+Bài bị xóa, đổi tên hoặc chuyển về `draft` thì lần build sau tự gỡ HTML, RSS và ảnh của nó.

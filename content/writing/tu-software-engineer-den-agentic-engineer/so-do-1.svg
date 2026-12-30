@@ -16,8 +16,8 @@
   <g class="n" data-node="C"><rect x="18" y="204" width="112" height="40"/><text x="74" y="228.7" text-anchor="middle">Claude Code</text></g>
   <g class="n" data-node="X"><rect x="210" y="204" width="112" height="40"/><text x="266" y="228.7" text-anchor="middle">Codex</text></g>
   <g class="n" data-node="E"><rect x="52" y="308" width="236" height="44"/><text x="170" y="334.7" text-anchor="middle">Code, test và bằng chứng</text></g>
-  <text class="l" x="52" y="74" text-anchor="start">Quan sát và</text>
-  <text class="l" x="52" y="89" text-anchor="start">can thiệp</text>
-  <text class="l" x="288" y="74" text-anchor="end">Quan sát và</text>
-  <text class="l" x="288" y="89" text-anchor="end">can thiệp</text>
+  <text class="l" data-for="H C" x="52" y="74" text-anchor="start">Quan sát và</text>
+  <text class="l" data-for="H C" x="52" y="89" text-anchor="start">can thiệp</text>
+  <text class="l" data-for="H X" x="288" y="74" text-anchor="end">Quan sát và</text>
+  <text class="l" data-for="H X" x="288" y="89" text-anchor="end">can thiệp</text>
 </svg>

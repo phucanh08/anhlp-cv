@@ -45,7 +45,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
 /* ---------- Khung giấy: lề, nội dung, ghi chú ---------- */
-.sheet{max-width:1260px;margin-inline:auto;border-inline:1px solid var(--rule);position:relative}
+.sheet{min-height:100vh;max-width:1260px;margin-inline:auto;border-inline:1px solid var(--rule);position:relative}
 .sheet::before{content:"";position:absolute;inset-block:0;left:calc(var(--m) - 5px);width:5px;border-inline:1px solid var(--rule);pointer-events:none}
 .row{display:grid;grid-template-columns:var(--m) minmax(0,1fr) 250px}
 .row>*{padding:0 1.25rem}
@@ -173,7 +173,7 @@ footer.end li a{display:inline-block;padding:.3rem 0}
 .body blockquote{padding-left:2.5rem;position:relative;font-style:italic;font-size:1.3rem;line-height:1.5}
 .body blockquote::before{content:"“";position:absolute;left:0;top:-.1em;font:800 4rem/1 var(--head);color:var(--olive)}
 .body figure{padding:1.5rem}
-.body figure svg{display:block;width:100%;max-width:430px;height:auto;margin-inline:auto;font-family:var(--head)}
+.body figure svg{display:block;width:100%;max-width:430px;height:auto;margin-inline:auto;overflow:visible;font-family:var(--head)}
 .body figure img{display:block;margin-inline:auto}
 .body figcaption{font:400 .94rem/1.5 var(--head);color:var(--soft);margin-top:1.25rem;padding-top:.75rem;border-top:1px solid var(--rule);background:var(--paper);margin-inline:-1.5rem;margin-bottom:-1.5rem;padding:.75rem 1.5rem 1rem}
 /* Sơ đồ: nét theo màu chữ, đường nét đứt màu olive */

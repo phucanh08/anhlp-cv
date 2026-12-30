@@ -34,9 +34,9 @@
   <g class="n" data-node="C"><rect x="41" y="690" width="122" height="38"/><text x="102" y="713.7" text-anchor="middle">Claude worker</text></g>
   <g class="n" data-node="X"><rect x="205" y="690" width="122" height="38"/><text x="266" y="713.7" text-anchor="middle">Codex worker</text></g>
   <g class="n" data-node="A"><rect x="82" y="792" width="204" height="40"/><text x="184" y="816.7" text-anchor="middle">Kết quả và bằng chứng</text></g>
-  <text class="l" x="80" y="408" text-anchor="middle">Việc nhỏ</text>
-  <text class="l" x="230" y="408" text-anchor="end">Cần quy trình</text>
-  <text class="l" x="4" y="76" text-anchor="start">Theo dõi,</text>
-  <text class="l" x="4" y="91" text-anchor="start">steer</text>
-  <text class="l" x="276" y="93" text-anchor="middle">Theo dõi, steer</text>
+  <text class="l" data-for="Q S" x="80" y="408" text-anchor="middle">Việc nhỏ</text>
+  <text class="l" data-for="Q L" x="230" y="408" text-anchor="end">Cần quy trình</text>
+  <text class="l" data-for="UI C" x="4" y="76" text-anchor="start">Theo dõi,</text>
+  <text class="l" data-for="UI C" x="4" y="91" text-anchor="start">steer</text>
+  <text class="l" data-for="UI X" x="276" y="93" text-anchor="middle">Theo dõi, steer</text>
 </svg>

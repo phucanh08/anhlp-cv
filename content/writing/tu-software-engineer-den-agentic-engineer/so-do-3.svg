@@ -5,7 +5,7 @@
   <path class="e" data-edge="A --&gt; B" d="M168 60L168 90" marker-end="url(#sd3)"/>
   <path class="e" data-edge="B --&gt; C" d="M168 142L168 172" marker-end="url(#sd3)"/>
   <path class="e" data-edge="C --&gt; D" d="M168 210L168 240" marker-end="url(#sd3)"/>
-  <path class="e" data-edge="D --&gt; C" data-label="Cần chỉnh" d="M256 277L284 277L284 191L243 191" marker-end="url(#sd3)"/>
+  <path class="e" data-edge="D --&gt; C" data-label="Cần chỉnh" d="M256 277L268 277L268 191L243 191" marker-end="url(#sd3)"/>
   <path class="e" data-edge="D --&gt; E" data-label="Đồng ý" d="M168 314L168 362" marker-end="url(#sd3)"/>
   <path class="e" data-edge="E --&gt; F" d="M168 408L168 450" marker-end="url(#sd3)"/>
   <path class="e" data-edge="F --&gt; G" d="M168 502L168 560" marker-end="url(#sd3)"/>
@@ -27,14 +27,14 @@
   <g class="n" data-node="I"><rect x="93" y="704" width="150" height="52"/><text x="168" y="726.7" text-anchor="middle">Tổng hợp</text><text x="168" y="742.7" text-anchor="middle">bằng chứng</text></g>
   <g class="n" data-node="J"><path d="M168 786L263 825L168 864L73 825Z"/><text x="168" y="829.7" text-anchor="middle">Human nghiệm thu</text></g>
   <g class="n" data-node="K"><rect x="93" y="912" width="150" height="40"/><text x="168" y="936.7" text-anchor="middle">Hoàn thành</text></g>
-  <text class="l" x="290" y="238" text-anchor="start">Cần chỉnh</text>
-  <text class="l" x="176" y="342" text-anchor="start">Đồng ý</text>
-  <text class="l" x="308" y="580" text-anchor="start">Có</text>
-  <text class="l" x="176" y="684" text-anchor="start">Không</text>
-  <text class="l" x="308" y="818" text-anchor="middle">Cần sửa</text>
-  <text class="l" x="176" y="892" text-anchor="start">Chấp nhận</text>
-  <text class="l" x="16" y="336" text-anchor="start">Có thể</text>
-  <text class="l" x="16" y="351" text-anchor="start">quan sát</text>
-  <text class="l" x="16" y="366" text-anchor="start">hoặc</text>
-  <text class="l" x="16" y="381" text-anchor="start">can thiệp</text>
+  <text class="l" data-for="D C" x="274" y="238" text-anchor="start">Cần chỉnh</text>
+  <text class="l" data-for="D E" x="176" y="342" text-anchor="start">Đồng ý</text>
+  <text class="l" data-for="G H" x="308" y="580" text-anchor="start">Có</text>
+  <text class="l" data-for="G I" x="176" y="684" text-anchor="start">Không</text>
+  <text class="l" data-for="J E" x="308" y="818" text-anchor="middle">Cần sửa</text>
+  <text class="l" data-for="J K" x="176" y="892" text-anchor="start">Chấp nhận</text>
+  <text class="l" data-for="A F" x="16" y="336" text-anchor="start">Có thể</text>
+  <text class="l" data-for="A F" x="16" y="351" text-anchor="start">quan sát</text>
+  <text class="l" data-for="A F" x="16" y="366" text-anchor="start">hoặc</text>
+  <text class="l" data-for="A F" x="16" y="381" text-anchor="start">can thiệp</text>
 </svg>

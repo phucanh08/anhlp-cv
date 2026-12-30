@@ -40,6 +40,7 @@ PRE = {"en": "/", "vi": "/vi/"}
 CV = {"en": "/cv/", "vi": "/cv/vi/"}
 OTHER = {"en": "vi", "vi": "en"}
 urls = []  # (đường dẫn, lastmod) cho sitemap
+written = set()  # mọi tệp đã ghi trong lần chạy này
 
 
 def fail(msg):
@@ -51,6 +52,20 @@ def save(path, text):
     f = f / "index.html" if path.endswith("/") else f
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(text, encoding="utf-8")
+    written.add(f)
+
+
+def remove_stale():
+    """Xóa đầu ra của bài đã gỡ, đổi tên hoặc chuyển về bản nháp. Chỉ đụng tới chỗ do script này sinh toàn bộ."""
+    made = [f for d in ("writing", "vi/writing", "assets/og") for f in (ROOT / d).rglob("*") if f.is_file()]
+    for f in made + [ROOT / "feed.xml", ROOT / "vi/feed.xml"]:
+        if f not in written and f.exists():
+            print(f"xóa đầu ra cũ: {f.relative_to(ROOT)}")
+            f.unlink()
+            for d in f.parents:
+                if d == ROOT or any(d.iterdir()):
+                    break
+                d.rmdir()
 
 
 # ---------- Khung trang ----------
@@ -116,15 +131,20 @@ HEAD = """<link rel="icon" href="/favicon.ico" sizes="32x32">
 """
 
 
+def feed_url(lang):
+    """/feed.xml có mọi bài. /vi/feed.xml chỉ có bài tiếng Việt, và chỉ tồn tại khi có bài như vậy."""
+    return "/vi/feed.xml" if lang == "vi" and any(p["lang"] == "vi" for p in POSTS) else "/feed.xml"
+
+
 def feed_link(lang):
     if not POSTS:
         return ""
-    return f'<link rel="alternate" type="application/rss+xml" title="{UI[lang]["name"]}" href="{PRE[lang]}feed.xml">\n'
+    return f'<link rel="alternate" type="application/rss+xml" title="{UI[lang]["name"]}" href="{feed_url(lang)}">\n'
 
 
 def footer(lang):
     t = UI[lang]
-    feed = f'<li><a href="{PRE[lang]}feed.xml">{t["feed"]}</a></li>' if POSTS else ""
+    feed = f'<li><a href="{feed_url(lang)}">{t["feed"]}</a></li>' if POSTS else ""
     return f"""<footer class="end row"><div></div><div class="main"><p>{t['foot']}</p><ul><li><a href="mailto:{MAIL}">Email</a></li><li><a href="https://github.com/phucanh08">GitHub</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li><li><a href="{CV[lang]}">CV</a></li>{feed}</ul></div></footer>
 """
 
@@ -396,6 +416,7 @@ def render(post):
                 dest = ROOT / post["url"].lstrip("/") / src
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(f, dest)
+                written.add(dest)
                 w, h = Image.open(f).size
                 out.append(figure(f'<img src="{post["url"]}{src}" width="{w}" height="{h}" loading="lazy" alt="{esc(alt)}">', cap))
             i += 3
@@ -455,10 +476,10 @@ def post_page(post):
 """
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": post["title"], "description": post["description"], "inLanguage": lang,
           "datePublished": str(post["date"]), "dateModified": str(post["updated"] or post["date"]), "keywords": post["tags"], "mainEntityOfPage": SITE + post["url"],
-          "image": f"{SITE}/assets/og/{post['slug']}-{lang}.png",
+          "image": f"{SITE}/assets/og/post-{post['slug']}-{lang}.png",
           "author": {"@type": "Person", "name": t["name"], "url": SITE + PRE[lang]}}
     page(lang, f"writing/{post['slug']}/", f"{post['title']} | {t['name']}", post["description"], body, section="writing",
-         alt=f"writing/{post['translation']}/" if post["translation"] else False, og=post["slug"], ld=ld, kind="article",
+         alt=f"writing/{post['translation']}/" if post["translation"] else False, og=f"post-{post['slug']}", ld=ld, kind="article",
          lastmod=post["updated"] or post["date"], main_class="post")
 
 
@@ -538,6 +559,7 @@ def og_image(name, lang, label, text):
     f = ROOT / f"assets/og/{name}-{lang}.png"
     f.parent.mkdir(parents=True, exist_ok=True)
     img.quantize(32).save(f, optimize=True)
+    written.add(f)
 
 
 # ---------- Chạy ----------
@@ -552,20 +574,22 @@ if __name__ == "__main__":
         for p in PROJECTS:
             og_image(p["slug"], lang, f"{p[lang]['name']} · {host}", p[lang]["q"])
     for p in POSTS:
-        og_image(p["slug"], p["lang"], f"{day(p['date'], p['lang'])} · {host}", p["title"])
+        og_image(f"post-{p['slug']}", p["lang"], f"{day(p['date'], p['lang'])} · {host}", p["title"])
     for lang in LANGS:
         t = UI[lang]
         home(lang)
         if POSTS:
             index(lang, "writing", row("", post_list(lang, visible_posts(lang), "h2")))
-            own = [p for p in POSTS if p["lang"] == lang]
-            rss(lang, POSTS if lang == "en" else own)
         index(lang, "projects", row(t["solved"], problem_list(lang, "h2")))
         index(lang, "lab", row(t["unsolved"], lab_list(lang, "h2")) + row(t["reusable"], f"<h2>{t['kit']}</h2>\n" + kit_list(lang)))
         for i in range(len(PROJECTS)):
             project(lang, i)
     for p in POSTS:
         post_page(p)
+    if POSTS:
+        rss("en", POSTS)
+    if feed_url("vi") == "/vi/feed.xml":
+        rss("vi", [p for p in POSTS if p["lang"] == "vi"])
 
     save("/404.html", f"""<!DOCTYPE html>
 <html lang="en">
@@ -591,4 +615,5 @@ if __name__ == "__main__":
     save("/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
          + "".join(f"<url><loc>{SITE}{u}</loc>{f'<lastmod>{m}</lastmod>' if m else ''}</url>\n" for u, m in pages) + "</urlset>\n")
     save("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    remove_stale()
     print(f"ok: {len(urls)} trang, {len(POSTS)} bài")
