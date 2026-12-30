@@ -1,169 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LE PHUC ANH - CV</title>
-    <meta name="description" content="CV of Le Phuc Anh, Agentic Software Engineer working on AI and edge systems, full-stack and mobile products.">
-    <link rel="canonical" href="https://cv.anhlp.com/" />
-    <link rel="alternate" hreflang="en" href="https://cv.anhlp.com/" />
-    <link rel="alternate" hreflang="vi" href="https://cv.anhlp.com/vi/" />
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="toolbar">
-      <button type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
-      <nav aria-label="Language"><strong>English</strong> | <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Phuc Anh | Agentic Software Engineer</title>
+  <meta name="description" content="Le Phuc Anh, Agentic Software Engineer in Hanoi. Multi-agent tooling, on-device face recognition and airport software.">
+  <meta property="og:title" content="Le Phuc Anh | Agentic Software Engineer">
+  <meta property="og:description" content="Le Phuc Anh, Agentic Software Engineer in Hanoi. Multi-agent tooling, on-device face recognition and airport software.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cv.anhlp.com/">
+  <meta property="og:image" content="https://cv.anhlp.com/avatar.jpeg">
+  <link rel="canonical" href="https://cv.anhlp.com/">
+  <link rel="alternate" hreflang="en" href="https://cv.anhlp.com/">
+  <link rel="alternate" hreflang="vi" href="https://cv.anhlp.com/vi/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main menu">
+      <a class="home" href="./" aria-current="page">Le Phuc Anh</a>
+      <a href="#projects">Projects</a>
+      <a href="cv/">CV</a>
+      <a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <div class="pass">
+      <div class="pass-main">
+        <div class="who">
+          <img src="avatar.jpeg" alt="Le Phuc Anh" width="104" height="104">
+          <div>
+            <h1>Le Phuc Anh</h1>
+            <p class="role">Agentic Software Engineer | AI &amp; Edge Systems</p>
+          </div>
+        </div>
+        <p class="lead">I build face recognition that runs on kiosks and door terminals, apps used in Vietnam's airports, and the multi-agent tools I use to ship them.</p>
+        <dl class="fields">
+        <div><dt>Based in</dt><dd>Hanoi</dd></div>
+        <div><dt>Role</dt><dd>Dev Lead, ETC</dd></div>
+        <div><dt>Building since</dt><dd>2019</dd></div>
+        </dl>
+      </div>
+      <div class="pass-stub">
+        <div class="actions">
+          <a class="btn main" href="cv/">View CV</a>
+          <a class="btn" href="mailto:anh.lp240198@gmail.com">Email me</a>
+        </div>
+        <div class="qr">
+          <img src="assets/qr-cv.svg" alt="" width="108" height="108">
+          <p>Scan to open the CV on your phone</p>
+        </div>
+      </div>
     </div>
-    <main id="cv">
-      <header class="section centered">
-        <img src="avatar.jpeg" alt="LE PHUC ANH" class="avatar">
-        <h1>LE PHUC ANH</h1>
-        <p class="headline">Agentic Software Engineer | AI &amp; Edge Systems</p>
-        <p class="muted">Full-stack &amp; Mobile | Technical Lead</p>
-        <p>
-          <i class="fa-solid fa-phone"></i> 0375221238 | <i class="fa-solid fa-envelope"></i>
-          <a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a> | <i class="fa-solid fa-location-dot"></i> Hanoi, Vietnam
-        </p>
-        <p>
-          <i class="fa-brands fa-github"></i>
-          <a href="https://github.com/phucanh08">github.com/phucanh08</a> | <i class="fa-brands fa-linkedin"></i>
-          <a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">linkedin.com/in/lê-phúc-anh-61195a256</a>
-        </p>
-      </header>
-      <section class="section">
-        <h2>SUMMARY</h2>
-        <hr />
-        <p>Software engineer and Dev Lead with 7 years of experience taking products from architecture to production across mobile, backend, web and embedded Android. Builds on-device face recognition for access control and airport kiosks, and led the 4-engineer mobile team on Vietnam's national aviation platform. Develops multi-agent tooling and uses it in daily delivery, including the core of an event check-in system for 800+ invited guests, built in 2 days.</p>
-      </section>
-      <section class="section">
-        <h2>AGENTIC ENGINEERING</h2>
-        <hr />
-        <ul>
-          <li><strong>UtraCode, multi-agent orchestration plugin</strong> (<a href="https://github.com/phucanh08/utracode">GitHub</a>): Designed and built a plugin that coordinates Claude and Codex agents on real codebases.
-            <ul>
-              <li>A main agent scopes the task and delegates to worker agents in separate sessions, up to three levels deep, with provider, model and reasoning effort chosen per task. Each brief separates fixed requirements from assumed solutions, so workers can challenge the approach instead of optimizing the wrong one.</li>
-              <li>A sandboxed workflow runner supports parallel steps, token budgets and resuming from completed steps. It ships with 20+ workflows and 12 agent roles.</li>
-              <li>Quality gates loop through implementation, tests and review, and send findings to a different model provider for verification. All agents share a per-project memory.</li>
-            </ul>
-          </li>
-          <li><strong>Alp, agentic development environment</strong> (<a href="https://github.com/phucanh08/alp">GitHub</a>): Maintains an extended fork of the open-source Paseo. Added built-in main/worker orchestration, project memory, skills and commands shared across providers, and persistent assistants with task queues and permission controls. Publishes desktop releases.</li>
-          <li><strong>ACV Customer Conference 2026, registration and face check-in:</strong> Sole engineer on the core system for 800+ invited guests, from gathering requirements and confirming flows with the customer to deployment, using AI agents throughout.
-            <ul>
-              <li>Delivered the core in <strong>2 days</strong>: registration site, backend, first admin console, access-control sync and Docker deployment. Later iterations added the Vue 3 admin and Android kiosk app.</li>
-              <li>Stack: Node.js/TypeScript (Fastify, SQLite), React, Vue 3, Kotlin with Jetpack Compose, and a C++ face-image quality module shared by server and browser through WebAssembly.</li>
-              <li>Synced guests to face-recognition terminals through a retry queue, encrypted face images at rest, and gave kiosks, the robot and the iACV backend separate API keys with limited scopes.</li>
-            </ul>
-          </li>
+    <section class="board" id="projects">
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="./projects/utracode/">
+          <span class="year">2026</span>
+          <span class="name">UtraCode</span>
+          <span class="what">Coordinates Claude and Codex agents on real codebases</span>
+          <span class="status">Released</span>
+        </a></li>
+        <li><a href="./projects/alp/">
+          <span class="year">2026</span>
+          <span class="name">Alp</span>
+          <span class="what">A development environment for running and supervising agents</span>
+          <span class="status">Released</span>
+        </a></li>
+        <li><a href="./projects/face-sdk/">
+          <span class="year">2025</span>
+          <span class="name">Face Recognition SDK</span>
+          <span class="what">Recognition on the device, for terminals and airport FacePods</span>
+          <span class="status">In use</span>
+        </a></li>
+        <li><a href="./projects/event-check-in/">
+          <span class="year">2026</span>
+          <span class="name">Conference check-in</span>
+          <span class="what">Registration and face check-in for 800+ invited guests</span>
+          <span class="status">Deployed</span>
+        </a></li>
+        <li><a href="./projects/access-control/">
+          <span class="year">2026</span>
+          <span class="name">SAC access control</span>
+          <span class="what">Attendance and door access by face or NFC card</span>
+          <span class="status">In use</span>
+        </a></li>
+        <li><a href="./projects/iacv/">
+          <span class="year">2023</span>
+          <span class="name">iACV and airport kiosks</span>
+          <span class="what">Passenger app and biometric kiosks for Vietnam's airports</span>
+          <span class="status">Live</span>
+        </a></li>
+      </ul>
+    </section>
+    <div class="two">
+      <section>
+        <h2>Experience</h2>
+        <ul class="rows">
+          <li><strong>ETC Technology Systems JSC</strong>Dev Lead / Senior Mobile Engineer<br><span class="when">Dec 2022 – Present</span></li>
+          <li><strong>DIGI DINOS JSC</strong>Flutter Developer<br><span class="when">Apr 2022 – Nov 2022</span></li>
+          <li><strong>BKME JSC</strong>Full-stack Developer<br><span class="when">Dec 2019 – Feb 2022</span></li>
         </ul>
       </section>
-      <section class="section">
-        <h2>WORK EXPERIENCE</h2>
-        <hr />
-        <div class="cv-row">
-          <div>
-            <strong>ETC Technology Systems JSC</strong>
-            <em>Dev Lead / Senior Mobile Engineer</em>
-          </div>
-          <div>Dec 2022 – Present</div>
-        </div>
-        <ul>
-          <li><strong>Face Recognition SDK and Edge AI:</strong> Builds the on-device SDK used in attendance terminals and airport FacePods.
-            <ul>
-              <li>Developed the C++ pipeline behind JNI/NDK: YUV camera frames, detection, tracking, alignment, quality checks, liveness and 512-dimensional embeddings, with 1:N search on USearch (HNSW, cosine similarity).</li>
-              <li>Traced slow terminals to low-power CPUs with an unused NPU, converted the models to RKNN with output checks against the originals, and added automatic fallback to NCNN. End-to-end recognition on low-power CPUs took about 2,000 ms, of which embedding extraction was 1,500–1,800 ms. It now averages <strong>under 400 ms</strong>, and <strong>under 200 ms</strong> on NPU devices.</li>
-              <li>In an earlier version, moved from TensorFlow Lite to LiteRT and removed Bitmap conversion from preprocessing, raising camera throughput from about 20 to <strong>40 FPS</strong> on FacePod hardware.</li>
-              <li>Combined several anti-spoofing models into one liveness decision and added mask and glasses detection.</li>
-            </ul>
-          </li>
-          <li><strong>SAC, attendance and access control (2026):</strong> Built and rolled out the terminal software now used at ETC (1,000+ employees), ACV, Noi Bai airport and the Vietnam Directorate for Roads.
-            <ul>
-              <li>Built the offline-first Android kiosk app (Kotlin, Jetpack Compose, Room, WorkManager, SignalR) with face and NFC check-in, relay door control and real-time sync.</li>
-              <li>Packaged the SDK for several terminal models, released the mobile app on both stores and fixed backend issues.</li>
-            </ul>
-          </li>
-          <li><strong>ACV National Aviation Platform:</strong> Led the 4-engineer mobile team on the passenger app and kiosks, live at most airports in Vietnam, with <strong>10,000+ passengers per day</strong> using it at Noi Bai alone. Owned mobile architecture, sprint planning, QA review and store releases.
-            <ul>
-              <li><strong>iACV</strong> (Flutter, <a href="https://play.google.com/store/apps/details?id=vn.acv.iacv">Android</a> | <a href="https://apps.apple.com/vn/app/iacv/id6446394961">iOS</a>): flight lookup, boarding passes and airport services. In 2026, added Universal Links and support for new Android versions.</li>
-              <li><strong>Biometric kiosks:</strong> rebuilt three FacePod apps for passenger verification on a custom Android SDK, each in about 2 weeks, and led 2 engineers on self-service check-in.</li>
-            </ul>
-          </li>
-          <li><strong>Face AI Service (pre-release):</strong> Wrote the requirements and architecture, and built the core of a stateless FastAPI service for face analysis, with Redis rate limiting, Prometheus metrics and Docker deployment.</li>
-          <li><strong>Hardware and field apps:</strong> Application for the Amy robot shown at the A09 exhibition, and Scan Assets, an asset-tracking app using HF RFID (2023).</li>
-          <li><strong>Other products:</strong> Epay vehicle-inspection registration app (features, environments, store releases), Saint Paul clinical app for nurses (<a href="https://play.google.com/store/apps/details?id=vn.etc.sph">Google Play</a>), an internal knowledge chatbot and a live traffic-sensor map.</li>
-          <li><strong>Leadership:</strong> Sets technical direction, assigns and reviews work, coaches engineers and runs internal sessions on new technical topics and working with AI agents.</li>
-        </ul>
-        <hr />
-        <div class="cv-row">
-          <div>
-            <strong>DIGI DINOS JSC</strong>
-            <em>Flutter Developer</em>
-          </div>
-          <div>Apr 2022 – Nov 2022</div>
-        </div>
-        <ul>
-          <li><strong>Metell Life (Idoba):</strong> Social network app on Firebase (<a href="https://apps.apple.com/vn/app/idoba/id1572440522">App Store</a>).</li>
-          <li><strong>Speeeeed:</strong> Booking platform for drivers who drive the customer's own vehicle.</li>
-        </ul>
-        <hr />
-        <div class="cv-row">
-          <div>
-            <strong>BKME JSC</strong>
-            <em>Full-stack Developer</em>
-          </div>
-          <div>Dec 2019 – Feb 2022</div>
-        </div>
-        <ul>
-          <li><strong>TeraSmart:</strong> Smart home controller over MQTT.</li>
-          <li><strong>TeraTeam:</strong> Workflow, task and chat management platform.</li>
-          <li><strong>Ocanus:</strong> Online English learning and testing app.</li>
-          <li><strong>TeraFTP:</strong> Secure internal file sharing.</li>
+      <section>
+        <h2>Open source</h2>
+        <ul class="rows">
+          <li><strong><a href="https://github.com/phucanh08/bcbp">bcbp</a></strong>Encoder and decoder for IATA boarding pass barcodes</li>
+          <li><strong><a href="https://github.com/phucanh08/barcode_scanner">barcode_scanner</a></strong>Flutter scanner on native camera streams</li>
+          <li><strong><a href="https://github.com/phucanh08/usearch-android">usearch-android</a></strong>Android package for the USearch vector search library</li>
         </ul>
       </section>
-      <section class="section web-only">
-        <h2>RESEARCH &amp; PROTOTYPES</h2>
-        <hr />
-        <p class="muted">Work in progress. None of these is in production.</p>
-        <ul>
-          <li><strong>ALPNN (early development):</strong> C++17 runtime meant to run one model file on NCNN, LiteRT or RKNN. The public API, build system and backend design exist. Inference is not implemented yet.</li>
-          <li><strong>Face anti-spoofing model (research):</strong> Extends the open-source Silent-Face model with a second branch that classifies the attack type. Evaluated on validation data only.</li>
-        </ul>
-      </section>
-      <section class="section">
-        <h2>OPEN SOURCE</h2>
-        <hr />
-        <ul>
-          <li><strong><a href="https://github.com/phucanh08/bcbp">BCBP</a>:</strong> Encoder and decoder for IATA bar-coded boarding passes.</li>
-          <li><strong><a href="https://github.com/phucanh08/barcode_scanner">Barcode Scanner</a>:</strong> Flutter scanner on native Android and iOS camera streams.</li>
-          <li><strong><a href="https://github.com/phucanh08/usearch-android">usearch-android</a>:</strong> Android AAR wrapper for the USearch vector search library.</li>
-        </ul>
-      </section>
-      <section class="section">
-        <h2>TECHNICAL SKILLS</h2>
-        <hr />
-        <ul class="skills">
-          <li><strong>Agentic Engineering:</strong> multi-agent orchestration, workflow design, agent harnesses, project memory, skills, MCP, cross-model review, Claude Code, Codex</li>
-          <li><strong>Computer Vision &amp; Edge AI:</strong> face detection, alignment, recognition and liveness, ML Kit, LiteRT, NCNN, RKNN, INT8 models, USearch/HNSW</li>
-          <li><strong>Native &amp; Mobile:</strong> Flutter, Kotlin, Java, Swift, Jetpack Compose, C++17, JNI/NDK, Camera2, libyuv, Platform Channels, AAR packaging</li>
-          <li><strong>Backend &amp; Web:</strong> TypeScript, Node.js, Fastify, Python, FastAPI, SQLite, Redis, Firebase, React, Vue 3, WebAssembly</li>
-          <li><strong>IoT &amp; Hardware:</strong> Rockchip terminals, NFC, HF RFID, relay door control, MQTT, SignalR</li>
-          <li><strong>Architecture:</strong> Clean and hexagonal architecture, Domain-Driven Design, SDK design, offline-first sync</li>
-          <li><strong>DevOps:</strong> Docker, GitHub Actions, Prometheus, App Store and Google Play releases</li>
-        </ul>
-      </section>
-      <section class="section">
-        <h2>EDUCATION</h2>
-        <hr />
-        <div class="cv-row">
-          <div>
-            <strong>Hanoi University of Science and Technology</strong>
-            <em>Engineer's Degree, Electrical and Electronic Equipment</em>
-          </div>
-          <div>Sep 2016 – Mar 2022</div>
-        </div>
-      </section>
-    </main>
-  </body>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Email is the quickest way to reach me.</p>
+      </div>
+      <ul>
+        <li><a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></li>
+        <li><a href="https://github.com/phucanh08">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
 </html>

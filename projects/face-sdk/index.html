@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Face Recognition SDK | Le Phuc Anh</title>
+  <meta name="description" content="Recognition on the device, for terminals and airport FacePods">
+  <meta property="og:title" content="Face Recognition SDK | Le Phuc Anh">
+  <meta property="og:description" content="Recognition on the device, for terminals and airport FacePods">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cv.anhlp.com/projects/face-sdk/">
+  <meta property="og:image" content="https://cv.anhlp.com/avatar.jpeg">
+  <link rel="canonical" href="https://cv.anhlp.com/projects/face-sdk/">
+  <link rel="alternate" hreflang="en" href="https://cv.anhlp.com/projects/face-sdk/">
+  <link rel="alternate" hreflang="vi" href="https://cv.anhlp.com/vi/projects/face-sdk/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main menu">
+      <a class="home" href="../../">Le Phuc Anh</a>
+      <a href="../../#projects">Projects</a>
+      <a href="../../cv/">CV</a>
+      <a href="../../vi/projects/face-sdk/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <article class="case">
+      <h1>Face Recognition SDK</h1>
+      <p class="lead">Some of our terminals were slower than cheaper ones bought at the same time. They had low-power CPUs and an NPU nobody was using.</p>
+      <dl class="fields">
+        <div><dt>Role</dt><dd>SDK developer, ETC</dd></div>
+        <div><dt>Period</dt><dd>Since 2025</dd></div>
+        <div><dt>Status</dt><dd>In use</dd></div>
+      </dl>
+      <ol class="route" style="margin-top:2rem">
+        <li>Camera</li>
+        <li>Detect</li>
+        <li>Track</li>
+        <li>Align</li>
+        <li>Liveness</li>
+        <li>Embed</li>
+        <li>Search</li>
+      </ol>
+      <h2>What I built</h2>
+      <ul class="points">
+        <li>Built the C++ pipeline behind JNI/NDK, from camera frames to 1:N search with USearch.</li>
+        <li>Converted the models to run on Rockchip NPUs and checked their outputs against the originals.</li>
+        <li>Added automatic fallback to NCNN on devices without a supported NPU.</li>
+        <li>Combined several anti-spoofing models into one liveness decision.</li>
+      </ul>
+      <h2>Results</h2>
+      <table class="figures">
+        <tr><th scope="row">End-to-end recognition before, on low-power CPUs</th><td>about 2,000 ms</td></tr>
+        <tr><th scope="row">Average now</th><td>under 400 ms</td></tr>
+        <tr><th scope="row">On devices with an NPU</th><td>under 200 ms</td></tr>
+      </table>
+      <h2>Technology</h2>
+      <p>C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java</p>
+    </article>
+    <div class="next">
+      <a href="../../#projects">All projects</a>
+      <span>Next project: <a href="../../projects/event-check-in/">Conference check-in</a></span>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Email is the quickest way to reach me.</p>
+      </div>
+      <ul>
+        <li><a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></li>
+        <li><a href="https://github.com/phucanh08">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

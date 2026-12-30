@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SDK nhận diện khuôn mặt | Lê Phúc Anh</title>
+  <meta name="description" content="Nhận diện ngay trên thiết bị, cho máy chấm công và FacePod sân bay">
+  <meta property="og:title" content="SDK nhận diện khuôn mặt | Lê Phúc Anh">
+  <meta property="og:description" content="Nhận diện ngay trên thiết bị, cho máy chấm công và FacePod sân bay">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cv.anhlp.com/vi/projects/face-sdk/">
+  <meta property="og:image" content="https://cv.anhlp.com/avatar.jpeg">
+  <link rel="canonical" href="https://cv.anhlp.com/vi/projects/face-sdk/">
+  <link rel="alternate" hreflang="en" href="https://cv.anhlp.com/projects/face-sdk/">
+  <link rel="alternate" hreflang="vi" href="https://cv.anhlp.com/vi/projects/face-sdk/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Tới nội dung chính</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Menu chính">
+      <a class="home" href="../../../vi/">Lê Phúc Anh</a>
+      <a href="../../../vi/#projects">Dự án</a>
+      <a href="../../../cv/vi/">CV</a>
+      <a href="../../../projects/face-sdk/" hreflang="en" lang="en">English</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <article class="case">
+      <h1>SDK nhận diện khuôn mặt</h1>
+      <p class="lead">Một số thiết bị của chúng tôi chạy chậm hơn cả máy rẻ hơn mua cùng thời điểm. Nguyên nhân là CPU tiết kiệm điện, trong khi NPU có sẵn lại chưa được dùng.</p>
+      <dl class="fields">
+        <div><dt>Vai trò</dt><dd>Phát triển SDK, ETC</dd></div>
+        <div><dt>Thời gian</dt><dd>Từ 2025</dd></div>
+        <div><dt>Trạng thái</dt><dd>Đang sử dụng</dd></div>
+      </dl>
+      <ol class="route" style="margin-top:2rem">
+        <li>Camera</li>
+        <li>Phát hiện</li>
+        <li>Bám theo</li>
+        <li>Căn chỉnh</li>
+        <li>Chống giả mạo</li>
+        <li>Embedding</li>
+        <li>Tìm kiếm</li>
+      </ol>
+      <h2>Phần tôi đã làm</h2>
+      <ul class="points">
+        <li>Xây dựng pipeline C++ qua JNI/NDK, từ khung hình camera đến tìm kiếm 1:N bằng USearch.</li>
+        <li>Chuyển model sang chạy trên NPU Rockchip và đối chiếu đầu ra với bản gốc.</li>
+        <li>Tự quay về NCNN trên thiết bị không có NPU phù hợp.</li>
+        <li>Kết hợp nhiều model chống giả mạo thành một kết quả liveness.</li>
+      </ul>
+      <h2>Kết quả</h2>
+      <table class="figures">
+        <tr><th scope="row">Toàn luồng nhận diện trước đây, trên CPU tiết kiệm điện</th><td>khoảng 2.000 ms</td></tr>
+        <tr><th scope="row">Trung bình hiện nay</th><td>dưới 400 ms</td></tr>
+        <tr><th scope="row">Trên thiết bị có NPU</th><td>dưới 200 ms</td></tr>
+      </table>
+      <h2>Công nghệ</h2>
+      <p>C++17, JNI/NDK, RKNN, NCNN, LiteRT, USearch, Java</p>
+    </article>
+    <div class="next">
+      <a href="../../../vi/#projects">Tất cả dự án</a>
+      <span>Dự án tiếp theo: <a href="../../../vi/projects/event-check-in/">Check-in hội nghị</a></span>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <h2>Liên hệ</h2>
+        <p>Email là cách nhanh nhất để liên hệ với tôi.</p>
+      </div>
+      <ul>
+        <li><a href="mailto:anh.lp240198@gmail.com">anh.lp240198@gmail.com</a></li>
+        <li><a href="https://github.com/phucanh08">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/lê-phúc-anh-61195a256/">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
