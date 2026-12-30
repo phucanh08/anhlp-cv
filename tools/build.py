@@ -64,7 +64,7 @@ def remove_stale():
     keep = {p.casefold() for p in now}  # ổ đĩa macOS không phân biệt hoa thường
     for p in before:
         f = ROOT / p
-        if p.casefold() in keep or not f.is_file() or f.resolve() != ROOT / p:  # bỏ qua symlink và đường dẫn ra ngoài
+        if p.casefold() in keep or not f.is_file() or f.resolve() != ROOT / p or not f.resolve().is_relative_to(ROOT):  # bỏ qua symlink và tệp ngoài repo
             continue
         print(f"xóa đầu ra cũ: {p}")
         f.unlink()
